@@ -1,4 +1,4 @@
-package org.example;
+package devices;
 
 public abstract class Dispositivo {
     private String id;

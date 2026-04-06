@@ -1,4 +1,4 @@
-package org.example;
+package devices;
 
 public class Lampada extends Dispositivo {
     private int intensidade;

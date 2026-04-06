@@ -1,4 +1,4 @@
-package org.example;
+package devices;
 
 public class Cortina extends Dispositivo {
     private int abertura; // 0 = fechada, 100 = aberta

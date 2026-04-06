@@ -1,4 +1,4 @@
-package org.example;
+package devices;
 
 public class ColunasSom extends Dispositivo {
     private int volume;
