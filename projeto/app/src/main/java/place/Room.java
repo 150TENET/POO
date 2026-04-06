@@ -1,21 +1,24 @@
-package org.example;
+package place;
+
+import devices.*;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class Divisao {
+public class Room 
+{
     private String id;
     private String nome;
-    private List<Dispositivo> dispositivos;
+    private List<Device> dispositivos;
 
-    public Divisao(String id, String nome) {
+    public Room(String id, String nome) {
         this.id = id;
         this.nome = nome;
         this.dispositivos = new ArrayList<>();
     }
 
-    public void adicionarDispositivo(Dispositivo d) { dispositivos.add(d); }
-    public List<Dispositivo> getDispositivos()      { return dispositivos; }
+    public void adicionarDispositivo(Device d) { dispositivos.add(d); }
+    public List<Device> getDispositivos()      { return dispositivos; }
     public String getId()                           { return id; }
     public String getNome()                         { return nome; }
     public int numDispositivos()                    { return dispositivos.size(); }

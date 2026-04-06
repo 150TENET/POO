@@ -3,10 +3,10 @@ package user;
 import java.util.ArrayList;
 import java.util.List;
 
-public class UtilizadorComum extends Utilizador {
+public class StandardUser extends User {
     private List<String> cenarios;
 
-    public UtilizadorComum(String id, String nome, String email, String password) {
+    public StandardUser(String id, String nome, String email, String password) {
         super(id, nome, email, password);
         this.cenarios = new ArrayList<>();
     }

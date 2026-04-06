@@ -1,45 +1,49 @@
-package org.example;
+package core;
 
 import java.io.Serializable;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
+import place.*;
+import user.*;
+
+
 public class DomusControl implements Serializable {
 
     private static final String FICHEIRO = "domuscontrol.dat";
 
-    private List<Utilizador> utilizadores = new ArrayList<>();
-    private List<Casa> casas = new ArrayList<>();
+    private List<User> utilizadores = new ArrayList<>();
+    private List<House> casas = new ArrayList<>();
     private LocalDateTime tempoSimulado = LocalDateTime.now();
 
     // Utilizadores
-    public void adicionarUtilizador(Utilizador u) {
+    public void adicionarUtilizador(User u) {
         utilizadores.add(u);
     }
 
-    public Utilizador getUtilizador(String id) {
+    public User getUtilizador(String id) {
         return utilizadores.stream()
                 .filter(u -> u.getId().equals(id))
                 .findFirst().orElse(null);
     }
 
-    public List<Utilizador> getUtilizadores() {
+    public List<User> getUtilizadores() {
         return utilizadores;
     }
 
     // Casas
-    public void adicionarCasa(Casa c) {
+    public void adicionarCasa(House c) {
         casas.add(c);
     }
 
-    public Casa getCasa(String id) {
+    public House getCasa(String id) {
         return casas.stream()
                 .filter(c -> c.getId().equals(id))
                 .findFirst().orElse(null);
     }
 
-    public List<Casa> getCasas() {
+    public List<House> getCasas() {
         return casas;
     }
 
