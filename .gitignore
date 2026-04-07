@@ -7,3 +7,5 @@ bin
 
 # Ignore Kotlin plugin data
 .kotlin
+
+.vscode
