@@ -1,11 +1,29 @@
 package ui;
 
+import java.util.Scanner;
+
 import devices.*;
 import place.*;
 import user.*;
 
 public class App {
-    public static void main(String[] args) {
+    public static void main(String[] args) 
+    {
+        Scanner scan = new Scanner(System.in);
+        System.out.println("Bem-vindo!");
+        System.out.println("Insira o seu email e password para iniciar sessão.");
+
+        String email;
+        String password;
+
+        System.out.println("Email: ");
+        email = scan.nextLine();
+        
+        System.out.println("Password: ");
+        password = scan.nextLine();
+
+        System.out.println("Iniciando sessão para " + email + " com password " + password + "...");
+        System.out.println("Sessão iniciada com sucesso!");
 
         // Criar administrador e uma casa
         Administrator admin = new Administrator("U1", "João Silva", "joao@email.com", "1234");
@@ -31,6 +49,11 @@ public class App {
         System.out.println("Divisão: " + sala);
         System.out.println("Dispositivo: " + lamp);
         System.out.println("Cenários do " + user.getNome() + ": " + user.getCenarios());
+
+
+
+        scan.close();
+
     }
 }
 
