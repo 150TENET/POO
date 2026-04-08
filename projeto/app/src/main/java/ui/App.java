@@ -2,6 +2,8 @@ package ui;
 
 import java.util.Scanner;
 
+import java.lang.System;
+
 // import devices.*;
 // import place.*;
 // import user.*;
@@ -26,7 +28,7 @@ public class App {
         System.out.println("Password: ");
         password = scan.nextLine();
 
-
+        clearConsole();
         // processo de checar se esta presente na database
 
         System.out.println("Iniciando sessão para " + email + " com password " + password + "...");
@@ -35,5 +37,20 @@ public class App {
         scan.close();
 
     }
+
+    public static void clearConsole() {
+    try {
+        if (System.getProperty("os.name").contains("Windows")) {
+            new ProcessBuilder("cmd", "/c", "cls").inheritIO().start().waitFor();
+        } else {
+            new ProcessBuilder("clear").inheritIO().start().waitFor();
+        }
+    } catch (Exception e) {
+        // Handle potential errors
+        e.printStackTrace();
+    }
+}
+
+
 }
 
