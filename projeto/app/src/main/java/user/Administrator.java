@@ -6,8 +6,9 @@ import devices.*;
 public class Administrator extends User 
 {
 
-    public Administrator(String id, String nome, String email, String password) {
-        super(id, nome, email, password);
+    public Administrator( String email, String password) 
+    {
+        super(email, password);
     }
 
     public House criarCasa(String id, String morada) {

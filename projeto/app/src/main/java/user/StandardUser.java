@@ -3,11 +3,13 @@ package user;
 import java.util.ArrayList;
 import java.util.List;
 
-public class StandardUser extends User {
+public class StandardUser extends User 
+{
     private List<String> cenarios;
 
-    public StandardUser(String id, String nome, String email, String password) {
-        super(id, nome, email, password);
+    public StandardUser(String email, String password) 
+    {
+        super(email, password);
         this.cenarios = new ArrayList<>();
     }
 

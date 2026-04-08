@@ -12,9 +12,8 @@ public abstract class User {
     private String password;
     private List<House> casas;
 
-    public User(String id, String nome, String email, String password) {
-        this.id = id;
-        this.nome = nome;
+    public User(String email, String password) 
+    {
         this.email = email;
         this.password = password;
         this.casas = new ArrayList<>();

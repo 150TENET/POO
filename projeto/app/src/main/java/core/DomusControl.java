@@ -5,6 +5,9 @@ import java.io.FileOutputStream;
 import java.io.ObjectOutputStream;
 import java.io.ObjectInputStream;
 import java.io.Serializable;
+
+
+import java.util.Hashtable;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -15,8 +18,9 @@ import user.*;
 
 public class DomusControl implements Serializable 
 {
-    private List<User> users = new ArrayList<>();
-    private List<House> houses = new ArrayList<>();
+    private Hashtable<String, User> usersHashTable = new Hashtable<>();
+    private Hashtable<String, House> housesHashTable = new Hashtable<>();
+
     private LocalDateTime tempoSimulado = LocalDateTime.now();
 
     //  File
@@ -39,35 +43,42 @@ public class DomusControl implements Serializable
         return dc;
     }
 
-    // users
-    public void adicionarUtilizador(User u) {
-        users.add(u);
+    // usersHashTable
+
+    public void createStandardUser(String email, String password) 
+    {
+        StandardUser u = new StandardUser(email, password);
+        usersHashTable.put(u.getId(), u);
     }
 
-    public User getUtilizador(String id) {
-        return users.stream()
-                .filter(u -> u.getId().equals(id))
-                .findFirst().orElse(null);
+    public User getUser(String id) 
+    {
+        return usersHashTable.get(id);
     }
 
-    public List<User> getusers() {
-        return users;
+    // housesHashTable
+
+    public void createHouse(String id, String morada) 
+    {
+        House c = new House(id, morada);
+        housesHashTable.put(c.getId(), c);
     }
 
-    // houses
-    public void adicionarCasa(House c) {
-        houses.add(c);
+    public House getHouse(String id) 
+    {
+        return housesHashTable.get(id);
+    }
+    
+    public void associateHouseToUser(String userId, String houseId) 
+    {
+        User u = usersHashTable.get(userId);
+        House h = housesHashTable.get(houseId);
+        if (u != null) 
+        {
+            u.adicionarCasa(h);
+        }
     }
 
-    public House getCasa(String id) {
-        return houses.stream()
-                .filter(c -> c.getId().equals(id))
-                .findFirst().orElse(null);
-    }
-
-    public List<House> gethouses() {
-        return houses;
-    }
 
     // Tempo simulado 
     public LocalDateTime getTempo() {
