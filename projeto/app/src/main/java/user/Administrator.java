@@ -11,15 +11,16 @@ public class Administrator extends User
         super(email, password);
     }
 
-    public House criarCasa(String id, String morada) {
-        House c = new House(id, morada);
-        adicionarCasa(c);
+    public House criarCasa(String id, String morada) 
+    {
+        House c = new House(morada);
+        //adicionarCasa(c);
         return c;
     }
 
     public Room criarDivisao(House casa, String id, String nome) {
         Room d = new Room(id, nome);
-        casa.adicionarDivisao(d);
+        casa.addRoom(d);
         return d;
     }
 

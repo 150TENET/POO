@@ -6,6 +6,8 @@ import java.io.ObjectOutputStream;
 import java.io.ObjectInputStream;
 import java.io.Serializable;
 
+import java.util.Map;
+import java.util.HashMap;
 
 import java.util.Hashtable;
 import java.time.LocalDateTime;
@@ -18,8 +20,8 @@ import user.*;
 
 public class DomusControl implements Serializable 
 {
-    private Hashtable<String, User> usersHashTable = new Hashtable<>();
-    private Hashtable<String, House> housesHashTable = new Hashtable<>();
+    private Map<String, User> usersMap = new HashMap<>();
+    private Map<String, House> housesMap = new HashMap<>();
 
     private LocalDateTime tempoSimulado = LocalDateTime.now();
 
@@ -48,34 +50,34 @@ public class DomusControl implements Serializable
     public void createStandardUser(String email, String password) 
     {
         StandardUser u = new StandardUser(email, password);
-        usersHashTable.put(u.getId(), u);
+        usersMap.put(u.getEmail(), u);
     }
 
     public User getUser(String id) 
     {
-        return usersHashTable.get(id);
+        return usersMap.get(id);
     }
 
     // housesHashTable
 
-    public void createHouse(String id, String morada) 
+    public void createHouse(String morada) 
     {
-        House c = new House(id, morada);
-        housesHashTable.put(c.getId(), c);
+        House c = new House(morada);
+        housesMap.put(c.getId(), c);
     }
 
     public House getHouse(String id) 
     {
-        return housesHashTable.get(id);
+        return housesMap.get(id);
     }
     
     public void associateHouseToUser(String userId, String houseId) 
     {
-        User u = usersHashTable.get(userId);
-        House h = housesHashTable.get(houseId);
+        User u = usersMap.get(userId);
+        House h = housesMap.get(houseId);
         if (u != null) 
         {
-            u.adicionarCasa(h);
+            //u.adicionarCasa(h);
         }
     }
 

@@ -6,22 +6,27 @@ import java.util.List;
 public class House 
 {
     private String id;
-    private String morada;
-    private List<Room> divisoes;
+    private String address;
+    private List<Room> rooms;
 
-    public House(String id, String morada) {
-        this.id = id;
-        this.morada = morada;
-        this.divisoes = new ArrayList<>();
+    public House(String address) 
+    {
+        this.address = address;
+        this.rooms = new ArrayList<>();
     }
 
-    public void adicionarDivisao(Room d) { divisoes.add(d); }
-    public List<Room> getDivisoes()      { return divisoes; }
+    // Setters e Getters
+
+    public void setId(String id)            { this.id = id; }
+    public void setAddress(String address)  { this.address = address; }
+
     public String getId()                   { return id; }
-    public String getMorada()               { return morada; }
+    public String getAddress()              { return address; }
+    public List<Room> getRooms()            { return rooms; }
 
-    @Override
-    public String toString() {
-        return morada + " (" + divisoes.size() + " divisões)";
-    }
+    public void addRoom(Room room)          { rooms.add(room); }
+    public void removeRoom(Room room)       { rooms.remove(room); }
+
+
+
 }
