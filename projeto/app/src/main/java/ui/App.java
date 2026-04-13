@@ -8,49 +8,26 @@ import java.lang.System;
 // import place.*;
 // import user.*;
 
-public class App {
+import core.DomusControl;
+
+public class App 
+{
     public static void main(String[] args) 
     {
-        
-        // load ficheiro
-        
-        
+        UtilitiesUI utilities = new UtilitiesUI();
+        DomusControl domusControl = new DomusControl();
+        LoginPage loginPage = new LoginPage();
+
         Scanner scan = new Scanner(System.in);
-        System.out.println("Bem-vindo!");
-        System.out.println("Insira o seu email e password para iniciar sessão.");
 
-        String email;
-        String password;
+        while (!(scan.nextLine().equals("quit")))
+        {
+            loginPage.displayLoginPage();
 
-        System.out.println("Email: ");
-        email = scan.nextLine();
-        
-        System.out.println("Password: ");
-        password = scan.nextLine();
+        }
 
-        clearConsole();
-        // processo de checar se esta presente na database
-
-        System.out.println("Iniciando sessão para " + email + " com password " + password + "...");
-        System.out.println("Sessão iniciada com sucesso!");
 
         scan.close();
-
     }
-
-    public static void clearConsole() {
-    try {
-        if (System.getProperty("os.name").contains("Windows")) {
-            new ProcessBuilder("cmd", "/c", "cls").inheritIO().start().waitFor();
-        } else {
-            new ProcessBuilder("clear").inheritIO().start().waitFor();
-        }
-    } catch (Exception e) {
-        // Handle potential errors
-        e.printStackTrace();
-    }
-}
-
-
 }
 
