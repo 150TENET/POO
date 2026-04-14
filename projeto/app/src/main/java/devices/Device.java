@@ -74,19 +74,4 @@ public abstract class Device implements Serializable {
         this.state = !this.state;
     }
 
-<<<<<<< HEAD
-    @Override
-    public String toString() {
-        return "Device{" +
-                "id='" + id + '\'' +
-                ", brand='" + brand + '\'' +
-                ", model='" + model + '\'' +
-                ", wattage=" + wattage +
-                ", state=" + state +
-                '}';
-    }
-
-    public abstract Device clone();
-=======
->>>>>>> refs/remotes/origin/main
 }
