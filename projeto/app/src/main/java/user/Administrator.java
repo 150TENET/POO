@@ -11,23 +11,6 @@ public class Administrator extends User
         super(email, password);
     }
 
-    public House criarCasa(String id, String morada) 
-    {
-        House c = new House(morada);
-        //adicionarCasa(c);
-        return c;
-    }
-
-    public Room criarDivisao(House casa, String id, String nome) {
-        Room d = new Room(id, nome);
-        casa.addRoom(d);
-        return d;
-    }
-
-    public void adicionarDispositivo(Room divisao, Device dispositivo) {
-        divisao.adicionarDispositivo(dispositivo);
-    }
-
     @Override
     public String getTipo() { return "Administrador"; }
 }

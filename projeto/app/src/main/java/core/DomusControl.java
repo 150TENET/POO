@@ -9,8 +9,9 @@ import java.io.Serializable;
 import java.util.Map;
 import java.util.HashMap;
 
-import java.util.Hashtable;
 import java.time.LocalDateTime;
+
+import java.util.Hashtable;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -63,7 +64,7 @@ public class DomusControl implements Serializable
     public void createHouse(String morada) 
     {
         House c = new House(morada);
-        housesMap.put(c.getId(), c);
+        housesMap.put(c.getAddress(), c);
     }
 
     public House getHouse(String id) 

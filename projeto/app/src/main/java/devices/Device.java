@@ -74,6 +74,7 @@ public abstract class Device implements Serializable {
         this.state = !this.state;
     }
 
+<<<<<<< HEAD
     @Override
     public String toString() {
         return "Device{" +
@@ -86,4 +87,6 @@ public abstract class Device implements Serializable {
     }
 
     public abstract Device clone();
+=======
+>>>>>>> refs/remotes/origin/main
 }
