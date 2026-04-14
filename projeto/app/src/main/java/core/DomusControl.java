@@ -21,10 +21,26 @@ import user.*;
 
 public class DomusControl implements Serializable 
 {
-    private Map<String, User> usersMap = new HashMap<>();
-    private Map<String, House> housesMap = new HashMap<>();
+    private Map<String, User> usersMap;
+    private Map<String, House> housesMap;
+
+    private User currentUser;
 
     private LocalDateTime tempoSimulado = LocalDateTime.now();
+
+    // Construtor
+
+    public DomusControl() 
+    {
+        this.usersMap = new HashMap<>();
+        this.housesMap = new HashMap<>();
+        this.currentUser = null;
+    }
+
+    // Current User
+
+    public void setCurrentUser(User user) { this.currentUser = user; }
+    public User getCurrentUser()          { return currentUser; }
 
     //  File
 
@@ -48,10 +64,11 @@ public class DomusControl implements Serializable
 
     // usersHashTable
 
-    public void createStandardUser(String email, String password) 
+    public User createUser(String email, String password) 
     {
-        StandardUser u = new StandardUser(email, password);
+        User u = new User(email, password);
         usersMap.put(u.getEmail(), u);
+        return u;
     }
 
     public User getUser(String id) 
@@ -61,10 +78,11 @@ public class DomusControl implements Serializable
 
     // housesHashTable
 
-    public void createHouse(String morada) 
+    public House createHouse(String morada) 
     {
         House c = new House(morada);
         housesMap.put(c.getAddress(), c);
+        return c;
     }
 
     public House getHouse(String id) 
@@ -94,4 +112,3 @@ public class DomusControl implements Serializable
     }
 
 }
-

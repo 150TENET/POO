@@ -5,7 +5,7 @@ import place.*;
 import java.util.ArrayList;
 import java.util.List;
 
-public abstract class User 
+public class User 
 {
     private String nome;
     private String email;
@@ -38,7 +38,11 @@ public abstract class User
         return this.email.equals(email) && this.password.equals(password);
     }
 
-    public abstract String getTipo();
+    public String getTipo()
+    {
+        return "Utilizador";
+
+    }
 
 
 }

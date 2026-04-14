@@ -3,10 +3,10 @@ package user;
 import place.*;
 import devices.*;
 
-public class Administrator extends User 
+public class Admin extends User 
 {
 
-    public Administrator( String email, String password) 
+    public Admin( String email, String password) 
     {
         super(email, password);
     }

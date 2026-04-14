@@ -2,28 +2,57 @@ package ui;
 
 import java.util.Scanner;
 
-import java.lang.System;
+import core.DomusControl;
 
 // import devices.*;
 // import place.*;
 // import user.*;
 
-import core.DomusControl;
-
 public class App 
 {
     public static void main(String[] args) 
     {
-        UtilitiesUI utilities = new UtilitiesUI();
-        DomusControl domusControl = new DomusControl();
-        LoginPage loginPage = new LoginPage();
-
         Scanner scan = new Scanner(System.in);
-
+        DomusControl domusControl = new DomusControl();
+        System.out.println("Bem-vindo ao DomusControl!");
+        System.out.println("Insira o nome do ficheiro para carregar o estado do sistema (ou 'new' para iniciar um novo sistema): ");
+        String filename = scan.nextLine();
+        
+        if (!filename.equals("new")) 
+        {
+            try 
+            {
+                domusControl = DomusControl.loadStateFile(filename);
+                System.out.println("Estado do sistema carregado com sucesso!");
+            }
+            catch (Exception e) 
+            {
+                System.out.println("Erro ao carregar estado do sistema: " + e.getMessage());
+                System.out.println("A iniciar novo sistema em memória.");
+                CreateUser createUser = new CreateUser();
+                createUser.displayCreateUserPage(domusControl);
+            }
+        } 
+        else 
+        {
+            System.out.println("A iniciar novo sistema em memória.");
+            CreateUser createUser = new CreateUser();
+            createUser.displayCreateUserPage(domusControl);
+        }
+        
+        LoginPage loginPage = new LoginPage();
         while (!(scan.nextLine().equals("quit")))
         {
             loginPage.displayLoginPage();
 
+        }
+        String outputFile = filename.equals("new") ? "domus_state.dat" : filename;
+        try {
+            domusControl.saveStateFile(outputFile);
+            System.out.println("Estado do sistema guardado em: " + outputFile);
+        }
+        catch (Exception e) {
+            System.out.println("Erro ao guardar estado do sistema: " + e.getMessage());
         }
 
 

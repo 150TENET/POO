@@ -2,8 +2,6 @@ package place;
 
 import devices.*;
 
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Map;
 import java.util.HashMap;
 
@@ -28,5 +26,7 @@ public class Room
     public String getName()                     { return name; }
 
     public void addDeviceToRoom(Device device)  { devices.put(device.getId(), device); }
+    public void removeDeviceFromRoom(String id) { devices.remove(id); }
+    public Device getDevice(String id)          { return devices.get(id); }
  
 }
