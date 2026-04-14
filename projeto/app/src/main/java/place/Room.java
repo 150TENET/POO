@@ -4,27 +4,29 @@ import devices.*;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import java.util.HashMap;
 
 public class Room 
 {
     private String id;
-    private String nome;
-    private List<Device> dispositivos;
+    private String name;
+    private Map<String, Device> devices;
 
-    public Room(String id, String nome) {
+    public Room(String id, String name) 
+    {
         this.id = id;
-        this.nome = nome;
-        this.dispositivos = new ArrayList<>();
+        this.name = name;
+        this.devices = new HashMap<>();
     }
 
-    public void adicionarDispositivo(Device d) { dispositivos.add(d); }
-    public List<Device> getDispositivos()      { return dispositivos; }
-    public String getId()                           { return id; }
-    public String getNome()                         { return nome; }
-    public int numDispositivos()                    { return dispositivos.size(); }
+    // Setters e Getters
+    public void setId(String id)                { this.id = id; }
+    public void setName(String name)            { this.name = name; }
 
-    @Override
-    public String toString() {
-        return nome + " (" + dispositivos.size() + " dispositivos)";
-    }
+    public String getId()                       { return id; }
+    public String getName()                     { return name; }
+
+    public void addDeviceToRoom(Device device)  { devices.put(device.getId(), device); }
+ 
 }

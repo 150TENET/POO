@@ -35,8 +35,4 @@ public abstract class Device
     //Ligar e Desligar
     public void switchState() { this.state = !this.state; } 
 
-    @Override
-    public String toString() {
-        return "[" + id + "] " + brand + " " + model + " | " + getState();
-    }
 }
