@@ -16,6 +16,11 @@ public class App
         DomusControl domusControl = new DomusControl();
         System.out.println("Bem-vindo ao DomusControl!");
         System.out.println("Insira o nome do ficheiro para carregar o estado do sistema (ou 'new' para iniciar um novo sistema): ");
+        if (!scan.hasNextLine()) {
+            System.out.println("Sem input disponível. A terminar aplicação.");
+            scan.close();
+            return;
+        }
         String filename = scan.nextLine();
         
         if (!filename.equals("new")) 
@@ -30,20 +35,24 @@ public class App
                 System.out.println("Erro ao carregar estado do sistema: " + e.getMessage());
                 System.out.println("A iniciar novo sistema em memória.");
                 CreateUser createUser = new CreateUser();
-                createUser.displayCreateUserPage(domusControl);
+                createUser.displayCreateUserPage(domusControl, scan);
             }
         } 
         else 
         {
             System.out.println("A iniciar novo sistema em memória.");
             CreateUser createUser = new CreateUser();
-            createUser.displayCreateUserPage(domusControl);
+            createUser.displayCreateUserPage(domusControl, scan);
         }
         
         LoginPage loginPage = new LoginPage();
-        while (!(scan.nextLine().equals("quit")))
+        while (scan.hasNextLine())
         {
-            loginPage.displayLoginPage();
+            String command = scan.nextLine();
+            if (command.equals("quit")) {
+                break;
+            }
+            loginPage.displayLoginPage(scan);
 
         }
         String outputFile = filename.equals("new") ? "domus_state.dat" : filename;
