@@ -74,4 +74,6 @@ public abstract class Device implements Serializable {
         this.state = !this.state;
     }
 
+    public abstract Device clone();
+
 }
