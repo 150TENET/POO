@@ -1,41 +1,148 @@
 package place;
 
+import java.io.Serializable;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
-public class House 
-{
+import devices.Device;
+
+public class House implements Serializable {
+    private String id;
     private String address;
-    private List<Room> rooms;
-    private String adminID;
-    private List<String> usersIDs;
+    private Map<String, Room> rooms;
 
-    public House(String address) 
-    {
+    public House(String id, String address) {
+        this.id = id;
         this.address = address;
-        this.rooms = new ArrayList<>();
-        this.adminID = null;
-        this.usersIDs = new ArrayList<>();
+        this.rooms = new HashMap<>();
     }
 
-    // Setters e Getters
+    public House(House other) {
+        this.id = other.id;
+        this.address = other.address;
+        this.rooms = new HashMap<>();
 
-    public void setAddress(String address)  { this.address = address; }
-    public void setAdminID(String adminID)  { this.adminID = adminID; }
+        for (Room r : other.rooms.values()) {
+            this.rooms.put(r.getId(), r.clone());
+        }
+    }
 
-    public String getAddress()              { return address; }
-    public String getAdminID()              { return adminID; }
+    public String getId() {
+        return id;
+    }
 
-    public void addRoom(Room room)          { rooms.add(room); }
-    public void removeRoom(Room room)       { rooms.remove(room); }
+    public String getAddress() {
+        return address;
+    }
 
+    public void setAddress(String address) {
+        this.address = address;
+    }
 
-    public boolean isAdmin(String userID)   { return userID.equals(adminID); }
+    public boolean hasRoom(String roomId) {
+        return this.rooms.containsKey(roomId);
+    }
 
-    public void addUser(String userID)      { usersIDs.add(userID); }
-    public void removeUser(String userID)   { usersIDs.remove(userID); }
-    public boolean isUser(String userID)    { return usersIDs.contains(userID); }
-    
+    public void addRoom(Room room) {
+        if (room != null) {
+            this.rooms.put(room.getId(), room.clone());
+        }
+    }
 
+    public Room getRoom(String roomId) {
+        Room r = this.rooms.get(roomId);
+        return (r == null) ? null : r.clone();
+    }
 
+    public Room getRoomInternal(String roomId) {
+        return this.rooms.get(roomId);
+    }
+
+    public void removeRoom(String roomId) {
+        this.rooms.remove(roomId);
+    }
+
+    public int getNumberOfRooms() {
+        return this.rooms.size();
+    }
+
+    public List<Room> getRooms() {
+        List<Room> copy = new ArrayList<>();
+
+        for (Room r : this.rooms.values()) {
+            copy.add(r.clone());
+        }
+
+        return copy;
+    }
+
+    public void addDeviceToRoom(String roomId, Device device) {
+        Room room = this.rooms.get(roomId);
+        if (room != null && device != null) {
+            room.addDevice(device);
+        }
+    }
+
+    public Device getDeviceFromRoom(String roomId, String deviceId) {
+        Room room = this.rooms.get(roomId);
+        if (room == null) {
+            return null;
+        }
+
+        return room.getDevice(deviceId);
+    }
+
+    public void removeDeviceFromRoom(String roomId, String deviceId) {
+        Room room = this.rooms.get(roomId);
+        if (room != null) {
+            room.removeDevice(deviceId);
+        }
+    }
+
+    public void turnOnDeviceInRoom(String roomId, String deviceId) {
+        Room room = this.rooms.get(roomId);
+        if (room != null) {
+            room.turnOnDevice(deviceId);
+        }
+    }
+
+    public void turnOffDeviceInRoom(String roomId, String deviceId) {
+        Room room = this.rooms.get(roomId);
+        if (room != null) {
+            room.turnOffDevice(deviceId);
+        }
+    }
+
+    public void toggleDeviceInRoom(String roomId, String deviceId) {
+        Room room = this.rooms.get(roomId);
+        if (room != null) {
+            room.toggleDevice(deviceId);
+        }
+    }
+
+    public int getNumberOfDevices() {
+        int total = 0;
+
+        for (Room r : this.rooms.values()) {
+            total += r.getNumberOfDevices();
+        }
+
+        return total;
+    }
+
+    public House clone() {
+        return new House(this);
+    }
+
+    @Override
+    public String toString() {
+        return "House{" +
+                "id='" + id + '\'' +
+                ", address='" + address + '\'' +
+                ", numberOfRooms=" + rooms.size() +
+                ", numberOfDevices=" + getNumberOfDevices() +
+                '}';
+    }
 }

@@ -2,28 +2,20 @@ package ui;
 
 import java.util.Scanner;
 
-import core.*;
-import place.*;
-
+import core.DomusControl;
 
 public class CreateHouse 
 {
-    private UtilitiesUI utilities = new UtilitiesUI();
-
-    public void displayCreateHousePage(DomusControl domusControl, Scanner scan)
+    public void display(DomusControl domusControl, Scanner scan) 
     {
-        utilities.clearConsole();
-        System.out.println("Criar Casa");
-        System.out.println("Insira o endereço da casa que deseja criar: ");
-        if (!scan.hasNextLine()) {
-            System.out.println("Input terminado durante criação de casa.");
-            return;
-        }
+        System.out.print("ID da casa: ");
+        String id = scan.nextLine();
+
+        System.out.print("Morada: ");
         String address = scan.nextLine();
 
-        House h = domusControl.createHouse(address);
-        h.setAdminID(domusControl.getCurrentUser().getEmail());
-    }
+        domusControl.createHouse(id, address);
 
-    
+        System.out.println("Casa criada com sucesso!");
+    }
 }

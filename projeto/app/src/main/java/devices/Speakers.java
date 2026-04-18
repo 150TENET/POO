@@ -1,23 +1,37 @@
 package devices;
 
-public class Speakers extends Device 
-{
+public class Speakers extends Device {
     private int volume;
 
-    public Speakers(String id, String marca, String modelo, double consumoHora, int volume) 
-    {
-        super(id, marca, modelo, consumoHora);
-        this.volume = volume;
+    public Speakers(String id, String brand, String model, double wattage, int volume) {
+        super(id, brand, model, wattage);
+        setVolume(volume);
     }
 
-    // Setters e Getters
-
-    public void setVolume(int v) 
-    {
-        if (v >= 0 && v <= 100) this.volume = v;
+    public Speakers(Speakers other) {
+        super(other);
+        this.volume = other.volume;
     }
 
-    public int getVolume() { return volume; }
+    public void setVolume(int volume) {
+        if (volume >= 0 && volume <= 100) {
+            this.volume = volume;
+        }
+    }
 
+    public int getVolume() {
+        return volume;
+    }
 
+    @Override
+    public Speakers clone() {
+        return new Speakers(this);
+    }
+
+    @Override
+    public String toString() {
+        return "Speakers{" +
+                "volume=" + volume +
+                "} " + super.toString();
+    }
 }

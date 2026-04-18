@@ -2,44 +2,35 @@ package ui;
 
 import java.util.Scanner;
 
+import core.DomusControl;
+import user.User;
+
 public class LoginPage
 {
     private UtilitiesUI utilities = new UtilitiesUI();
 
-    public LoginPage()
-    {
-    }
-
-    public void displayLoginPage(Scanner scan)
+    public boolean displayLoginPage(DomusControl domusControl, Scanner scan)
     {
         System.out.println("Bem-vindo!");
         System.out.println("Insira o seu email e password para iniciar sessão.");
 
-        String email;
-        String password;
+        System.out.print("Email: ");
+        String email = scan.nextLine();
 
-        System.out.println("Email: ");
-        if (!scan.hasNextLine()) {
-            System.out.println("Input terminado durante login.");
-            return;
-        }
-        email = scan.nextLine();
+        System.out.print("Password: ");
+        String password = scan.nextLine();
 
-        System.out.println("Password: ");
-        if (!scan.hasNextLine()) {
-            System.out.println("Input terminado durante login.");
-            return;
-        }
-        password = scan.nextLine();
+        User user = domusControl.getUserInternal(email);
 
         utilities.clearConsole();
-        // processo de checar se esta presente na database
 
-        System.out.println("Iniciando sessão para " + email + " com password " + password + "...");
-        System.out.println("Sessão iniciada com sucesso!");
-
+        if (user != null && user.login(email, password)) {
+            System.out.println("Sessão iniciada com sucesso!");
+            System.out.println("Bem-vindo, " + email + "!");
+            return true;
+        } else {
+            System.out.println("Email ou password incorretos.");
+            return false;
+        }
     }
-
-
-
 }

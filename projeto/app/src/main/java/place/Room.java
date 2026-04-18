@@ -1,32 +1,114 @@
 package place;
 
-import devices.*;
-
-import java.util.Map;
+import java.io.Serializable;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
-public class Room 
-{
+import devices.Device;
+
+public class Room implements Serializable {
     private String id;
     private String name;
     private Map<String, Device> devices;
 
-    public Room(String id, String name) 
-    {
+    public Room(String id, String name) {
         this.id = id;
         this.name = name;
         this.devices = new HashMap<>();
     }
 
-    // Setters e Getters
-    public void setId(String id)                { this.id = id; }
-    public void setName(String name)            { this.name = name; }
+    public Room(Room other) {
+        this.id = other.id;
+        this.name = other.name;
+        this.devices = new HashMap<>();
 
-    public String getId()                       { return id; }
-    public String getName()                     { return name; }
+        for (Device d : other.devices.values()) {
+            this.devices.put(d.getId(), d.clone());
+        }
+    }
 
-    public void addDeviceToRoom(Device device)  { devices.put(device.getId(), device); }
-    public void removeDeviceFromRoom(String id) { devices.remove(id); }
-    public Device getDevice(String id)          { return devices.get(id); }
- 
+    public String getId() {
+        return id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public boolean hasDevice(String deviceId) {
+        return this.devices.containsKey(deviceId);
+    }
+
+    public void addDevice(Device device) {
+        if (device != null) {
+            this.devices.put(device.getId(), device.clone());
+        }
+    }
+
+    public Device getDevice(String deviceId) {
+        Device d = this.devices.get(deviceId);
+        return (d == null) ? null : d.clone();
+    }
+
+    public Device getDeviceInternal(String deviceId) {
+        return this.devices.get(deviceId);
+    }
+
+    public void removeDevice(String deviceId) {
+        this.devices.remove(deviceId);
+    }
+
+    public int getNumberOfDevices() {
+        return this.devices.size();
+    }
+
+    public List<Device> getDevices() {
+        List<Device> copy = new ArrayList<>();
+
+        for (Device d : this.devices.values()) {
+            copy.add(d.clone());
+        }
+
+        return copy;
+    }
+
+    public void turnOnDevice(String deviceId) {
+        Device d = this.devices.get(deviceId);
+        if (d != null) {
+            d.turnOn();
+        }
+    }
+
+    public void turnOffDevice(String deviceId) {
+        Device d = this.devices.get(deviceId);
+        if (d != null) {
+            d.turnOff();
+        }
+    }
+
+    public void toggleDevice(String deviceId) {
+        Device d = this.devices.get(deviceId);
+        if (d != null) {
+            d.switchState();
+        }
+    }
+
+    public Room clone() {
+        return new Room(this);
+    }
+
+    @Override
+    public String toString() {
+        return "Room{" +
+                "id='" + id + '\'' +
+                ", name='" + name + '\'' +
+                ", numberOfDevices=" + devices.size() +
+                '}';
+    }
 }

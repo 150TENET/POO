@@ -3,22 +3,34 @@ package user;
 import java.util.ArrayList;
 import java.util.List;
 
-public class StandardUser extends User 
-{
-    private List<String> cenarios;
+public class StandardUser extends User {
+    private List<String> scenarios;
 
-    public StandardUser(String email, String password) 
-    {
+    public StandardUser(String email, String password) {
         super(email, password);
-        this.cenarios = new ArrayList<>();
+        this.scenarios = new ArrayList<>();
     }
 
-    public void criarCenario(String nomeCenario) {
-        cenarios.add(nomeCenario);
+    public StandardUser(StandardUser other) {
+        super(other);
+        this.scenarios = new ArrayList<>(other.scenarios);
     }
 
-    public List<String> getCenarios() { return cenarios; }
+    public void createScenario(String scenarioName) {
+        scenarios.add(scenarioName);
+    }
+
+    public List<String> getScenarios() {
+        return new ArrayList<>(scenarios);
+    }
 
     @Override
-    public String getTipo() { return "Utilizador Comum"; }
+    public String getType() {
+        return "Standard User";
+    }
+
+    @Override
+    public StandardUser clone() {
+        return new StandardUser(this);
+    }
 }
