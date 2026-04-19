@@ -7,7 +7,7 @@ import user.User;
 
 public class LoginPage
 {
-    private UtilitiesUI utilities = new UtilitiesUI();
+    private final UtilitiesUI utilities = new UtilitiesUI();
 
     public boolean displayLoginPage(DomusControl domusControl, Scanner scan)
     {
@@ -22,7 +22,7 @@ public class LoginPage
 
         User user = domusControl.getUser(email);
 
-        utilities.clearConsole();
+        UtilitiesUI.clearConsole();
 
         if (user != null && user.login(email, password)) 
         {

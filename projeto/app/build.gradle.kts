@@ -43,5 +43,13 @@ tasks.named<Test>("test") {
 }
 
 tasks.named<JavaExec>("run") {
-    standardInput = System.`in`
+    // Allows System.in to work (keyboard input)
+    standardInput = System.`in` 
+    
+    // Forces the running JVM to use UTF-8 for Portuguese characters
+    jvmArgs("-Dfile.encoding=UTF-8", "-Dsun.stdout.encoding=UTF-8", "-Dsun.stderr.encoding=UTF-8")
+}
+
+tasks.withType<JavaCompile>().configureEach {
+    options.encoding = "UTF-8"
 }

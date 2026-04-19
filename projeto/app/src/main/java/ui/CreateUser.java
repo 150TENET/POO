@@ -16,7 +16,7 @@ public class CreateUser
         System.out.print("Password: ");
         String password = scan.nextLine();
 
-        domusControl.createStandardUser(email, password);
+        domusControl.createUser(email, password);
 
         System.out.println("Utilizador criado com sucesso!");
     }
