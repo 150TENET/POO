@@ -20,15 +20,19 @@ public class LoginPage
         System.out.print("Password: ");
         String password = scan.nextLine();
 
-        User user = domusControl.getUserInternal(email);
+        User user = domusControl.getUser(email);
 
         utilities.clearConsole();
 
-        if (user != null && user.login(email, password)) {
+        if (user != null && user.login(email, password)) 
+        {
+            domusControl.setCurrentUser(user);
             System.out.println("Sessão iniciada com sucesso!");
             System.out.println("Bem-vindo, " + email + "!");
             return true;
-        } else {
+        } 
+        else     
+        {
             System.out.println("Email ou password incorretos.");
             return false;
         }

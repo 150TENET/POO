@@ -15,20 +15,25 @@ import place.Room;
 import user.StandardUser;
 import user.User;
 
-public class DomusControl implements Serializable {
-    private Map<String, User> usersMap;
-    private Map<String, House> housesMap;
+public class DomusControl implements Serializable 
+{
+    private final Map<String, User> usersMap;
+    private final Map<String, House> housesMap;
+
+    private transient String currentUserEmail;
 
     private LocalDateTime simulatedTime;
 
-    public DomusControl() {
+    public DomusControl() 
+    {
         this.usersMap = new HashMap<>();
         this.housesMap = new HashMap<>();
         this.simulatedTime = LocalDateTime.now();
     }
 
     // File
-    public void saveStateFile(String filename) throws Exception {
+    public void saveStateFile(String filename) throws Exception 
+    {
         FileOutputStream fos = new FileOutputStream(filename);
         ObjectOutputStream oos = new ObjectOutputStream(fos);
         oos.writeObject(this);
@@ -36,7 +41,8 @@ public class DomusControl implements Serializable {
         oos.close();
     }
 
-    public static DomusControl loadStateFile(String filename) throws Exception {
+    public static DomusControl loadStateFile(String filename) throws Exception 
+    {
         FileInputStream fis = new FileInputStream(filename);
         ObjectInputStream ois = new ObjectInputStream(fis);
         DomusControl dc = (DomusControl) ois.readObject();
@@ -44,46 +50,70 @@ public class DomusControl implements Serializable {
         return dc;
     }
 
+    // Current User
+
+    public String getCurrentUser() 
+    {
+        return currentUserEmail;
+    }
+
+    public void setCurrentUser(User user) 
+    {
+        this.currentUserEmail = (user == null) ? null : user.getEmail();
+    }
+
+    public void setCurrentUser(String email) 
+    {
+        if (usersMap.containsKey(email)) 
+        {
+            this.currentUserEmail = email;
+        }
+        else 
+        {
+            this.currentUserEmail = null;
+            System.out.println("[DomusControl] Attempted to set current user to non-existent email: " + email);
+        }
+    }
+
+
     // Users
-    public void createStandardUser(String email, String password) {
+
+    public void createStandardUser(String email, String password) 
+    {
         StandardUser user = new StandardUser(email, password);
         this.usersMap.put(user.getEmail(), user);
     }
 
-    public boolean hasUser(String email) {
+    public boolean hasUser(String email) 
+    {
         return this.usersMap.containsKey(email);
     }
 
-    public User getUser(String email) {
+    public User getUser(String email) 
+    {
         User u = this.usersMap.get(email);
         return (u == null) ? null : u.clone();
     }
 
-    // Internal use
-    public User getUserInternal(String email) {
-        return this.usersMap.get(email);
+    // Houses
+    public House createHouse(String id, String address, String adminID) 
+    {
+        House house = new House(id, address, adminID);
+        this.housesMap.put(house.getId(), house);
+        return house.clone();
     }
 
-    // Houses
-   public House createHouse(String id, String address) {
-    House house = new House(id, address);
-    this.housesMap.put(house.getId(), house);
-    return house.clone();
-}
-
-    public boolean hasHouse(String id) {
+    public boolean hasHouse(String id) 
+    {
         return this.housesMap.containsKey(id);
     }
 
-    public House getHouse(String id) {
+    public House getHouse(String id) 
+    {
         House h = this.housesMap.get(id);
         return (h == null) ? null : h.clone();
     }
 
-    // Internal use
-    public House getHouseInternal(String id) {
-        return this.housesMap.get(id);
-    }
 
     public void associateHouseToUser(String userEmail, String houseId) {
         User user = this.usersMap.get(userEmail);
