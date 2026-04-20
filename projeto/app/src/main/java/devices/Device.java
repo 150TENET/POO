@@ -76,4 +76,15 @@ public abstract class Device implements Serializable {
 
     public abstract Device clone();
 
+
+// Específico para SmartPlug
+private boolean on;
+
+public boolean isOn() {
+    return on;
+}
+
+protected void setOn(boolean on) {
+    this.on = on;
+}
 }
