@@ -1,6 +1,6 @@
 package devices;
 
-public class Curtain extends Device {
+public abstract class Curtain extends Device {
 
     private int openness; 
 
@@ -34,8 +34,5 @@ public class Curtain extends Device {
         return "Cortina aberta a " + openness + "%";
     }
 
-    @Override
-    public Device clone() {
-        throw new UnsupportedOperationException("Not supported yet.");
-    }
+    
 }
