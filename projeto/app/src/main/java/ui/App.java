@@ -30,7 +30,7 @@ public class App
         {
             try 
             {
-                domusControl = DomusControl.loadStateFile(filename);
+                domusControl = DomusControl.loadStateFile("data/" + filename);
                 System.out.println("Estado do sistema carregado com sucesso!");
             }
             catch (Exception e) 
@@ -134,7 +134,7 @@ public class App
         //     }
         // }
 
-        String outputFile = filename.equals("new") ? "domus_state.dat" : filename;
+        String outputFile = filename.equals("new") ? "data/domus_state.dat" : "data/" + filename;
 
         try {
             domusControl.saveStateFile(outputFile);
