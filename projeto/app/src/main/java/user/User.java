@@ -1,8 +1,11 @@
 package user;
 
 import java.io.Serializable;
-import java.util.Map;
+import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 import place.House;
 
@@ -71,16 +74,31 @@ public class User implements Serializable
         else 
         {
             int count = 1;
-            for (House h : housesMap.values()) 
+            List<House> orderedHouses = new ArrayList<>(housesMap.values());
+            orderedHouses.sort(Comparator.comparing(House::getAddress).thenComparing(House::getId));
+
+            for (House h : orderedHouses) 
             {
                 System.out.println("- " + count + ": " + h.getAddress());
                 count++;
-                if (count >= numberHouses) 
+                if (count > numberHouses) 
                 {
                     break;
                 }
             }
         }
+    }
+
+    public House getHouseByIndex(int index)
+    {
+        if (index < 1 || index > this.housesMap.size())
+        {
+            return null;
+        }
+
+        List<House> orderedHouses = new ArrayList<>(housesMap.values());
+        orderedHouses.sort(Comparator.comparing(House::getAddress).thenComparing(House::getId));
+        return orderedHouses.get(index - 1).clone();
     }
 
 

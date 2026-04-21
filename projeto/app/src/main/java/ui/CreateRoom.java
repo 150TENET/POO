@@ -11,6 +11,11 @@ public class CreateRoom
         System.out.print("ID da casa: ");
         String houseId = scan.nextLine();
 
+        this.display(domusControl, scan, houseId);
+    }
+
+    public void display(DomusControl domusControl, Scanner scan, String houseId)
+    {
         System.out.print("ID da divisão: ");
         String roomId = scan.nextLine();
 

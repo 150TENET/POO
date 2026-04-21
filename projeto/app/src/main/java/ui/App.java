@@ -80,7 +80,7 @@ public class App
         while (running)
         {
             UserMainMenu userMainMenu = new UserMainMenu();
-            running = userMainMenu.userMainMenu(domusControl, scan);
+            running = userMainMenu.display(domusControl, scan);
         }
 
 

@@ -3,11 +3,12 @@ package ui;
 import java.util.Scanner;
 
 import core.DomusControl;
+import place.House;
 import user.User;
 
 public class UserMainMenu 
 {
-    public boolean userMainMenu(DomusControl domusControl, Scanner scan) 
+    public boolean display(DomusControl domusControl, Scanner scan) 
     {
         UtilitiesUI.clearConsole();
 
@@ -24,11 +25,14 @@ public class UserMainMenu
         System.out.println("As suas casas:");
         u.listHouses(u.getHouseCount());
 
+        System.out.println("Selecione o numero de uma casa para gerir essa casa");
         System.out.println("0 - Criar nova casa");
         System.out.println("quit - Guardar e sair");
         System.out.print("Escolha uma opção: ");
 
-        switch (scan.nextLine()) 
+        String option = scan.nextLine().trim();
+
+        switch (option) 
         {
             case "0":
                 CreateHouse createHouse = new CreateHouse();
@@ -37,6 +41,25 @@ public class UserMainMenu
 
             case "quit":
                 return false;
+
+            default:
+                try
+                {
+                    int selectedIndex = Integer.parseInt(option);
+                    House selectedHouse = u.getHouseByIndex(selectedIndex);
+                    
+                    if (selectedHouse == null)
+                    {
+                        System.out.println("Casa inválida.");
+                        return true;
+                    }
+
+                    System.out.println("Casa selecionada: " + selectedHouse.getId());
+                }
+                catch (NumberFormatException e)
+                {
+                    System.out.println("Opcao inválida.");
+                }
 
         }
 

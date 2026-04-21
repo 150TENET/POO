@@ -11,6 +11,11 @@ public class OperateDevice
         System.out.print("ID da casa: ");
         String houseId = scan.nextLine();
 
+        this.turnOn(domusControl, scan, houseId);
+    }
+
+    public void turnOn(DomusControl domusControl, Scanner scan, String houseId)
+    {
         System.out.print("ID da divisão: ");
         String roomId = scan.nextLine();
 
@@ -27,6 +32,11 @@ public class OperateDevice
         System.out.print("ID da casa: ");
         String houseId = scan.nextLine();
 
+        this.turnOff(domusControl, scan, houseId);
+    }
+
+    public void turnOff(DomusControl domusControl, Scanner scan, String houseId)
+    {
         System.out.print("ID da divisão: ");
         String roomId = scan.nextLine();
 
