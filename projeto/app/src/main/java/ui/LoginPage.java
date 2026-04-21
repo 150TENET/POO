@@ -3,12 +3,9 @@ package ui;
 import java.util.Scanner;
 
 import core.DomusControl;
-import user.User;
 
 public class LoginPage
 {
-    private final UtilitiesUI utilities = new UtilitiesUI();
-
     public boolean displayLoginPage(DomusControl domusControl, Scanner scan)
     {
         System.out.println("Bem-vindo!");
@@ -20,15 +17,9 @@ public class LoginPage
         System.out.print("Password: ");
         String password = scan.nextLine();
 
-        User user = domusControl.getUser(email);
-
-        UtilitiesUI.clearConsole();
-
-        if (user != null && user.login(email, password)) 
+        if (domusControl.hasUser(email) && domusControl.getUser(email).login(email, password)) 
         {
-            domusControl.setCurrentUser(user);
-            System.out.println("Sessão iniciada com sucesso!");
-            System.out.println("Bem-vindo, " + email + "!");
+            domusControl.setCurrentUser(email);
             return true;
         } 
         else     

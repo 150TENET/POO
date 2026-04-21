@@ -66,12 +66,9 @@ public class DomusControl implements Serializable {
         this.currentUserEmail = (user == null) ? null : user.getEmail();
     }
 
-    public void setCurrentUser(String email) {
-        if (usersMap.containsKey(email)) {
-            this.currentUserEmail = email;
-        } else {
-            this.currentUserEmail = null;
-        }
+    public void setCurrentUser(String email) 
+    {
+        this.currentUserEmail = email;
     }
 
     // Users
@@ -91,9 +88,11 @@ public class DomusControl implements Serializable {
     }
 
     // Houses
-    public House createHouse(String id, String address, String adminID) {
+    public House createHouse(String id, String address, String adminID) 
+    {
         House house = new House(id, address, adminID);
         this.housesMap.put(house.getId(), house);
+        associateHouseToUser(adminID, id);
         return house.clone();
     }
 
@@ -110,7 +109,8 @@ public class DomusControl implements Serializable {
         User user = this.usersMap.get(userEmail);
         House house = this.housesMap.get(houseId);
 
-        if (user != null && house != null) {
+        if (user != null && house != null) 
+        {
             user.addHouse(house);
         }
     }

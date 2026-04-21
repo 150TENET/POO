@@ -70,7 +70,7 @@ public class User implements Serializable
         } 
         else 
         {
-            int count = 0;
+            int count = 1;
             for (House h : housesMap.values()) 
             {
                 System.out.println("- " + count + ": " + h.getAddress());
