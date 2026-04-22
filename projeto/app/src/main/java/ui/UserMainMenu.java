@@ -10,8 +10,6 @@ public class UserMainMenu
 {
     public boolean display(DomusControl domusControl, Scanner scan) 
     {
-        UtilitiesUI.clearConsole();
-
         System.out.println("===== MENU PRINCIPAL =====");
 
         String currentUserEmail = domusControl.getCurrentUserString();
@@ -35,8 +33,10 @@ public class UserMainMenu
         switch (option) 
         {
             case "0":
+                UtilitiesUI.clearConsole();
                 CreateHouse createHouse = new CreateHouse();
                 createHouse.display(domusControl, scan);
+                UtilitiesUI.clearConsole();
                 break;
 
             case "quit":
@@ -53,8 +53,14 @@ public class UserMainMenu
                         System.out.println("Casa inválida.");
                         return true;
                     }
+                    HouseMainMenu houseMainMenu = new HouseMainMenu();
 
-                    System.out.println("Casa selecionada: " + selectedHouse.getId());
+                    boolean inHouseMenu = true;
+
+                    while (inHouseMenu)
+                    {
+                        inHouseMenu = houseMainMenu.display(domusControl, scan, selectedHouse.getId());
+                    }
                 }
                 catch (NumberFormatException e)
                 {

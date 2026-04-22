@@ -88,10 +88,11 @@ public class DomusControl implements Serializable {
     }
 
     // Houses
-    public House createHouse(String id, String address, String adminID) 
+    public House createHouse(String address, String adminID) 
     {
+        String id = "h" + (housesMap.size() + 1);
         House house = new House(id, address, adminID);
-        this.housesMap.put(house.getId(), house);
+        this.housesMap.put(id, house);
         associateHouseToUser(adminID, id);
         return house.clone();
     }
@@ -100,7 +101,8 @@ public class DomusControl implements Serializable {
         return this.housesMap.containsKey(id);
     }
 
-    public House getHouse(String id) {
+    public House getHouse(String id) 
+    {
         House h = this.housesMap.get(id);
         return (h == null) ? null : h.clone();
     }

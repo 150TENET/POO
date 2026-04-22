@@ -8,13 +8,10 @@ public class CreateHouse
 {
     public void display(DomusControl domusControl, Scanner scan) 
     {
-        System.out.print("ID da casa: ");
-        String id = scan.nextLine();
-
-        System.out.print("Morada: ");
+        System.out.print("Insira a sua morada: ");
         String address = scan.nextLine();
 
-        domusControl.createHouse(id, address, domusControl.getCurrentUserString());
+        domusControl.createHouse(address, domusControl.getCurrentUserString());
 
         System.out.println("Casa criada com sucesso!");
     }

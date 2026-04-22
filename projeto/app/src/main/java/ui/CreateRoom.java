@@ -6,14 +6,6 @@ import core.DomusControl;
 
 public class CreateRoom 
 {
-    public void display(DomusControl domusControl, Scanner scan) 
-    {
-        System.out.print("ID da casa: ");
-        String houseId = scan.nextLine();
-
-        this.display(domusControl, scan, houseId);
-    }
-
     public void display(DomusControl domusControl, Scanner scan, String houseId)
     {
         System.out.print("ID da divisão: ");

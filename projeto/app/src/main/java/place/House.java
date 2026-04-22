@@ -28,7 +28,8 @@ public class House implements Serializable
         this.adminId = other.adminId;   
         this.rooms = new HashMap<>();
 
-        for (Room r : other.rooms.values()) {
+        for (Room r : other.rooms.values()) 
+        {
             this.rooms.put(r.getId(), r.clone());
         }
     }
