@@ -2,7 +2,6 @@ package ui;
 
 import java.util.Scanner;
 import core.DomusControl;
-import place.House;
 
 public class HouseMainMenu 
 {
@@ -10,17 +9,9 @@ public class HouseMainMenu
     {
         System.out.println("===== MENU DA CASA =====");
 
-        House house = domusControl.getHouse(houseID);
-
-        if (house == null) 
-        {
-            System.out.println("Casa não encontrada.");
-            return false;
-        }
-
-        System.out.println("Morada: " + house.getAddress());
-        System.out.println("Administrador: " + house.getAdminId());
-        System.out.println("Número de divisões: " + house.getNumberOfRooms());
+        System.out.println("Morada: " + domusControl.getHouseAddress(houseID));
+        System.out.println("Administrador: " + domusControl.getHouseAdminId(houseID));
+        System.out.println("Número de divisões: " + domusControl.getHouseNumberOfRooms(houseID));
 
         System.out.println("0 - Criar divisão");
 
@@ -28,6 +19,9 @@ public class HouseMainMenu
     
         switch (option) 
         {
+            
+            case "exit":
+            case "q":
             case "quit":
                 return false;
 

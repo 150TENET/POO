@@ -122,6 +122,24 @@ public class DomusControl implements Serializable
         return (h == null) ? null : h.clone();
     }
 
+    public String getHouseAddress (String houseId) 
+    {
+        House h = this.housesMap.get(houseId);
+        return (h == null) ? null : h.getAddress();
+    }
+
+    public String getHouseAdminId (String houseId) 
+    {
+        House h = this.housesMap.get(houseId);
+        return (h == null) ? null : h.getAdminId();
+    }
+
+    public String getHouseNumberOfRooms (String houseId) 
+    {
+        House h = this.housesMap.get(houseId);
+        return (h == null) ? null : String.valueOf(h.getNumberOfRooms());
+    }
+
     public void associateHouseToUser(String userEmail, String houseId) {
         User user = this.usersMap.get(userEmail);
         House house = this.housesMap.get(houseId);
@@ -144,11 +162,14 @@ public class DomusControl implements Serializable
 
 
     // Rooms
-    public void addRoomToHouse(String houseId, String roomId, String roomName) {
+    public void addRoomToHouse(String houseId, String roomName) 
+    {
         House house = this.housesMap.get(houseId);
 
+        String roomID = houseId +  UUID.randomUUID().toString();
+
         if (house != null) {
-            house.addRoom(new Room(roomId, roomName));
+            house.addRoom(new Room(roomID, roomName));
         }
     }
 

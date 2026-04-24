@@ -8,6 +8,8 @@ public class UserMainMenu
 {
     public boolean display(DomusControl domusControl, Scanner scan) 
     {
+        UtilitiesUI.clearConsole();
+        
         System.out.println("===== MENU PRINCIPAL =====");
 
         String currentUserEmail = domusControl.getCurrentUserString();
@@ -38,6 +40,8 @@ public class UserMainMenu
                 break;
 
             case "quit":
+            case "exit":
+            case "q":
                 return false;
 
             default:

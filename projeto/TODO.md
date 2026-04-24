@@ -1,21 +1,37 @@
-# DomusControl Project TODO (Action Plan)
+# DomusControl Project TODO (Updated Action Plan)
+
+Last update: 2026-04-24
 
 Deadline:
 - Code: May 10, 2026
 - Presentation: June 2-6, 2026
 
+## 0) Current Snapshot
+
+Completed recently:
+- Fixed house list duplicate display and out-of-bounds issue.
+- Added multiple exit aliases in main user menu (`quit`, `exit`, `q`).
+- House ID generation uses UUID.
+- User now stores house IDs (set-based association), not cloned house objects.
+
+Main blockers now:
+- Device ON/OFF state model is still inconsistent (`Device.state` vs `SmartPlug.on`).
+- House and device menus are still incomplete.
+- No automated tests yet.
+
 ## 1) Must-Fix First (Standards + Tier 1 blockers)
 
 ### Domain consistency (mandatory before new features)
-- [ ] House ID generation must use UUID (not sequential based on map size).
-Done when:
-- [ ] New house IDs are generated with UUID and never reused.
-- [ ] Creating/deleting houses does not break future IDs.
 
-- [ ] Fix user-house association model.
+- [x] House ID generation must use UUID (not sequential based on map size).
 Done when:
-- [ ] `User` does not keep stale cloned houses as source of truth.
-- [ ] House ownership/access is consistent after updates in `DomusControl`.
+- [x] New house IDs are generated with UUID and never reused.
+- [x] Creating/deleting houses does not break future IDs.
+
+- [x] Fix user-house association model (store house IDs in user).
+Done when:
+- [x] `User` does not keep stale cloned houses as source of truth.
+- [ ] House ownership/access is consistent after updates in `DomusControl` (validate with tests).
 
 - [ ] Unify device ON/OFF state model.
 Done when:
@@ -23,6 +39,7 @@ Done when:
 - [ ] `SmartPlug` and all device types follow the same state logic.
 
 ### UI completeness (Tier 1)
+
 - [ ] Complete house menu flow.
 Done when:
 - [ ] User can enter house menu, create room, add device, and operate device from menu options.
@@ -35,7 +52,7 @@ Done when:
 
 - [ ] Improve LoginPage behavior.
 Done when:
-- [ ] Email/password validation messages are clear.
+- [x] Email/password validation message exists and is clear.
 - [ ] No null/invalid state after failed login.
 
 - [ ] Improve UtilitiesUI.
@@ -140,9 +157,16 @@ Tests:
 
 ## 8) Priority Order (execution)
 
-1. Fix domain consistency (UUID, association model, device state model).
-2. Complete Tier 1 menus + robust input validation.
-3. Implement Tier 2 statistics + UI access.
-4. Implement Tier 3 execution engine (automations/schedules/scenarios).
-5. Implement Tier 4 suggestions.
+1. Unify device state model (`Device` and `SmartPlug`) and remove duplicated ON/OFF flags.
+2. Complete house menu flow and wire `AddDevice` and `OperateDevice` to core methods.
+3. Add robust input validation helpers in `UtilitiesUI` and apply them in menus.
+4. Implement Tier 2 statistics and expose them in UI.
+5. Implement Tier 3 execution engine (automations/schedules/scenarios).
 6. Add tests, demo dataset, and final PDF/report.
+
+## 9) Next Sprint (recommended)
+
+- [ ] Refactor `SmartPlug` to use only `Device.state`.
+- [ ] Add missing core methods for device add/on/off/toggle and call them from UI.
+- [ ] Expand `HouseMainMenu` with options: add room, add device, operate device, back/exit.
+- [ ] Add first unit tests for `User`, `Device`, and `DomusControl`.
