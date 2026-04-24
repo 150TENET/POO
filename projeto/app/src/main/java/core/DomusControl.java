@@ -6,8 +6,12 @@ import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.io.Serializable;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
+
+import java.util.UUID;
+
 
 import place.House;
 import place.Room;
@@ -81,19 +85,20 @@ public class DomusControl implements Serializable
         return (u == null) ? null : u.clone();
     }
 
-    public void listHousesOfUser(String email) 
+    public ArrayList<String> listHousesOfUser(String email) 
     {
         User user = this.usersMap.get(email);
         if (user != null) 
         {
-            user.listHouses(user.getHouseCount());
+            return user.listHouses();
         }
+        return new ArrayList<>();
     }
 
     // Houses
     public House createHouse(String address, String adminID) 
     {
-        String id = "h" + (housesMap.size() + 1);
+        String id = UUID.randomUUID().toString();
         House house = new House(id, address, adminID);
         this.housesMap.put(id, house);
         associateHouseToUser(adminID, id);
@@ -153,7 +158,7 @@ public class DomusControl implements Serializable
 
 
 
-    // Simulated time
+    // Simulated time refazer, retirar pritnln
     public LocalDateTime getSimulatedTime() {
         return simulatedTime;
     }

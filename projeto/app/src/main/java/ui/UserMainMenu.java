@@ -3,8 +3,6 @@ package ui;
 import java.util.Scanner;
 
 import core.DomusControl;
-import place.House;
-import user.User;
 
 public class UserMainMenu 
 {
@@ -27,7 +25,7 @@ public class UserMainMenu
         System.out.println("quit - Guardar e sair");
         System.out.print("Escolha uma opção: ");
 
-        String option = scan.nextLine().trim();
+        String option = scan.nextLine().trim().toLowerCase();
 
         switch (option) 
         {

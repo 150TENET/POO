@@ -7,6 +7,10 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import java.util.Set;
+import java.util.HashSet;
+
+
 import place.House;
 
 public class User implements Serializable 
@@ -14,14 +18,14 @@ public class User implements Serializable
     private String name;
     private String email;
     private String password;
-    private final Map<String, House> housesMap;
+    private final Set<String> housesSet;
 
     public User(String email, String password) 
     {
         this.name = "";
         this.email = email;
         this.password = password;
-        this.housesMap = new HashMap<>();
+        this.housesSet = new HashSet<>();
     }
 
     public User(User other) 
@@ -29,10 +33,11 @@ public class User implements Serializable
         this.name = other.name;
         this.email = other.email;
         this.password = other.password;
-        this.housesMap = new HashMap<>();
+        this.housesSet = new HashSet<>();
 
-        for (House h : other.housesMap.values()) {
-            this.housesMap.put(h.getId(), h.clone());
+        for (String houseId : other.housesSet) 
+        {
+            this.housesSet.add(houseId);
         }
     }
 
@@ -52,53 +57,47 @@ public class User implements Serializable
     public void addHouse(House house) 
     {
         if (house != null) {
-            this.housesMap.put(house.getId(), house.clone());
+            this.housesSet.add(house.getId());
         }
     }
 
     public void removeHouse(House house) {
-        this.housesMap.remove(house.getId());
+        this.housesSet.remove(house.getId());
     }
 
     public int getHouseCount() 
     {
-        return this.housesMap.size();
+        return this.housesSet.size();
     }
 
-    public void listHouses(int numberHouses) 
+    public ArrayList<String> listHouses() 
     {
-        if (housesMap.isEmpty()) 
+        ArrayList<String> houseList = new ArrayList<>(housesSet);
+        if (housesSet.isEmpty()) 
         {
-            System.out.println("Nenhuma casa associada a este utilizador.");
+            return houseList;
         } 
         else 
         {
-            int count = 1;
-            List<House> orderedHouses = new ArrayList<>(housesMap.values());
-            orderedHouses.sort(Comparator.comparing(House::getAddress).thenComparing(House::getId));
-
-            for (House h : orderedHouses) 
+            for (String houseId : housesSet) 
             {
-                System.out.println("- " + count + ": " + h.getAddress());
-                count++;
-                if (count > numberHouses) 
-                {
-                    break;
-                }
+                houseList.add (houseId);    
             }
+            houseList.sort(String::compareTo);
+            return houseList;
         }
     }
 
     public String getHouseByIndex(int index)
     {
-        if (index < 1 || index > this.housesMap.size())
+        if (index < 1 || index > this.housesSet.size())
         {
             return null;
         }
 
-        List<House> orderedHouses = new ArrayList<>(housesMap.values());
-        orderedHouses.sort(Comparator.comparing(House::getAddress).thenComparing(House::getId));
-        return orderedHouses.get(index - 1).getId();
+        List<String> orderedHouseIds = new ArrayList<>(housesSet);
+        orderedHouseIds.sort(String::compareTo);
+        return orderedHouseIds.get(index - 1);
     }
 
 

@@ -40,6 +40,10 @@ public class House implements Serializable
     public String getAddress()              { return address; }
     public String getAdminId()              { return adminId; }
 
+    public String getAddress(String houseID)              { return address; }
+    public String getAdminId(String houseID)              { return adminId; }
+
+
     public void setId(String id)            {this.id = id;}
     public void setAddress(String address)  {this.address = address;}
     public void setAdminId(String adminId)  {this.adminId = adminId;}
