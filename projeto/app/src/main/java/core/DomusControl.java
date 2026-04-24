@@ -85,24 +85,31 @@ public class DomusControl implements Serializable
         return (u == null) ? null : u.clone();
     }
 
-    public ArrayList<String> listHousesOfUser(String email) 
+    public ArrayList<String> listHousesAddressOfUser(String email) 
     {
         User user = this.usersMap.get(email);
+        ArrayList<String> houseAddresses = new ArrayList<>();
         if (user != null) 
         {
-            return user.listHouses();
+            for (String houseId : user.listHouses()) 
+            {
+                House house = this.housesMap.get(houseId);
+                if (house != null) 
+                {
+                    houseAddresses.add(house.getAddress());
+                }
+            }
         }
-        return new ArrayList<>();
+        return houseAddresses;
     }
 
     // Houses
-    public House createHouse(String address, String adminID) 
+    public void createHouse(String address, String adminID) 
     {
         String id = UUID.randomUUID().toString();
         House house = new House(id, address, adminID);
         this.housesMap.put(id, house);
         associateHouseToUser(adminID, id);
-        return house.clone();
     }
 
     public boolean hasHouse(String id) {

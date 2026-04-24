@@ -2,10 +2,7 @@ package user;
 
 import java.io.Serializable;
 import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 import java.util.Set;
 import java.util.HashSet;
@@ -73,19 +70,8 @@ public class User implements Serializable
     public ArrayList<String> listHouses() 
     {
         ArrayList<String> houseList = new ArrayList<>(housesSet);
-        if (housesSet.isEmpty()) 
-        {
-            return houseList;
-        } 
-        else 
-        {
-            for (String houseId : housesSet) 
-            {
-                houseList.add (houseId);    
-            }
-            houseList.sort(String::compareTo);
-            return houseList;
-        }
+        houseList.sort(String::compareTo);
+        return houseList;
     }
 
     public String getHouseByIndex(int index)
