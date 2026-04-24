@@ -89,7 +89,7 @@ public class User implements Serializable
         }
     }
 
-    public House getHouseByIndex(int index)
+    public String getHouseByIndex(int index)
     {
         if (index < 1 || index > this.housesMap.size())
         {
@@ -98,7 +98,7 @@ public class User implements Serializable
 
         List<House> orderedHouses = new ArrayList<>(housesMap.values());
         orderedHouses.sort(Comparator.comparing(House::getAddress).thenComparing(House::getId));
-        return orderedHouses.get(index - 1).clone();
+        return orderedHouses.get(index - 1).getId();
     }
 
 

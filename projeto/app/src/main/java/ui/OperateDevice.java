@@ -22,7 +22,7 @@ public class OperateDevice
         System.out.print("ID do dispositivo: ");
         String deviceId = scan.nextLine();
 
-        domusControl.turnOnDevice(houseId, roomId, deviceId);
+        //domusControl.turnOnDevice(houseId, roomId, deviceId);
 
         System.out.println("Dispositivo ligado com sucesso!");
     }
@@ -43,7 +43,7 @@ public class OperateDevice
         System.out.print("ID do dispositivo: ");
         String deviceId = scan.nextLine();
 
-        domusControl.turnOffDevice(houseId, roomId, deviceId);
+        //sdomusControl.turnOffDevice(houseId, roomId, deviceId);
 
         System.out.println("Dispositivo desligado com sucesso!");
     }

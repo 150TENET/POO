@@ -18,10 +18,9 @@ public class UserMainMenu
             return false;
         }
 
-        User u = domusControl.getCurrentUser();
-        System.out.println("Bem-vindo, " + u.getEmail() + "!");
+        System.out.println("Bem-vindo, " + currentUserEmail + "!");
         System.out.println("As suas casas:");
-        u.listHouses(u.getHouseCount());
+        domusControl.listHousesOfUser(currentUserEmail);
 
         System.out.println("Selecione o numero de uma casa para gerir essa casa");
         System.out.println("0 - Criar nova casa");
@@ -46,20 +45,15 @@ public class UserMainMenu
                 try
                 {
                     int selectedIndex = Integer.parseInt(option);
-                    House selectedHouse = u.getHouseByIndex(selectedIndex);
-                    
-                    if (selectedHouse == null)
-                    {
-                        System.out.println("Casa inválida.");
-                        return true;
-                    }
+                    String selectedHouseString = domusControl.getHouseByIndex(selectedIndex, currentUserEmail);
+
                     HouseMainMenu houseMainMenu = new HouseMainMenu();
 
                     boolean inHouseMenu = true;
 
                     while (inHouseMenu)
                     {
-                        inHouseMenu = houseMainMenu.display(domusControl, scan, selectedHouse.getId());
+                        inHouseMenu = houseMainMenu.display(domusControl, scan, selectedHouseString);
                     }
                 }
                 catch (NumberFormatException e)
