@@ -1,133 +1,148 @@
-# DomusControl Project TODO
+# DomusControl Project TODO (Action Plan)
 
-**Deadline:** May 10, 2026 (code), June 2-6, 2026 (presentation)
+Deadline:
+- Code: May 10, 2026
+- Presentation: June 2-6, 2026
 
----
+## 1) Must-Fix First (Standards + Tier 1 blockers)
 
-## ✅ COMPLETED
+### Domain consistency (mandatory before new features)
+- [ ] House ID generation must use UUID (not sequential based on map size).
+Done when:
+- [ ] New house IDs are generated with UUID and never reused.
+- [ ] Creating/deleting houses does not break future IDs.
 
-- [x] Core entity classes (User, StandardUser, Administrator, House, Room, Device)
-- [x] Device types (Lamp, Relay, Blinds, Speakers)
-- [x] File I/O (binary save/load in DomusControl)
-- [x] Time simulation (tempoSimulado, avancarTempo)
-- [x] Basic app scaffolding (App.java, LoginPage, UtilitiesUI)
+- [ ] Fix user-house association model.
+Done when:
+- [ ] `User` does not keep stale cloned houses as source of truth.
+- [ ] House ownership/access is consistent after updates in `DomusControl`.
 
----
+- [ ] Unify device ON/OFF state model.
+Done when:
+- [ ] Only one state model is used (`Device` base state).
+- [ ] `SmartPlug` and all device types follow the same state logic.
 
-## 🔨 IN PROGRESS
+### UI completeness (Tier 1)
+- [ ] Complete house menu flow.
+Done when:
+- [ ] User can enter house menu, create room, add device, and operate device from menu options.
+- [ ] Invalid options do not crash program.
 
-- [ ] Implement device operations UI (turn on/off, adjust settings)
-- [ ] Create complete UI menu system
+- [ ] Complete device operation UI.
+Done when:
+- [ ] Turn on/off/toggle works from UI.
+- [ ] Device-specific settings can be adjusted (lamp brightness/temp, speakers volume, blinds opening).
 
----
+- [ ] Improve LoginPage behavior.
+Done when:
+- [ ] Email/password validation messages are clear.
+- [ ] No null/invalid state after failed login.
 
-## ⏳ TODO - TIER 1 (Base - 12 pts max)
+- [ ] Improve UtilitiesUI.
+Done when:
+- [ ] Console clear works safely in Linux/Windows fallback mode.
+- [ ] Utility input helpers exist for int/double/range validation.
 
-### UI & Entity Management
-- [ ] UI menus for creating users
-- [ ] UI menus for creating houses
-- [ ] UI menus for creating rooms in houses
-- [ ] UI menus for creating devices in rooms
-- [ ] House ID generation (currently missing)
-- [ ] Fix user-house association (associateHouseToUser is incomplete)
-- [ ] Device operation UI interface
-- [ ] Complete LoginPage implementation
-- [ ] Complete UtilitiesUI implementation
+## 2) Tier 2 - Statistics (Core requirements)
 
----
+- [ ] Add method: house with highest current consumption.
+- [ ] Add method: top 3 most-used devices per house (usage time + activation count).
+- [ ] Add method: top 3 rooms with most devices (include house info).
+- [ ] Add method: calculate per-device usage time.
+- [ ] Add method: track per-device activation count.
+- [ ] Add at least 2 extra useful statistics for demo/report.
 
-## ⏳ TODO - TIER 2 (Statistics - 14 pts max)
+Done when:
+- [ ] Methods are in `DomusControl` (or clear service class), deterministic, and tested.
+- [ ] Statistics are visible in UI (not only internal methods).
 
-- [ ] Add method: find house with highest consumption
-- [ ] Add method: find top 3 most-used devices per house (by time and activations)
-- [ ] Add method: find top 3 rooms with most devices (with house info)
-- [ ] Add method: calculate device usage time
-- [ ] Add method: track device activation count
-- [ ] Add other relevant statistics methods
-
----
-
-## ⏳ TODO - TIER 3 (Automations/Schedules/Scenarios - 18 pts max)
+## 3) Tier 3 - Automations, Schedules, Scenarios
 
 ### Automations
-- [ ] Create `Automation` class
-- [ ] Implement condition checking (rain detection, light level)
-- [ ] Implement action execution (close blinds, turn on light)
-- [ ] Create at least 2 test automations
-- [ ] Test automation triggering
+- [ ] Refactor `Automation` into generic condition + action structure.
+- [ ] Implement at least 2 automations with real trigger checks.
+- [ ] Ensure automation executes actions on target devices.
 
 ### Schedules
-- [ ] Create `Schedule` class
-- [ ] Implement time-based rules (lights on at HH:mm)
-- [ ] Define at least 4 schedules
-- [ ] Test schedule triggering at simulated times
+- [ ] Create `Schedule` class.
+- [ ] Implement time-based execution against simulated time.
+- [ ] Define at least 4 schedules.
 
 ### Scenarios
-- [ ] Create `Scenario` class (proper implementation, not just strings)
-- [ ] Create 4 named scenarios:
-  - "Sair de Casa" (Leave House)
-  - "Jantar com Amigos" (Dinner with Friends)
-  - "Deitar" (Bedtime)
-  - "Acordar" (Wake Up)
-- [ ] Implement scenario execution (multiple device actions)
-- [ ] Test all 4 scenarios
+- [ ] Create `Scenario` class (not plain string list).
+- [ ] Implement scenarios:
+- [ ] Sair de Casa
+- [ ] Jantar com Amigos
+- [ ] Deitar
+- [ ] Acordar
+- [ ] Execute scenario as a set of device actions.
 
----
+Done when:
+- [ ] Advancing simulated time triggers schedules/automations correctly.
+- [ ] All 4 scenarios execute and affect devices as expected.
 
-## ⏳ TODO - TIER 4 (Auto-suggestion - 20 pts max)
+## 4) Tier 4 - Auto-suggestion
 
-- [ ] Track user interactions with devices (interaction history)
-- [ ] Implement pattern recognition algorithm
-- [ ] Generate automation suggestions based on patterns
-- [ ] Generate schedule suggestions based on patterns
-- [ ] User can accept/reject suggestions
-- [ ] Add accepted suggestions to their definitions
+- [ ] Record user interaction history (device operations with timestamp/context).
+- [ ] Implement basic pattern detection (repeated actions by time/device).
+- [ ] Suggest automations based on patterns.
+- [ ] Suggest schedules based on patterns.
+- [ ] User can accept/reject suggestions.
+- [ ] Accepted suggestions are persisted and active.
 
----
+## 5) Testing and Demo Data (Required for credibility)
 
-## ⏳ TODO - Testing & Demo
+- [ ] Create unit tests for domain logic (`Device`, `Room`, `House`, `DomusControl`).
+- [ ] Create integration tests for menu/core flows.
+- [ ] Add sample data generator (users, houses, rooms, devices).
+- [ ] Build one complete demo scenario save file.
+- [ ] Verify save/load preserves full state.
 
-- [ ] Create test data (sample house, rooms, devices, users)
-- [ ] Populate with realistic scenarios
-- [ ] Test all Tier 1-3 features
-- [ ] Save test state to file
-- [ ] Create demo save file for presentation
+Done when:
+- [ ] `./gradlew build` runs tests and reports passing tests.
+- [ ] Demo flow can be reproduced from clean start.
 
----
+## 6) Report / PDF Checklist (what to deliver)
 
-## ⏳ TODO - Report (2 pts, included above)
+- [ ] UML class diagram (final architecture).
+- [ ] Architecture explanation (UI, Core, Domain, Persistence layers).
+- [ ] Requirement coverage table (Tier 1-4: done/partial/missing).
+- [ ] Functional examples with screenshots/output snippets.
+- [ ] Testing section (what was tested and results).
+- [ ] Cover page with required group/course info.
 
-- [ ] Create class diagram (UML)
-- [ ] Write architecture description
-- [ ] Describe application functionality with examples
-- [ ] Add cover page (course, group name, number, photo)
-- [ ] Compile final report
+## 7) File-Level Worklist
 
----
+Core:
+- [ ] `app/src/main/java/core/DomusControl.java`
+- [ ] `app/src/main/java/core/Automation.java`
+- [ ] `app/src/main/java/core/Schedule.java` (new)
+- [ ] `app/src/main/java/core/Scenario.java` (new)
 
-## Key Classes to Create/Modify
+Domain:
+- [ ] `app/src/main/java/place/House.java`
+- [ ] `app/src/main/java/place/Room.java`
+- [ ] `app/src/main/java/user/User.java`
+- [ ] `app/src/main/java/devices/Device.java`
+- [ ] `app/src/main/java/devices/SmartPlug.java`
 
-### New Classes Needed
-- `Automation` — conditions & actions
-- `Schedule` — time-based rules
-- `Scenario` — bundle of device actions
-- (Optional) `Condition`, `Action` interfaces for extensibility
+UI:
+- [ ] `app/src/main/java/ui/App.java`
+- [ ] `app/src/main/java/ui/LoginPage.java`
+- [ ] `app/src/main/java/ui/UserMainMenu.java`
+- [ ] `app/src/main/java/ui/HouseMainMenu.java`
+- [ ] `app/src/main/java/ui/AddDevice.java`
+- [ ] `app/src/main/java/ui/OperateDevice.java`
+- [ ] `app/src/main/java/ui/UtilitiesUI.java`
 
-### Files Needing Work
-- `App.java` — main menu system
-- `LoginPage.java` — login flow
-- `UtilitiesUI.java` — helper UI methods
-- `DomusControl.java` — add statistics methods
-- `House.java` — add ID generation logic (UUID)
-- `User.java` — fix house association
+Tests:
+- [ ] `app/src/test/java/...` (new test classes)
 
----
+## 8) Priority Order (execution)
 
-## Priority Order
-
-1. **Complete Tier 1** (UI + entity management)
-2. **Implement Tier 2** (statistics)
-3. **Implement Tier 3** (automations, schedules, scenarios)
-4. **Implement Tier 4** (auto-suggestion)
-5. **Create test data** and demo file
-6. **Write report**
+1. Fix domain consistency (UUID, association model, device state model).
+2. Complete Tier 1 menus + robust input validation.
+3. Implement Tier 2 statistics + UI access.
+4. Implement Tier 3 execution engine (automations/schedules/scenarios).
+5. Implement Tier 4 suggestions.
+6. Add tests, demo dataset, and final PDF/report.
