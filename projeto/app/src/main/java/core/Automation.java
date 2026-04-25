@@ -1,25 +1,24 @@
 package core;
 
-import java.util.List;
-
-import devices.Curtain;
-import devices.RainSensor;
-
 public class Automation {
 
-    private RainSensor sensor;
-    private List<Curtain> curtains;
+    private String name;
+    private Condition condition;
+    private Action action;
 
-    public Automation(RainSensor sensor, List<Curtain> curtains) {
-        this.sensor = sensor;
-        this.curtains = curtains;
+    public Automation(String name, Condition condition, Action action) {
+        this.name = name;
+        this.condition = condition;
+        this.action = action;
     }
 
     public void checkAndExecute() {
-        if (sensor.isRaining()) {
-            for (Curtain c : curtains) {
-                c.turnOff(); // fecha
-            }
+        if (condition.evaluate()) {
+            action.execute();
         }
+    }
+
+    public String getName() {
+        return name;
     }
 }
