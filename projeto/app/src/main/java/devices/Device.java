@@ -2,7 +2,8 @@ package devices;
 
 import java.io.Serializable;
 
-public abstract class Device implements Serializable {
+public abstract class Device implements Serializable 
+{
     private String id;
     private String brand;
     private String model;
@@ -26,67 +27,30 @@ public abstract class Device implements Serializable {
     }
 
     // Getters
-    public String getId() {
-        return id;
-    }
-
-    public String getBrand() {
-        return brand;
-    }
-
-    public String getModel() {
-        return model;
-    }
-
-    public double getWattage() {
-        return wattage;
-    }
-
-    public boolean getState() {
-        return state;
-    }
+    public String getId()               {return id;}
+    public String getBrand()            {return brand;}
+    public String getModel()            {return model;}
+    public double getWattage()          {return wattage;}
+    public boolean getState()           {return state;}
 
     // Setters
-    public void setBrand(String brand) {
-        this.brand = brand;
-    }
-
-    public void setModel(String model) {
-        this.model = model;
-    }
-
-    public void setWattage(double wattage) {
-        if (wattage >= 0) {
+    public void setBrand(String brand)  {this.brand = brand;}
+    public void setModel(String model)  {this.model = model;}
+    public void setWattage(double wattage) 
+    {
+        if (wattage >= 0) 
+        {
             this.wattage = wattage;
         }
     }
 
     // Operações
-    public void turnOn() {
-        this.state = true;
+    public void turnOn()            {this.state = true;}
+    public void turnOff()           {this.state = false;}
+    public void switchState()       {this.state = !this.state;}
+
+    public Device clone() {
+        return new Device(this) {
+        };
     }
-
-    public void turnOff() {
-        this.state = false;
-    }
-
-    public void switchState() {
-        this.state = !this.state;
-    }
-
-    public abstract Device clone();
-
-
-// Específico para SmartPlug
-private boolean on;
-
-public boolean isOn() {
-    return on;
-}
-
-protected void setOn(boolean on) {
-    this.on = on;
-}
-
-
 }

@@ -1,6 +1,6 @@
 package devices;
 
-public abstract class LightSensor extends Device {
+public class LightSensor extends Device {
 
     private double luminosity;
 
@@ -16,13 +16,4 @@ public abstract class LightSensor extends Device {
         return luminosity;
     }
 
-    @Override
-    public void turnOn() { setOn(true); }
-
-    @Override
-    public void turnOff() { setOn(false); }
-
-    public String getStatus() {
-        return "Luminosidade: " + luminosity;
-    }
 }

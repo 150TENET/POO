@@ -1,6 +1,6 @@
 package devices;
 
-public abstract class MotionSensor extends Device {
+public class MotionSensor extends Device {
 
     private boolean motionDetected;
 
@@ -16,13 +16,4 @@ public abstract class MotionSensor extends Device {
         return motionDetected;
     }
 
-    @Override
-    public void turnOn() { setOn(true); }
-
-    @Override
-    public void turnOff() { setOn(false); }
-
-    public String getStatus() {
-        return motionDetected ? "Movimento detetado" : "Sem movimento";
-    }
 }

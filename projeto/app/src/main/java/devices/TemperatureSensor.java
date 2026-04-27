@@ -1,6 +1,7 @@
 package devices;
 
-public abstract class TemperatureSensor extends Device {
+public class TemperatureSensor extends Device 
+{
 
     private double temperature;
 
@@ -16,13 +17,4 @@ public abstract class TemperatureSensor extends Device {
         return temperature;
     }
 
-    @Override
-    public void turnOn() { setOn(true); }
-
-    @Override
-    public void turnOff() { setOn(false); }
-
-    public String getStatus() {
-        return "Temperatura: " + temperature + "°C";
-    }
 }

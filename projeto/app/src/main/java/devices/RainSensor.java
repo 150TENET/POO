@@ -1,6 +1,6 @@
 package devices;
 
-public abstract class RainSensor extends Device {
+public class RainSensor extends Device {
 
     private boolean raining;
 
@@ -9,7 +9,8 @@ public abstract class RainSensor extends Device {
         this.raining = false;
     }
 
-    public void setRaining(boolean raining) {
+    public void setRaining(boolean raining) 
+    {
         this.raining = raining;
     }
 
@@ -17,18 +18,4 @@ public abstract class RainSensor extends Device {
         return raining;
     }
 
-    @Override
-    public void turnOn() {
-        setOn(true);
-    }
-
-    @Override
-    public void turnOff() {
-        setOn(false);
-    }
-
-    
-    public String getStatus() {
-        return raining ? "Está a chover" : "Não está a chover";
-    }
 }

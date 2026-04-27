@@ -1,6 +1,7 @@
 package devices;
 
-public class Blinds extends Device {
+public class Blinds extends Device 
+{
     private int opening;
 
     public Blinds(String id, String brand, String model, double wattage, int opening) {
@@ -31,15 +32,4 @@ public class Blinds extends Device {
         return opening;
     }
 
-    @Override
-    public Blinds clone() {
-        return new Blinds(this);
-    }
-
-    @Override
-    public String toString() {
-        return "Blinds{" +
-                "opening=" + opening +
-                "} " + super.toString();
-    }
 }
