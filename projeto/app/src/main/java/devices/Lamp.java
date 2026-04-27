@@ -1,6 +1,6 @@
 package devices;
 
-public class Lamp extends Device {
+public final class Lamp extends Device {
     private int brightness;
     private int temperatureKelvin;
 

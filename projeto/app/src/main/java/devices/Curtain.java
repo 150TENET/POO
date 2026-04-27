@@ -1,6 +1,6 @@
 package devices;
 
-public class Curtain extends Device 
+public final class Curtain extends Device 
 {
 
     private int openness; 
@@ -9,6 +9,12 @@ public class Curtain extends Device
     {
         super(id, brand, model, consumption);
         this.openness = 0;
+    }
+
+    public Curtain(Curtain other) 
+    {
+        super(other);
+        this.openness = other.openness;
     }
 
     public void setOpenness(int value) 
@@ -27,6 +33,10 @@ public class Curtain extends Device
 
     public int getOpenness() {return openness;}
 
-
+    @Override
+    public Curtain clone() 
+    {
+        return new Curtain(this);
+    }
     
 }

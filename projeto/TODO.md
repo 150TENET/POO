@@ -1,6 +1,6 @@
 # DomusControl Project TODO (Updated Action Plan)
 
-Last update: 2026-04-24
+Last update: 2026-04-27
 
 Deadline:
 - Code: May 10, 2026
@@ -13,10 +13,13 @@ Completed recently:
 - Added multiple exit aliases in main user menu (`quit`, `exit`, `q`).
 - House ID generation uses UUID.
 - User now stores house IDs (set-based association), not cloned house objects.
+- Device ON/OFF state is unified in `Device` base model.
+- Generic automation structure (`Condition` + `Action`) exists in `Automation`.
 
 Main blockers now:
-- Device ON/OFF state model is unified (`Device.state` only).
-- House and device menus are still incomplete.
+- House menu/device flows are only partially wired.
+- `AddDevice` and `OperateDevice` are not connected to real `DomusControl` methods.
+- `gradle test` is currently blocked by dependency config (`kotlin-test` unresolved).
 - No automated tests yet.
 
 ## 1) Must-Fix First (Standards + Tier 1 blockers)
@@ -38,16 +41,22 @@ Done when:
 - [x] Only one state model is used (`Device` base state).
 - [x] `SmartPlug` and all device types follow the same state logic.
 
+- [x] Refactor `Automation` into generic condition + action structure.
+Done when:
+- [x] `Automation` stores generic `Condition` and `Action`.
+- [ ] Automation is integrated with house/device simulation flow.
+
 ### UI completeness (Tier 1)
 
 - [ ] Complete house menu flow.
 Done when:
-- [ ] User can enter house menu, create room, add device, and operate device from menu options.
+- [x] User can enter house menu and create room.
+- [ ] User can add device and operate device from house menu options.
 - [ ] Invalid options do not crash program.
 
 - [ ] Complete device operation UI.
 Done when:
-- [ ] Turn on/off/toggle works from UI.
+- [ ] Turn on/off/toggle calls real core methods (not commented placeholders).
 - [ ] Device-specific settings can be adjusted (lamp brightness/temp, speakers volume, blinds opening).
 
 - [ ] Improve LoginPage behavior.
@@ -76,7 +85,6 @@ Done when:
 ## 3) Tier 3 - Automations, Schedules, Scenarios
 
 ### Automations
-- [ ] Refactor `Automation` into generic condition + action structure.
 - [ ] Implement at least 2 automations with real trigger checks.
 - [ ] Ensure automation executes actions on target devices.
 
@@ -109,6 +117,7 @@ Done when:
 
 ## 5) Testing and Demo Data (Required for credibility)
 
+- [ ] Fix Gradle test dependency/configuration so test task runs.
 - [ ] Create unit tests for domain logic (`Device`, `Room`, `House`, `DomusControl`).
 - [ ] Create integration tests for menu/core flows.
 - [ ] Add sample data generator (users, houses, rooms, devices).
@@ -157,16 +166,37 @@ Tests:
 
 ## 8) Priority Order (execution)
 
-1. Unify device state model (`Device` and `SmartPlug`) and remove duplicated ON/OFF flags.
-2. Complete house menu flow and wire `AddDevice` and `OperateDevice` to core methods.
-3. Add robust input validation helpers in `UtilitiesUI` and apply them in menus.
-4. Implement Tier 2 statistics and expose them in UI.
-5. Implement Tier 3 execution engine (automations/schedules/scenarios).
-6. Add tests, demo dataset, and final PDF/report.
+1. Fix `gradle test` dependency/configuration issue so tests can run in CI/local.
+2. Add missing `DomusControl` methods for add device / on / off / toggle and wire UI calls.
+3. Expand `HouseMainMenu` to include add device + operate device entries.
+4. Add robust input validation helpers in `UtilitiesUI` and apply them in all menus.
+5. Add first unit tests (`User`, `Device`, `Room`, `DomusControl`) and validate existing completed items.
+6. Implement Tier 2 statistics and expose them in UI.
+7. Implement Tier 3 execution engine (schedules/scenarios integration).
+8. Add demo dataset and finish report/PDF artifacts.
 
 ## 9) Next Sprint (recommended)
 
 - [x] Refactor `SmartPlug` to use only `Device.state`.
+- [ ] Fix test dependency issue (`kotlin-test`) and make `gradle test` execute.
 - [ ] Add missing core methods for device add/on/off/toggle and call them from UI.
 - [ ] Expand `HouseMainMenu` with options: add room, add device, operate device, back/exit.
-- [ ] Add first unit tests for `User`, `Device`, and `DomusControl`.
+- [ ] Add utility input validators for int/double/range and use them in menu flows.
+- [ ] Add first unit tests for `User`, `Device`, `Room`, and `DomusControl`.
+
+## 10) Decision Guide (pick one path for next week)
+
+Path A - Stabilize MVP (recommended now)
+- Goal: finish Tier 1 + baseline tests before adding new features.
+- Do: items 1-5 in Priority Order.
+- Outcome: demoable and testable base system, lower risk before deadline.
+
+Path B - Feature-first
+- Goal: start Tier 2/Tier 3 quickly.
+- Do: implement statistics + schedules/scenarios before test hardening.
+- Risk: integration regressions and weaker demo reliability.
+
+Path C - Hybrid
+- Goal: keep momentum on features while reducing immediate risk.
+- Do: fix tests + wire device core/UI first, then one Tier 2 statistic, then return to tests.
+- Outcome: balanced progress, moderate risk.

@@ -1,11 +1,16 @@
 package devices;
 
-public class LightSensor extends Device {
+public final class LightSensor extends Device {
 
     private double luminosity;
 
     public LightSensor(String id, String brand, String model) {
         super(id, brand, model, 0);
+    }
+
+    public LightSensor(LightSensor other) {
+        super(other);
+        this.luminosity = other.luminosity;
     }
 
     public void setLuminosity(double value) {
@@ -16,4 +21,8 @@ public class LightSensor extends Device {
         return luminosity;
     }
 
+    @Override
+    public LightSensor clone() {
+        return new LightSensor(this);
+    }
 }

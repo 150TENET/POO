@@ -2,7 +2,8 @@ package devices;
 
 import java.io.Serializable;
 
-public abstract class Device implements Serializable 
+public abstract sealed class Device implements Serializable 
+permits Blinds, Curtain, Lamp, LightSensor, MotionSensor, RainSensor, Relay, SmartPlug, Speakers, TemperatureSensor
 {
     private String id;
     private String brand;
@@ -49,8 +50,6 @@ public abstract class Device implements Serializable
     public void turnOff()           {this.state = false;}
     public void switchState()       {this.state = !this.state;}
 
-    public Device clone() {
-        return new Device(this) {
-        };
-    }
+    public abstract Device clone();
+
 }

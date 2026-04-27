@@ -1,6 +1,6 @@
 package devices;
 
-public class Speakers extends Device {
+public final class Speakers extends Device {
     private int volume;
 
     public Speakers(String id, String brand, String model, double wattage, int volume) {
@@ -28,10 +28,4 @@ public class Speakers extends Device {
         return new Speakers(this);
     }
 
-    @Override
-    public String toString() {
-        return "Speakers{" +
-                "volume=" + volume +
-                "} " + super.toString();
-    }
 }

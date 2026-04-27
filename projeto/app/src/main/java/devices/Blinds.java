@@ -1,6 +1,6 @@
 package devices;
 
-public class Blinds extends Device 
+public final class Blinds extends Device 
 {
     private int opening;
 
@@ -30,6 +30,12 @@ public class Blinds extends Device
 
     public int getOpening() {
         return opening;
+    }
+
+    @Override
+    public Blinds clone() 
+    {
+        return new Blinds(this);
     }
 
 }

@@ -1,11 +1,16 @@
 package devices;
 
-public class MotionSensor extends Device {
+public final class MotionSensor extends Device {
 
     private boolean motionDetected;
 
     public MotionSensor(String id, String brand, String model) {
         super(id, brand, model, 0);
+    }
+    
+    public MotionSensor(MotionSensor other) {
+        super(other);
+        this.motionDetected = other.motionDetected;
     }
 
     public void setMotion(boolean motion) {
@@ -16,4 +21,8 @@ public class MotionSensor extends Device {
         return motionDetected;
     }
 
+    @Override
+    public MotionSensor clone() {
+        return new MotionSensor(this);
+    }
 }
