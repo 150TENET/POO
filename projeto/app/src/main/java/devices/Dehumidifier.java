@@ -25,4 +25,5 @@ public final class Dehumidifier extends Device {
         return new Dehumidifier(this);
     }
 
+   
 }
