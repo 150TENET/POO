@@ -71,7 +71,7 @@ Done when:
 
 ## 2) Tier 2 - Statistics (Core requirements)
 
-- [ ] Add method: house with highest current consumption.
+- [] Add method: house with highest current consumption.
 - [ ] Add method: top 3 most-used devices per house (usage time + activation count).
 - [ ] Add method: top 3 rooms with most devices (include house info).
 - [ ] Add method: calculate per-device usage time.
