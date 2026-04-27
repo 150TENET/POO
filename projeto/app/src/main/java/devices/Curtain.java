@@ -5,9 +5,9 @@ public final class Curtain extends Device
 
     private int openness; 
 
-    public Curtain(String id, String brand, String model, double consumption) 
+    public Curtain(String id, String name, String brand, String model, double consumption) 
     {
-        super(id, brand, model, consumption);
+        super(id, name, brand, model, consumption);
         this.openness = 0;
     }
 

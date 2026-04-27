@@ -4,8 +4,8 @@ public final class MotionSensor extends Device {
 
     private boolean motionDetected;
 
-    public MotionSensor(String id, String brand, String model) {
-        super(id, brand, model, 0);
+    public MotionSensor(String id, String name, String brand, String model) {
+        super(id, name, brand, model, 0);
     }
     
     public MotionSensor(MotionSensor other) {

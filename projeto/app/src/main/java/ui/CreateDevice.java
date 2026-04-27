@@ -9,18 +9,25 @@ import devices.Device;
 
 public class CreateDevice 
 {
-    public void display(DomusControl domusControl, Scanner scan, String houseId)
+    public void display(DomusControl domusControl, Scanner scan, String houseId , String roomID)
     {
         System.out.println ("Lista de tipos de dispositivos:");
 
-        UtilitiesUI.displayList(Arrays.stream(Device.class.getPermittedSubclasses())
+        ArrayList<String> deviceTypeArray = Arrays.stream(Device.class.getPermittedSubclasses())
             .map(Class::getSimpleName)
-            .collect(java.util.stream.Collectors.toCollection(ArrayList::new)));
+            .collect(java.util.stream.Collectors.toCollection(ArrayList::new));
+
+        UtilitiesUI.displayList(deviceTypeArray);
         
-        System.out.println("Enter the name of the new device:");
+        System.out.println("Insira o nome do novo dispositivo:");
         String deviceName = scan.nextLine();
 
-        System.out.println("Enter the type of the new device:");
+        System.out.println("Insira o tipo do novo dispositivo:");
         String deviceType = scan.nextLine();
+
+        String deviceTypeString = UtilitiesUI.selectFromListIndex(deviceTypeArray, deviceType);
+
+        domusControl.createDeviceToRoom(houseId, roomID, deviceName, deviceTypeString);
+
     }
 }

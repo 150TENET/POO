@@ -4,8 +4,8 @@ public final class Blinds extends Device
 {
     private int opening;
 
-    public Blinds(String id, String brand, String model, double wattage, int opening) {
-        super(id, brand, model, wattage);
+    public Blinds(String id, String name, String brand, String model, double wattage, int opening) {
+        super(id, name, brand, model, wattage);
         setOpening(opening);
     }
 

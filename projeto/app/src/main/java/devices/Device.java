@@ -6,13 +6,15 @@ public abstract sealed class Device implements Serializable
 permits Blinds, Curtain, Lamp, LightSensor, MotionSensor, RainSensor, Relay, SmartPlug, Speakers, TemperatureSensor
 {
     private String id;
+    private String name;
     private String brand;
     private String model;
     private double wattage;
     private boolean state;
 
-    public Device(String id, String brand, String model, double wattage) {
+    public Device(String id, String name, String brand, String model, double wattage) {
         this.id = id;
+        this.name = name;
         this.brand = brand;
         this.model = model;
         this.wattage = wattage;
@@ -21,6 +23,7 @@ permits Blinds, Curtain, Lamp, LightSensor, MotionSensor, RainSensor, Relay, Sma
 
     public Device(Device other) {
         this.id = other.id;
+        this.name = other.name;
         this.brand = other.brand;
         this.model = other.model;
         this.wattage = other.wattage;
@@ -29,12 +32,14 @@ permits Blinds, Curtain, Lamp, LightSensor, MotionSensor, RainSensor, Relay, Sma
 
     // Getters
     public String getId()               {return id;}
+    public String getName()             {return name;}
     public String getBrand()            {return brand;}
     public String getModel()            {return model;}
     public double getWattage()          {return wattage;}
     public boolean getState()           {return state;}
 
     // Setters
+    public void setName(String name)  {this.name = name;}
     public void setBrand(String brand)  {this.brand = brand;}
     public void setModel(String model)  {this.model = model;}
     public void setWattage(double wattage) 

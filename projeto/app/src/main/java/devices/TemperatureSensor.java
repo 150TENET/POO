@@ -5,8 +5,8 @@ public final class TemperatureSensor extends Device
 
     private double temperature;
 
-    public TemperatureSensor(String id, String brand, String model) {
-        super(id, brand, model, 0);
+    public TemperatureSensor(String id, String name, String brand, String model) {
+        super(id, name, brand, model, 0);
     }
 
     public TemperatureSensor(TemperatureSensor other) {

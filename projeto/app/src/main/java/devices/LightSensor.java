@@ -4,8 +4,8 @@ public final class LightSensor extends Device {
 
     private double luminosity;
 
-    public LightSensor(String id, String brand, String model) {
-        super(id, brand, model, 0);
+    public LightSensor(String id, String name, String brand, String model) {
+        super(id, name, brand, model, 0);
     }
 
     public LightSensor(LightSensor other) {

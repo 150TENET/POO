@@ -2,8 +2,8 @@ package devices;
 
 public final class Relay extends Device {
 
-    public Relay(String id, String brand, String model, double wattage) {
-        super(id, brand, model, wattage);
+    public Relay(String id, String name, String brand, String model, double wattage) {
+        super(id, name, brand, model, wattage);
     }
 
     public Relay(Relay other) {

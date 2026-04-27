@@ -3,8 +3,8 @@ package devices;
 public final class Speakers extends Device {
     private int volume;
 
-    public Speakers(String id, String brand, String model, double wattage, int volume) {
-        super(id, brand, model, wattage);
+    public Speakers(String id, String name, String brand, String model, double wattage, int volume) {
+        super(id, name, brand, model, wattage);
         setVolume(volume);
     }
 

@@ -4,9 +4,9 @@ public final class Lamp extends Device {
     private int brightness;
     private int temperatureKelvin;
 
-    public Lamp(String id, String brand, String model, double wattage,
+    public Lamp(String id, String name, String brand, String model, double wattage,
                 int brightness, int temperatureKelvin) {
-        super(id, brand, model, wattage);
+        super(id, name, brand, model, wattage);
         setBrightness(brightness);
         setTemperatureKelvin(temperatureKelvin);
     }

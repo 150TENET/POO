@@ -12,6 +12,8 @@ import java.util.Map;
 
 import java.util.UUID;
 
+import devices.*;
+
 
 import place.House;
 import place.Room;
@@ -159,8 +161,6 @@ public class DomusControl implements Serializable
         return user.getHouseByIndex(index);
     }
 
-
-
     // Rooms
 
     public void createRoomInHouse(String houseId, String roomName) 
@@ -190,6 +190,81 @@ public class DomusControl implements Serializable
         }
 
         return house.getRoom(roomId);
+    }
+
+    // Devices
+
+    public void createDeviceToRoom(String houseId, String roomId, String deviceName, String deviceType) 
+    {
+        House house = this.housesMap.get(houseId);
+
+        if (house != null) 
+        {
+            Device device = createDevice(deviceType, deviceName);
+
+            if (device == null) 
+            {
+                return;
+            }
+
+            house.addDeviceToRoom(roomId, device);
+        }
+    }
+
+    private Device createDevice(String deviceType, String deviceName) 
+    {
+        if (deviceType == null) 
+        {
+            return null;
+        }
+
+        String normalizedType = deviceType.trim();
+        if (normalizedType.isEmpty()) 
+        {
+            return null;
+        }
+
+        String deviceId = UUID.randomUUID().toString();
+        Device device;
+
+        switch (normalizedType.toLowerCase()) 
+        {
+            case "blinds":
+                device = new Blinds(deviceId, deviceName, "","", 0, 0);
+                break;
+            case "curtain":
+                device = new Curtain(deviceId, deviceName,"", "", 0);
+                break;
+            case "lamp":
+                device = new Lamp(deviceId, deviceName,"", "", 0, 0, 2700);
+                break;
+            case "lightsensor":
+                device = new LightSensor(deviceId, deviceName,"", "");
+                break;
+            case "motionsensor":
+                device = new MotionSensor(deviceId, deviceName,"", "");
+                break;
+            case "rainsensor":
+                device = new RainSensor(deviceId, deviceName,"", "");
+                break;
+            case "relay":
+                device = new Relay(deviceId, deviceName,"", "", 0);
+                break;
+            case "smartplug":
+                device = new SmartPlug(deviceId, deviceName,"", "", 0);
+                break;
+            case "speakers":
+                device = new Speakers(deviceId, deviceName,"", "", 0, 0);
+                break;
+            case "temperaturesensor":
+                device = new TemperatureSensor(deviceId, deviceName,"", "");
+                break;
+            default:
+                return null;
+        }
+
+        device.setName(normalizedType);
+        return device;
     }
 
 

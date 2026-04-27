@@ -4,8 +4,8 @@ public final class RainSensor extends Device {
 
     private boolean raining;
 
-    public RainSensor(String id, String brand, String model) {
-        super(id, brand, model, 0); // sensores normalmente não consomem muito
+    public RainSensor(String id, String name, String brand, String model) {
+        super(id, name, brand, model, 0); // sensores normalmente não consomem muito
         this.raining = false;
     }
 
