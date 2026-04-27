@@ -15,7 +15,7 @@ Completed recently:
 - User now stores house IDs (set-based association), not cloned house objects.
 
 Main blockers now:
-- Device ON/OFF state model is still inconsistent (`Device.state` vs `SmartPlug.on`).
+- Device ON/OFF state model is unified (`Device.state` only).
 - House and device menus are still incomplete.
 - No automated tests yet.
 
@@ -33,10 +33,10 @@ Done when:
 - [x] `User` does not keep stale cloned houses as source of truth.
 - [ ] House ownership/access is consistent after updates in `DomusControl` (validate with tests).
 
-- [ ] Unify device ON/OFF state model.
+- [x] Unify device ON/OFF state model.
 Done when:
-- [ ] Only one state model is used (`Device` base state).
-- [ ] `SmartPlug` and all device types follow the same state logic.
+- [x] Only one state model is used (`Device` base state).
+- [x] `SmartPlug` and all device types follow the same state logic.
 
 ### UI completeness (Tier 1)
 
@@ -166,7 +166,7 @@ Tests:
 
 ## 9) Next Sprint (recommended)
 
-- [ ] Refactor `SmartPlug` to use only `Device.state`.
+- [x] Refactor `SmartPlug` to use only `Device.state`.
 - [ ] Add missing core methods for device add/on/off/toggle and call them from UI.
 - [ ] Expand `HouseMainMenu` with options: add room, add device, operate device, back/exit.
 - [ ] Add first unit tests for `User`, `Device`, and `DomusControl`.

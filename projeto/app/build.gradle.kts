@@ -16,8 +16,11 @@ repositories {
 }
 
 dependencies {
-    // Use JUnit Jupiter for testing.
-    testImplementation(libs.junit.jupiter)
+    // Para testes básicos de Kotlin/JUnit
+    testImplementation(kotlin("test"))
+    
+    // Se precisares especificamente das bibliotecas Jupiter (opcional mas comum)
+    testImplementation("org.junit.jupiter:junit-jupiter:5.10.0")
 
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 
@@ -52,4 +55,14 @@ tasks.named<JavaExec>("run") {
 
 tasks.withType<JavaCompile>().configureEach {
     options.encoding = "UTF-8"
+}
+
+tasks.test
+{
+    useJUnitPlatform()
+
+    testLogging {
+        events("passed", "skipped", "failed")
+    }
+
 }
