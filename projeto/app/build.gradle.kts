@@ -40,11 +40,6 @@ application {
     mainClass = "ui.App"
 }
 
-tasks.named<Test>("test") {
-    // Use JUnit Platform for unit tests.
-    useJUnitPlatform()
-}
-
 tasks.named<JavaExec>("run") {
     // Allows System.in to work (keyboard input)
     standardInput = System.`in` 
@@ -57,7 +52,7 @@ tasks.withType<JavaCompile>().configureEach {
     options.encoding = "UTF-8"
 }
 
-tasks.test
+tasks.named<Test>("test")
 {
     useJUnitPlatform()
 
