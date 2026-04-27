@@ -1,5 +1,6 @@
 package ui;
 
+import java.util.ArrayList;
 import java.util.Scanner;
 import core.DomusControl;
 
@@ -7,15 +8,18 @@ public class HouseMainMenu
 {
     public boolean display(DomusControl domusControl, Scanner scan, String houseID) 
     {
+        ArrayList<String> RoomList = domusControl.listRoomsInHouse(houseID);
+        
         System.out.println("===== MENU DA CASA =====");
 
         System.out.println("Morada: " + domusControl.getHouseAddress(houseID));
         System.out.println("Administrador: " + domusControl.getHouseAdminId(houseID));
-        System.out.println("Número de divisões: " + domusControl.getHouseNumberOfRooms(houseID));
 
         System.out.println("0 - Criar divisão");
 
-            String option = scan.nextLine().trim();
+        UtilitiesUI.displayList (RoomList);
+
+        String option = scan.nextLine().trim();
     
         switch (option) 
         {
@@ -33,7 +37,8 @@ public class HouseMainMenu
                 break;
     
             default:
-                System.out.println("Opção inválida.");
+                UtilitiesUI.selectFromListIndex (RoomList, option);
+                break;
         }
 
         return true;

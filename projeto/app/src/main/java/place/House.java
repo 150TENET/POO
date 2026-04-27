@@ -4,6 +4,8 @@ import java.io.Serializable;
 import java.util.HashMap;
 import java.util.Map;
 
+import java.util.ArrayList;
+
 import devices.Device;
 
 public class House implements Serializable 
@@ -77,6 +79,18 @@ public class House implements Serializable
     public int getNumberOfRooms() 
     {
         return this.rooms.size();
+    }
+
+    public ArrayList<String> listRoomsNames() 
+    {
+        ArrayList<String> roomNames = new ArrayList<>();
+        {
+            for (Room r : this.rooms.values()) 
+            {
+                roomNames.add(r.getName());
+            }
+        }
+        return roomNames;
     }
     
     // Devices

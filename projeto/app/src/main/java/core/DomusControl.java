@@ -162,16 +162,25 @@ public class DomusControl implements Serializable
 
 
     // Rooms
-    public void addRoomToHouse(String houseId, String roomName) 
+
+    public void createRoomInHouse(String houseId, String roomName) 
     {
         House house = this.housesMap.get(houseId);
 
-        String roomID = houseId +  UUID.randomUUID().toString();
+        String roomID = houseId + "_"  + UUID.randomUUID().toString();
 
-        if (house != null) {
+        if (house != null) 
+        {
             house.addRoom(new Room(roomID, roomName));
         }
     }
+
+    public ArrayList<String> listRoomsInHouse(String houseId) 
+    {
+        House house = this.housesMap.get(houseId);
+        return (house != null) ? house.listRoomsNames() : new ArrayList<>();
+    }
+
 
     public Room getRoomFromHouse(String houseId, String roomId) {
         House house = this.housesMap.get(houseId);

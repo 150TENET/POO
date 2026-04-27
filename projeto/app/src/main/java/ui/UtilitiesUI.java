@@ -25,4 +25,20 @@ public class UtilitiesUI
         }
     }
 
+    public static void selectFromListIndex (ArrayList<String> list, String indexString) 
+    {
+        int index = Integer.parseInt(indexString) - 1; // Convert to 0-based index
+
+        if (index >= 0 && index < list.size()) 
+        {
+            String selectedItem = list.get(index);
+            System.out.println("Você selecionou: " + selectedItem);
+        } 
+        else 
+        {
+            System.out.println("Índice inválido. Por favor, tente novamente.");
+        }
+
+    }
+
 }

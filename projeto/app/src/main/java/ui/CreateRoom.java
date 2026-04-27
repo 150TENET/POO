@@ -11,7 +11,7 @@ public class CreateRoom
         System.out.print("Nome da divisão: ");
         String roomName = scan.nextLine();
 
-        domusControl.addRoomToHouse(houseId, roomName);
+        domusControl.createRoomInHouse(houseId, roomName);
 
         System.out.println("Divisão criada com sucesso!");
     }
