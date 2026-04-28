@@ -1,4 +1,7 @@
-public final GarageDoor extends Device {
+package devices;
+
+public final class GarageDoor extends Device 
+{
 
     // 0 totalmente fechada
     // 100 totalmente aberta
@@ -7,8 +10,14 @@ public final GarageDoor extends Device {
 
     public GarageDoor (String id, String name, String brand, String model, double wattage, int openness) {
         super(id, name, brand, model, wattage);
-        setOpenness(openness);
+        //setOpenness(openness);
     }
+
+    public GarageDoor (GarageDoor other) {
+        super(other);
+        this.openness = other.openness;
+    }
+
         //getter
     public int getPosition() {
         return openness;

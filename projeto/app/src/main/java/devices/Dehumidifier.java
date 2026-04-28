@@ -2,8 +2,8 @@ package devices;
 
 public final class Dehumidifier extends Device {
 
-    public Dehumidifier(String id, String brand, String model, double wattage) {
-        super(id, brand, model, wattage);
+    public Dehumidifier(String id, String name,String brand, String model, double wattage) {
+        super(id, name, brand, model, wattage);
     }
 
     public Dehumidifier(Dehumidifier other) {

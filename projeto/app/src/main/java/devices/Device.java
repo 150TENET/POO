@@ -3,7 +3,7 @@ package devices;
 import java.io.Serializable;
 
 public abstract sealed class Device implements Serializable 
-permits Blinds, Curtain, Lamp, LightSensor, MotionSensor, RainSensor, Relay, SmartPlug, Speakers, TemperatureSensor
+permits Blinds, Curtain, Lamp, LightSensor, MotionSensor, RainSensor, Relay, SmartPlug, Speakers, TemperatureSensor, Dehumidifier, GarageDoor, HumiditySensor //Thermostat, WaterLeakSensor, WindowSensor
 {
     private String id;
     private String name;
