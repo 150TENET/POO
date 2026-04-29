@@ -41,30 +41,30 @@ public class DomusControl implements Serializable
         this.housesMap = new HashMap<>();
     }
 
-    // File
-    public void saveStateFile(String filename) throws Exception 
-    {
-        // Create parent directories if they don't exist
-        File file = new File(filename);
-        File parentDir = file.getParentFile();
-        if (parentDir != null && !parentDir.exists()) {
-            parentDir.mkdirs();
-        }
+    // // File
+    // public void saveStateFile(String filename) throws Exception 
+    // {
+    //     // Create parent directories if they don't exist
+    //     File file = new File(filename);
+    //     File parentDir = file.getParentFile();
+    //     if (parentDir != null && !parentDir.exists()) {
+    //         parentDir.mkdirs();
+    //     }
         
-        try (FileOutputStream fos = new FileOutputStream(filename);
-             ObjectOutputStream oos = new ObjectOutputStream(fos)) {
-            oos.writeObject(this);
-            oos.flush();
-        }
-    }
+    //     try (FileOutputStream fos = new FileOutputStream(filename);
+    //          ObjectOutputStream oos = new ObjectOutputStream(fos)) {
+    //         oos.writeObject(this);
+    //         oos.flush();
+    //     }
+    // }
 
-    public static DomusControl loadStateFile(String filename) throws Exception 
-    {
-        try (FileInputStream fis = new FileInputStream(filename);
-             ObjectInputStream ois = new ObjectInputStream(fis)) {
-            return (DomusControl) ois.readObject();
-        }
-    }
+    // public static DomusControl loadStateFile(String filename) throws Exception 
+    // {
+    //     try (FileInputStream fis = new FileInputStream(filename);
+    //          ObjectInputStream ois = new ObjectInputStream(fis)) {
+    //         return (DomusControl) ois.readObject();
+    //     }
+    // }
 
     // JSON File Serialization
     public void saveStateFileJson(String filename) throws Exception
