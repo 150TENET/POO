@@ -1,0 +1,11 @@
+{
+  "usersMap": {
+    "123": {
+      "name": "",
+      "email": "123",
+      "password": "123",
+      "housesSet": []
+    }
+  },
+  "housesMap": {}
+}

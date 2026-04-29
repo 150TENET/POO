@@ -12,17 +12,12 @@ public class App
     {
         System.setOut(new PrintStream(System.out, true, StandardCharsets.UTF_8));
         System.setProperty("file.encoding", "UTF-8");
+
         Scanner scan = new Scanner(System.in);
         DomusControl domusControl = new DomusControl();
 
         System.out.println("Bem-vindo ao DomusControl!");
         System.out.println("Insira o nome do ficheiro para carregar o estado do sistema (ou 'new' para iniciar um novo sistema): ");
-
-        if (!scan.hasNextLine()) {
-            System.out.println("Sem input disponível. A terminar aplicação.");
-            scan.close();
-            return;
-        }
 
         String filename = scan.nextLine();
 
@@ -30,29 +25,30 @@ public class App
         {
             try 
             {
-                domusControl = DomusControl.loadStateFile("data/" + filename);
+                domusControl = DomusControl.loadStateFileJson("data/" + filename + ".json");
                 System.out.println("Estado do sistema carregado com sucesso!");
             }
             catch (Exception e) 
             {
                 System.out.println("Erro ao carregar estado do sistema: " + e.getMessage());
-                System.out.println("A iniciar novo sistema em memória.");
 
+                System.out.println("Iniciando novo sistema em memória.");
+                System.out.println("Crie um utilizador para começar.");
                 CreateUser createUser = new CreateUser();
                 createUser.displayCreateUserPage(domusControl, scan);
+                
             }
         } 
         else 
         {
             System.out.println("A iniciar novo sistema em memória.");
-            System.out.println("Nenhum ficheiro carregado. A criar novo sistema.");
-            System.out.println("Indique o nome do novo ficheiro para guardar o estado do sistema (ou 'domus_state.dat' para usar o nome por defeito): ");
+            System.out.println("Indique o nome do novo ficheiro para guardar o estado do sistema (ou 'domus_state.json' para usar o nome por defeito): ");
 
             filename = scan.nextLine();
 
              if (filename.trim().isEmpty()) 
              {
-                filename = "domus_state.dat";
+                filename = "domus_state.json";
             }
 
             System.out.println("Crie um utilizador para começar.");
@@ -134,10 +130,10 @@ public class App
         //     }
         // }
 
-        String outputFile = filename.equals("new") ? "data/domus_state.dat" : "data/" + filename;
+        String outputFile = filename.equals("new") ? "data/domus_state.json" : "data/" + filename + ".json";
 
         try {
-            domusControl.saveStateFile(outputFile);
+            domusControl.saveStateFileJson(outputFile);
             System.out.println("Estado do sistema guardado em: " + outputFile);
         }
         catch (Exception e) {

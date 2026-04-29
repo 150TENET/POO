@@ -16,10 +16,10 @@ repositories {
 }
 
 dependencies {
-    // Para testes básicos de Kotlin/JUnit
-    testImplementation(kotlin("test"))
+    // Gson for JSON serialization
+    implementation("com.google.code.gson:gson:2.10.1")
     
-    // Se precisares especificamente das bibliotecas Jupiter (opcional mas comum)
+    // Para testes com JUnit 5
     testImplementation("org.junit.jupiter:junit-jupiter:5.10.0")
 
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")

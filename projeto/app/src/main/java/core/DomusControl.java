@@ -1,16 +1,23 @@
 package core;
 
+import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.io.Serializable;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 
 import java.util.UUID;
+
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
 
 import devices.*;
 
@@ -37,20 +44,55 @@ public class DomusControl implements Serializable
     // File
     public void saveStateFile(String filename) throws Exception 
     {
-        FileOutputStream fos = new FileOutputStream(filename);
-        ObjectOutputStream oos = new ObjectOutputStream(fos);
-        oos.writeObject(this);
-        oos.flush();
-        oos.close();
+        // Create parent directories if they don't exist
+        File file = new File(filename);
+        File parentDir = file.getParentFile();
+        if (parentDir != null && !parentDir.exists()) {
+            parentDir.mkdirs();
+        }
+        
+        try (FileOutputStream fos = new FileOutputStream(filename);
+             ObjectOutputStream oos = new ObjectOutputStream(fos)) {
+            oos.writeObject(this);
+            oos.flush();
+        }
     }
 
     public static DomusControl loadStateFile(String filename) throws Exception 
     {
-        FileInputStream fis = new FileInputStream(filename);
-        ObjectInputStream ois = new ObjectInputStream(fis);
-        DomusControl dc = (DomusControl) ois.readObject();
-        ois.close();
-        return dc;
+        try (FileInputStream fis = new FileInputStream(filename);
+             ObjectInputStream ois = new ObjectInputStream(fis)) {
+            return (DomusControl) ois.readObject();
+        }
+    }
+
+    // JSON File Serialization
+    public void saveStateFileJson(String filename) throws Exception
+    {
+        // Create parent directories if they don't exist
+        File file = new File(filename);
+        File parentDir = file.getParentFile();
+        if (parentDir != null && !parentDir.exists()) {
+            parentDir.mkdirs();
+        }
+
+        Gson gson = new GsonBuilder()
+                .setPrettyPrinting()
+                .registerTypeAdapter(LocalDateTime.class, new LocalDateTimeAdapter())
+                .create();
+        String json = gson.toJson(this);
+        
+        Files.write(Paths.get(filename), json.getBytes(StandardCharsets.UTF_8));
+    }
+
+    public static DomusControl loadStateFileJson(String filename) throws Exception
+    {
+        String json = new String(Files.readAllBytes(Paths.get(filename)), StandardCharsets.UTF_8);
+        
+        Gson gson = new GsonBuilder()
+                .registerTypeAdapter(LocalDateTime.class, new LocalDateTimeAdapter())
+                .create();
+        return gson.fromJson(json, DomusControl.class);
     }
 
 
@@ -278,5 +320,18 @@ public class DomusControl implements Serializable
     public void advanceTime(int minutes) {
         simulatedTime = simulatedTime.plusMinutes(minutes);
         System.out.println("Time advanced to: " + simulatedTime);
+    }
+}
+
+// JSON Adapter for LocalDateTime serialization
+class LocalDateTimeAdapter implements com.google.gson.JsonSerializer<LocalDateTime>, com.google.gson.JsonDeserializer<LocalDateTime> {
+    @Override
+    public com.google.gson.JsonElement serialize(LocalDateTime src, java.lang.reflect.Type typeOfSrc, com.google.gson.JsonSerializationContext context) {
+        return new com.google.gson.JsonPrimitive(src.toString());
+    }
+
+    @Override
+    public LocalDateTime deserialize(com.google.gson.JsonElement json, java.lang.reflect.Type typeOfT, com.google.gson.JsonDeserializationContext context) {
+        return LocalDateTime.parse(json.getAsString());
     }
 }
