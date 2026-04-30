@@ -1,36 +1,34 @@
-package devices;
+package devices.PercentageDevices;
 
-public final class Lamp extends Device {
-    private int brightness;
+public final class Lamp extends PercentageDevice {
+
     private int temperatureKelvin;
 
     public Lamp(String id, String name, String brand, String model, double wattage,
                 int brightness, int temperatureKelvin) {
-        super(id, name, brand, model, wattage);
-        setBrightness(brightness);
+        super(id, name, brand, model, wattage, brightness);
         setTemperatureKelvin(temperatureKelvin);
     }
 
     public Lamp(Lamp other) {
         super(other);
-        this.brightness = other.brightness;
         this.temperatureKelvin = other.temperatureKelvin;
     }
 
     public void setBrightness(int brightness) {
-        if (brightness >= 0 && brightness <= 100) {
-            this.brightness = brightness;
-        }
-    }
-
-    public void setTemperatureKelvin(int temperatureKelvin) {
-        if (temperatureKelvin >= 2700 && temperatureKelvin <= 4000) {
-            this.temperatureKelvin = temperatureKelvin;
-        }
+        setLevel(brightness);
     }
 
     public int getBrightness() {
-        return brightness;
+        return getLevel();
+    }
+
+    public void setTemperatureKelvin(int temperatureKelvin) {
+        if (temperatureKelvin < 2700 || temperatureKelvin > 4000) {
+            throw new IllegalArgumentException("A temperatura deve estar entre 2700K e 4000K.");
+        }
+
+        this.temperatureKelvin = temperatureKelvin;
     }
 
     public int getTemperatureKelvin() {
@@ -41,5 +39,4 @@ public final class Lamp extends Device {
     public Lamp clone() {
         return new Lamp(this);
     }
-
 }

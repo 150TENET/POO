@@ -1,6 +1,6 @@
 package core;
 
-import devices.SmartPlug;
+import devices.BinaryDevices.SmartPlug;
 
 public class TurnOnHeaterAction implements Action {
 

@@ -2,7 +2,7 @@ package core;
 
 import java.util.List;
 
-import devices.Curtain;
+import devices.PercentageDevices.Curtain;
 
 public class CloseCurtainsAction implements Action {
 

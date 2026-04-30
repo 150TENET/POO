@@ -1,42 +1,33 @@
-package devices;
+package devices.PercentageDevices;
 
-public final class Curtain extends Device 
-{
+public final class Curtain extends PercentageDevice {
 
-    private int openness; 
-
-    public Curtain(String id, String name, String brand, String model, double consumption) 
-    {
-        super(id, name, brand, model, consumption);
-        this.openness = 0;
+    public Curtain(String id, String name, String brand, String model, double wattage, int openness) {
+        super(id, name, brand, model, wattage, openness);
     }
 
-    public Curtain(Curtain other) 
-    {
+    public Curtain(Curtain other) {
         super(other);
-        this.openness = other.openness;
     }
 
-    public void setOpenness(int value) 
-    {
-        if (value > 0 && value <= 100) 
-        {
-            this.openness = value;
-            turnOn();
-        }
-        else if (value == 0) 
-        {
-            this.openness = 0;
-            turnOff();
-        }
+    public void setOpenness(int openness) {
+        setLevel(openness);
     }
 
-    public int getOpenness() {return openness;}
+    public int getOpenness() {
+        return getLevel();
+    }
+
+    public void open() {
+        setLevel(100);
+    }
+
+    public void close() {
+        setLevel(0);
+    }
 
     @Override
-    public Curtain clone() 
-    {
+    public Curtain clone() {
         return new Curtain(this);
     }
-    
 }

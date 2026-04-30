@@ -1,10 +1,6 @@
 package core;
 
 import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
-import java.io.ObjectInputStream;
-import java.io.ObjectOutputStream;
 import java.io.Serializable;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -13,15 +9,22 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
-
 import java.util.UUID;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 
-import devices.*;
-
-
+import devices.BynaryDevices.Relay;
+import devices.BynaryDevices.SmartPlug;
+import devices.Device;
+import devices.PercentageDevices.Blinds;
+import devices.PercentageDevices.Curtain;
+import devices.PercentageDevices.Lamp;
+import devices.PercentageDevices.Speakers;
+import devices.Sensor.LightSensor;
+import devices.Sensor.MotionSensor;
+import devices.Sensor.RainSensor;
+import devices.Sensor.TemperatureSensor;
 import place.House;
 import place.Room;
 import user.User;

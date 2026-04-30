@@ -1,6 +1,6 @@
-package devices;
+package devices.BinaryDevices;
 
-public final class Relay extends Device {
+public final class Relay extends BinaryDevice {
 
     public Relay(String id, String name, String brand, String model, double wattage) {
         super(id, name, brand, model, wattage);

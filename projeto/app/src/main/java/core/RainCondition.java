@@ -1,6 +1,6 @@
 package core;
 
-import devices.RainSensor;
+import devices.Sensors.RainSensor;
 
 public class RainCondition implements Condition {
 

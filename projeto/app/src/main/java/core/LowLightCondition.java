@@ -1,6 +1,6 @@
 package core;
 
-import devices.LightSensor;
+import devices.Sensors.LightSensor;
 
 public class LowLightCondition implements Condition {
 

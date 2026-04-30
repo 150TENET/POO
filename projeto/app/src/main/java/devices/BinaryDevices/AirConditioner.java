@@ -1,6 +1,6 @@
-package devices;
+package devices.BinaryDevices;
 
-public final class AirConditioner extends Device {
+public final class AirConditioner extends BinaryDevice {
 
     private int targetTemperature;
 
@@ -14,21 +14,20 @@ public final class AirConditioner extends Device {
         this.targetTemperature = other.targetTemperature;
     }
 
-    // 🔹 Getter
     public int getTargetTemperature() {
         return targetTemperature;
     }
 
-    // 🔹 Setter com validação
     public void setTargetTemperature(int targetTemperature) {
-        if (targetTemperature >= 16 && targetTemperature <= 30) {
-            this.targetTemperature = targetTemperature;
+        if (targetTemperature < 16 || targetTemperature > 30) {
+            throw new IllegalArgumentException("A temperatura deve estar entre 16ºC e 30ºC.");
         }
+
+        this.targetTemperature = targetTemperature;
     }
 
     @Override
     public AirConditioner clone() {
         return new AirConditioner(this);
     }
-
 }

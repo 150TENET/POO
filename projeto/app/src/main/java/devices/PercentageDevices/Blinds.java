@@ -1,41 +1,33 @@
-package devices;
+package devices.PercentageDevices;
 
-public final class Blinds extends Device 
-{
-    private int opening;
+public final class Blinds extends PercentageDevice {
 
     public Blinds(String id, String name, String brand, String model, double wattage, int opening) {
-        super(id, name, brand, model, wattage);
-        setOpening(opening);
+        super(id, name, brand, model, wattage, opening);
     }
 
     public Blinds(Blinds other) {
         super(other);
-        this.opening = other.opening;
     }
 
     public void abrir() {
-        this.opening = 100;
+        setLevel(100);
     }
 
     public void fechar() {
-        this.opening = 0;
+        setLevel(0);
     }
 
     public void setOpening(int opening) {
-        if (opening >= 0 && opening <= 100) {
-            this.opening = opening;
-        }
+        setLevel(opening);
     }
 
     public int getOpening() {
-        return opening;
+        return getLevel();
     }
 
     @Override
-    public Blinds clone() 
-    {
+    public Blinds clone() {
         return new Blinds(this);
     }
-
 }

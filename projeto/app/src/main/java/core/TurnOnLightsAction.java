@@ -2,7 +2,7 @@ package core;
 
 import java.util.List;
 
-import devices.Lamp;
+import devices.PercentageDevices.Lamp;
 
 public class TurnOnLightsAction implements Action {
 

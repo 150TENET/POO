@@ -1,6 +1,6 @@
 package core;
 
-import devices.TemperatureSensor;
+import devices.Sensors.TemperatureSensor;
 
 public class LowTemperatureCondition implements Condition {
 

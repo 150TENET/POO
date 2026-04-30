@@ -2,9 +2,12 @@ package devices;
 
 import java.io.Serializable;
 
-public abstract sealed class Device implements Serializable 
-permits Blinds, Curtain, Lamp, LightSensor, MotionSensor, RainSensor, Relay, SmartPlug, Speakers, TemperatureSensor, Dehumidifier, GarageDoor, HumiditySensor //Thermostat, WaterLeakSensor, WindowSensor
-{
+import devices.BinaryDevices.BinaryDevice;
+import devices.PercentageDevices.PercentageDevice;
+
+public abstract sealed class Device implements Serializable
+permits BinaryDevice, PercentageDevice {
+
     private String id;
     private String name;
     private String brand;
@@ -17,7 +20,7 @@ permits Blinds, Curtain, Lamp, LightSensor, MotionSensor, RainSensor, Relay, Sma
         this.name = name;
         this.brand = brand;
         this.model = model;
-        this.wattage = wattage;
+        setWattage(wattage);
         this.state = false;
     }
 
@@ -30,31 +33,62 @@ permits Blinds, Curtain, Lamp, LightSensor, MotionSensor, RainSensor, Relay, Sma
         this.state = other.state;
     }
 
-    // Getters
-    public String getId()               {return id;}
-    public String getName()             {return name;}
-    public String getBrand()            {return brand;}
-    public String getModel()            {return model;}
-    public double getWattage()          {return wattage;}
-    public boolean getState()           {return state;}
-
-    // Setters
-    public void setName(String name)  {this.name = name;}
-    public void setBrand(String brand)  {this.brand = brand;}
-    public void setModel(String model)  {this.model = model;}
-    public void setWattage(double wattage) 
-    {
-        if (wattage >= 0) 
-        {
-            this.wattage = wattage;
-        }
+    public String getId() {
+        return id;
     }
 
-    // Operações
-    public void turnOn()            {this.state = true;}
-    public void turnOff()           {this.state = false;}
-    public void switchState()       {this.state = !this.state;}
+    public String getName() {
+        return name;
+    }
 
+    public String getBrand() {
+        return brand;
+    }
+
+    public String getModel() {
+        return model;
+    }
+
+    public double getWattage() {
+        return wattage;
+    }
+
+    public boolean getState() {
+        return state;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public void setBrand(String brand) {
+        this.brand = brand;
+    }
+
+    public void setModel(String model) {
+        this.model = model;
+    }
+
+    public void setWattage(double wattage) {
+        if (wattage < 0) {
+            throw new IllegalArgumentException("A potência não pode ser negativa.");
+        }
+
+        this.wattage = wattage;
+    }
+
+    public void turnOn() {
+        this.state = true;
+    }
+
+    public void turnOff() {
+        this.state = false;
+    }
+
+    public void switchState() {
+        this.state = !this.state;
+    }
+
+    @Override
     public abstract Device clone();
-
 }

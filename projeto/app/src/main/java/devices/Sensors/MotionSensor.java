@@ -1,4 +1,6 @@
-package devices;
+package devices.Sensors;
+
+import devices.Device;
 
 public final class MotionSensor extends Device {
 
