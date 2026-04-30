@@ -14,17 +14,17 @@ import java.util.UUID;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 
-import devices.BynaryDevices.Relay;
-import devices.BynaryDevices.SmartPlug;
+import devices.BinaryDevices.Relay;
+import devices.BinaryDevices.SmartPlug;
 import devices.Device;
 import devices.PercentageDevices.Blinds;
 import devices.PercentageDevices.Curtain;
 import devices.PercentageDevices.Lamp;
 import devices.PercentageDevices.Speakers;
-import devices.Sensor.LightSensor;
-import devices.Sensor.MotionSensor;
-import devices.Sensor.RainSensor;
-import devices.Sensor.TemperatureSensor;
+import devices.Sensors.LightSensor;
+import devices.Sensors.MotionSensor;
+import devices.Sensors.RainSensor;
+import devices.Sensors.TemperatureSensor;
 import place.House;
 import place.Room;
 import user.User;
@@ -278,7 +278,7 @@ public class DomusControl implements Serializable
                 device = new Blinds(deviceId, deviceName, "","", 0, 0);
                 break;
             case "curtain":
-                device = new Curtain(deviceId, deviceName,"", "", 0);
+                device = new Curtain(deviceId, deviceName,"", "", 0, 0);
                 break;
             case "lamp":
                 device = new Lamp(deviceId, deviceName,"", "", 0, 0, 2700);

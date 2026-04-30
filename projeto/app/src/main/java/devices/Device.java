@@ -2,11 +2,7 @@ package devices;
 
 import java.io.Serializable;
 
-import devices.BinaryDevices.BinaryDevice;
-import devices.PercentageDevices.PercentageDevice;
-
-public abstract sealed class Device implements Serializable
-permits BinaryDevice, PercentageDevice {
+public abstract class Device implements Serializable {
 
     private String id;
     private String name;

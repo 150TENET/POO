@@ -2,8 +2,7 @@ package devices.PercentageDevices;
 
 import devices.Device;
 
-public abstract sealed class PercentageDevice extends Device
-permits Blinds, Curtain, GarageDoor, Lamp, Speakers {
+public abstract class PercentageDevice extends Device {
 
     private int level;
 
