@@ -19,7 +19,6 @@ public class LoginPage
 
         if (domusControl.login(email, password)) 
         {
-            domusControl.setCurrentUser(email);
             return true;
         } 
         else     

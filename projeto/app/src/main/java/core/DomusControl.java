@@ -122,6 +122,7 @@ public class DomusControl implements Serializable
         if (user != null && user.getPassword().equals(password)) 
         {
             this.currentUserEmail = email;
+            setCurrentUser(email);
             return true;
         }
         return false;
