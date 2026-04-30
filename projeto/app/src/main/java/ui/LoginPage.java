@@ -17,7 +17,7 @@ public class LoginPage
         System.out.print("Password: ");
         String password = scan.nextLine();
 
-        if (domusControl.hasUser(email) && domusControl.getUser(email).login(email, password)) 
+        if (domusControl.login(email, password)) 
         {
             domusControl.setCurrentUser(email);
             return true;

@@ -116,9 +116,18 @@ public class DomusControl implements Serializable
         this.currentUserEmail = email;
     }
 
+    public boolean login(String email, String password) 
+    {
+        User user = this.usersMap.get(email);
+        if (user != null && user.getPassword().equals(password)) 
+        {
+            this.currentUserEmail = email;
+            return true;
+        }
+        return false;
+    }
 
-
-    // UsersW
+    // Users
 
     public void createUser(String email, String password) 
     {
