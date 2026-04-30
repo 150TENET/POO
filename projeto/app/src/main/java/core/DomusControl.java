@@ -14,13 +14,18 @@ import java.util.UUID;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 
+import devices.BinaryDevices.AirConditioner;
+import devices.BinaryDevices.Dehumidifier;
+import devices.BinaryDevices.Heater;
 import devices.BinaryDevices.Relay;
 import devices.BinaryDevices.SmartPlug;
 import devices.Device;
 import devices.PercentageDevices.Blinds;
 import devices.PercentageDevices.Curtain;
+import devices.PercentageDevices.GarageDoor;
 import devices.PercentageDevices.Lamp;
 import devices.PercentageDevices.Speakers;
+import devices.Sensors.HumiditySensor;
 import devices.Sensors.LightSensor;
 import devices.Sensors.MotionSensor;
 import devices.Sensors.RainSensor;
@@ -283,6 +288,9 @@ public class DomusControl implements Serializable
             case "lamp":
                 device = new Lamp(deviceId, deviceName,"", "", 0, 0, 2700);
                 break;
+            case "garagedoor":
+                device = new GarageDoor(deviceId, deviceName,"", "", 0, 0);
+                break;
             case "lightsensor":
                 device = new LightSensor(deviceId, deviceName,"", "");
                 break;
@@ -291,6 +299,12 @@ public class DomusControl implements Serializable
                 break;
             case "rainsensor":
                 device = new RainSensor(deviceId, deviceName,"", "");
+                break;
+            case "temperaturesensor":
+                device = new TemperatureSensor(deviceId, deviceName,"", "");
+                break;
+            case "humiditysensor":
+                device = new HumiditySensor(deviceId, deviceName,"", "");
                 break;
             case "relay":
                 device = new Relay(deviceId, deviceName,"", "", 0);
@@ -301,8 +315,14 @@ public class DomusControl implements Serializable
             case "speakers":
                 device = new Speakers(deviceId, deviceName,"", "", 0, 0);
                 break;
-            case "temperaturesensor":
-                device = new TemperatureSensor(deviceId, deviceName,"", "");
+            case "heater":
+                device = new Heater(deviceId, deviceName,"", "", 0);
+                break;
+            case "airconditioner":
+                device = new AirConditioner(deviceId, deviceName,"", "", 0, 20);
+                break;
+            case "dehumidifier":
+                device = new Dehumidifier(deviceId, deviceName,"", "", 0);
                 break;
             default:
                 return null;
