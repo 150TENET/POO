@@ -92,73 +92,17 @@ public class House implements Serializable
         }
         return roomNames;
     }
-    
-    // Devices
 
-    public void addDeviceToRoom(String roomId, Device device) 
+    public String getRoomIDByName(String roomName) 
     {
-        Room room = this.rooms.get(roomId);
-        if (room != null && device != null) {
-            room.addDevice(device);
-        }
-    }
-
-    public Device getDeviceFromRoom(String roomId, String deviceId) 
-    {
-        Room room = this.rooms.get(roomId);
-        if (room == null) 
-        {
-            return null;
-        }
-
-        return room.getDevice(deviceId);
-    }
-
-    public void removeDeviceFromRoom(String roomId, String deviceId) 
-    {
-        Room room = this.rooms.get(roomId);
-        if (room != null) 
-        {
-            room.removeDevice(deviceId);
-        }
-    }
-
-    public void turnOnDeviceInRoom(String roomId, String deviceId) 
-    {
-        Room room = this.rooms.get(roomId);
-        if (room != null) {
-            room.turnOnDevice(deviceId);
-        }
-    }
-
-    public void turnOffDeviceInRoom(String roomId, String deviceId) 
-    {
-        Room room = this.rooms.get(roomId);
-        if (room != null) 
-        {
-            room.turnOffDevice(deviceId);
-        }
-    }
-
-    public void toggleDeviceInRoom(String roomId, String deviceId) 
-    {
-        Room room = this.rooms.get(roomId);
-        if (room != null) 
-        {
-            room.toggleDevice(deviceId);
-        }
-    }
-
-    public int getNumberOfDevices() 
-    {
-        int total = 0;
-
         for (Room r : this.rooms.values()) 
         {
-            total += r.getNumberOfDevices();
+            if (r.getName().equals(roomName)) 
+            {
+                return r.getId();
+            }
         }
-
-        return total;
+        return null;
     }
 
     public House clone() { return new House(this);}

@@ -6,45 +6,31 @@ import core.DomusControl;
 
 public class OperateDevice 
 {
-    public void turnOn(DomusControl domusControl, Scanner scan) 
+
+    public boolean display (DomusControl domusControl, Scanner scanner, String houseID, String roomID, String deviceID)
     {
-        System.out.print("ID da casa: ");
-        String houseId = scan.nextLine();
+        UtilitiesUI.clearConsole();
 
-        this.turnOn(domusControl, scan, houseId);
-    }
+        System.out.println("=== Menu de Operações do Dispositivo ===");
+        System.out.println("Selecione uma opção:");
+        System.out.println("1 - Ligar/Desligar Dispositivo");
+        System.out.println("2 - Configurações do Dispositivo");
+        System.out.println("3 - Ver Estado do Dispositivo");
+        System.out.println("4 - Remover Dispositivo");
+        System.out.println("0 - Voltar ao Menu Anterior");
 
-    public void turnOn(DomusControl domusControl, Scanner scan, String houseId)
-    {
-        System.out.print("ID da divisão: ");
-        String roomId = scan.nextLine();
+        String option = scanner.nextLine().trim().toLowerCase();
 
-        System.out.print("ID do dispositivo: ");
-        String deviceId = scan.nextLine();
+        switch (option) 
+        {
+            case "0":
+                return false;
 
-        //domusControl.turnOnDevice(houseId, roomId, deviceId);
+            default:
+                System.out.println("Opção inválida. Por favor, tente novamente.");
+                break;
+        }
 
-        System.out.println("Dispositivo ligado com sucesso!");
-    }
-
-    public void turnOff(DomusControl domusControl, Scanner scan) 
-    {
-        System.out.print("ID da casa: ");
-        String houseId = scan.nextLine();
-
-        this.turnOff(domusControl, scan, houseId);
-    }
-
-    public void turnOff(DomusControl domusControl, Scanner scan, String houseId)
-    {
-        System.out.print("ID da divisão: ");
-        String roomId = scan.nextLine();
-
-        System.out.print("ID do dispositivo: ");
-        String deviceId = scan.nextLine();
-
-        //sdomusControl.turnOffDevice(houseId, roomId, deviceId);
-
-        System.out.println("Dispositivo desligado com sucesso!");
+        return true;
     }
 }

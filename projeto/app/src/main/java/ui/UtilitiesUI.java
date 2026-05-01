@@ -14,7 +14,7 @@ public class UtilitiesUI
     {
         if (list.isEmpty()) 
         {
-            System.out.println("Nenhum item para mostrar.");
+            
         } 
         else 
         {

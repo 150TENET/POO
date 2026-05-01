@@ -3,6 +3,8 @@ package ui;
 import java.util.ArrayList;
 import java.util.Scanner;
 import core.DomusControl;
+import devices.Device;
+import place.Room;
 
 public class HouseMainMenu 
 {
@@ -10,6 +12,8 @@ public class HouseMainMenu
     {
         ArrayList<String> RoomList = domusControl.listRoomsInHouse(houseID);
         
+        UtilitiesUI.clearConsole();
+
         System.out.println("===== MENU DA CASA =====");
 
         System.out.println("Morada: " + domusControl.getHouseAddress(houseID));
@@ -37,7 +41,17 @@ public class HouseMainMenu
                 break;
     
             default:
-                UtilitiesUI.selectFromListIndex (RoomList, option);
+                String selectedRoomName = UtilitiesUI.selectFromListIndex (RoomList, option);
+
+                String selectedRoomID = domusControl.getRoomIDByName(houseID, selectedRoomName);
+
+                RoomsMainMenu roomsMainMenu = new RoomsMainMenu();
+                boolean inRoomMenu = true;
+                while (inRoomMenu)
+                {
+                    inRoomMenu = roomsMainMenu.display(domusControl, scan, houseID, selectedRoomID);
+                }
+
                 break;
         }
 

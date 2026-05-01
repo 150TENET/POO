@@ -252,7 +252,32 @@ public class DomusControl implements Serializable
         return house.getRoom(roomId);
     }
 
+    public String getRoomIDByName(String houseId, String roomName) 
+    {
+        House house = this.housesMap.get(houseId);
+        if (house != null) 
+        {
+            return house.getRoomIDByName(roomName);
+        }
+        return null;
+    }
+
     // Devices
+
+    public ArrayList<String> listDevicesInRoom(String houseId, String roomId) 
+    {
+        House house = this.housesMap.get(houseId);
+        if (house != null) 
+        {
+            Room room = house.getRoom(roomId);
+            if (room != null) 
+            {
+                return room.listDevices();
+            }
+        }
+        return new ArrayList<>();
+    }
+
 
     public void createDeviceToRoom(String houseId, String roomId, String deviceName, String deviceType) 
     {
@@ -267,7 +292,9 @@ public class DomusControl implements Serializable
                 return;
             }
 
-            house.addDeviceToRoom(roomId, device);
+            Room room = house.getRoom(roomId);
+
+            room.addDevice(device);
         }
     }
 
@@ -278,7 +305,7 @@ public class DomusControl implements Serializable
             return null;
         }
 
-        String normalizedType = deviceType.trim();
+        String normalizedType = deviceType.trim().toLowerCase();
         if (normalizedType.isEmpty()) 
         {
             return null;
@@ -287,7 +314,7 @@ public class DomusControl implements Serializable
         String deviceId = UUID.randomUUID().toString();
         Device device;
 
-        switch (normalizedType.toLowerCase()) 
+        switch (normalizedType) 
         {
             case "blinds":
                 device = new Blinds(deviceId, deviceName, "","", 0, 0);

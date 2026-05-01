@@ -19,12 +19,11 @@ public class UserMainMenu
         }
 
         System.out.println("Bem-vindo, " + currentUserEmail + "!");
-        System.out.println("As suas casas:");
+        System.out.println("Selecione o numero de uma casa para gerir essa casa");
+        System.out.println("0 - Criar nova casa");
 
         UtilitiesUI.displayList(domusControl.listHousesAddressOfUser(currentUserEmail));
 
-        System.out.println("Selecione o numero de uma casa para gerir essa casa");
-        System.out.println("0 - Criar nova casa");
         System.out.println("quit - Guardar e sair");
         System.out.print("Escolha uma opção: ");
 
