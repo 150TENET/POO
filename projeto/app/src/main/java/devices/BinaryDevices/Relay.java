@@ -1,5 +1,7 @@
 package devices.BinaryDevices;
 
+import devices.BinaryDevice;
+
 public final class Relay extends BinaryDevice {
 
     public Relay(String id, String name, String brand, String model, double wattage) {

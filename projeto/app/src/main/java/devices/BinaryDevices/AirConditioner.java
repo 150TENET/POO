@@ -1,5 +1,7 @@
 package devices.BinaryDevices;
 
+import devices.BinaryDevice;
+
 public final class AirConditioner extends BinaryDevice {
 
     private int targetTemperature;

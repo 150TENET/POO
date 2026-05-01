@@ -1,5 +1,7 @@
 package devices.PercentageDevices;
 
+import devices.PercentageDevice;
+
 public final class Blinds extends PercentageDevice {
 
     public Blinds(String id, String name, String brand, String model, double wattage, int opening) {

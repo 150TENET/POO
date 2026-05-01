@@ -1,13 +1,13 @@
 package devices.Sensors;
 
-import devices.Device;
+import devices.Sensor;
 
-public final class RainSensor extends Device {
+public final class RainSensor extends Sensor {
 
     private boolean raining;
 
     public RainSensor(String id, String name, String brand, String model) {
-        super(id, name, brand, model, 0); // sensores normalmente não consomem muito
+        super(id, name, brand, model); // sensores normalmente não consomem muito
         this.raining = false;
     }
 

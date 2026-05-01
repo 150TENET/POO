@@ -1,13 +1,13 @@
 package devices.Sensors;
 
-import devices.Device;
+import devices.Sensor;
 
-public final class MotionSensor extends Device {
+public final class MotionSensor extends Sensor {
 
     private boolean motionDetected;
 
     public MotionSensor(String id, String name, String brand, String model) {
-        super(id, name, brand, model, 0);
+        super(id, name, brand, model);
     }
     
     public MotionSensor(MotionSensor other) {

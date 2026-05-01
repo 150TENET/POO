@@ -1,8 +1,7 @@
-package devices.PercentageDevices;
+package devices;
 
-import devices.Device;
-
-public abstract class PercentageDevice extends Device {
+public abstract non-sealed class PercentageDevice extends Device
+{
 
     private int level;
 

@@ -1,11 +1,8 @@
 package ui;
 
-import java.util.Arrays;
-import java.util.ArrayList;
 import java.util.Scanner;
 
 import core.DomusControl;
-import devices.Device;
 
 public class CreateDevice 
 {
@@ -13,11 +10,7 @@ public class CreateDevice
     {
         System.out.println ("Lista de tipos de dispositivos:");
 
-        ArrayList<String> deviceTypeArray = Arrays.stream(Device.class.getPermittedSubclasses())
-            .map(Class::getSimpleName)
-            .collect(java.util.stream.Collectors.toCollection(ArrayList::new));
-
-        UtilitiesUI.displayList(deviceTypeArray);
+        UtilitiesUI.displayList(domusControl.devicesTypesList);
         
         System.out.println("Insira o nome do novo dispositivo:");
         String deviceName = scan.nextLine();
@@ -25,7 +18,7 @@ public class CreateDevice
         System.out.println("Insira o tipo do novo dispositivo:");
         String deviceType = scan.nextLine();
 
-        String deviceTypeString = UtilitiesUI.selectFromListIndex(deviceTypeArray, deviceType);
+        String deviceTypeString = UtilitiesUI.selectFromListIndex(domusControl.devicesTypesList, deviceType);
 
         domusControl.createDeviceToRoom(houseId, roomID, deviceName, deviceTypeString);
 

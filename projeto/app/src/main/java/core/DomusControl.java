@@ -7,6 +7,7 @@ import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
@@ -14,22 +15,11 @@ import java.util.UUID;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 
-import devices.BinaryDevices.AirConditioner;
-import devices.BinaryDevices.Dehumidifier;
-import devices.BinaryDevices.Heater;
-import devices.BinaryDevices.Relay;
-import devices.BinaryDevices.SmartPlug;
 import devices.Device;
-import devices.PercentageDevices.Blinds;
-import devices.PercentageDevices.Curtain;
-import devices.PercentageDevices.GarageDoor;
-import devices.PercentageDevices.Lamp;
-import devices.PercentageDevices.Speakers;
-import devices.Sensors.HumiditySensor;
-import devices.Sensors.LightSensor;
-import devices.Sensors.MotionSensor;
-import devices.Sensors.RainSensor;
-import devices.Sensors.TemperatureSensor;
+import devices.BinaryDevices.*;
+import devices.PercentageDevices.*;
+import devices.Sensors.*;
+
 import place.House;
 import place.Room;
 import user.User;
@@ -37,6 +27,24 @@ import user.User;
 public class DomusControl implements Serializable 
 {
     private transient String currentUserEmail;
+
+    public transient ArrayList<String> devicesTypesList = new ArrayList<>(Arrays.asList(
+            "Blinds",
+            "Curtain",
+            "Lamp",
+            "GarageDoor",
+            "LightSensor",
+            "MotionSensor",
+            "RainSensor",
+            "TemperatureSensor",
+            "HumiditySensor",
+            "Relay",
+            "SmartPlug",
+            "Speakers",
+            "Heater",
+            "AirConditioner",
+            "Dehumidifier"
+    ));
 
     private LocalDateTime simulatedTime;
 

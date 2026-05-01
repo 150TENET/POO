@@ -1,5 +1,7 @@
 package devices.PercentageDevices;
 
+import devices.PercentageDevice;
+
 public final class GarageDoor extends PercentageDevice {
 
     public GarageDoor(String id, String name, String brand, String model, double wattage, int openness) {

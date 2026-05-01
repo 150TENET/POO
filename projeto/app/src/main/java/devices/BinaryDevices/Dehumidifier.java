@@ -1,5 +1,7 @@
 package devices.BinaryDevices;
 
+import devices.BinaryDevice;
+
 public final class Dehumidifier extends BinaryDevice {
 
     public Dehumidifier(String id, String name, String brand, String model, double wattage) {

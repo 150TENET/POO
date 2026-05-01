@@ -3,8 +3,7 @@ package ui;
 import java.util.ArrayList;
 import java.util.Scanner;
 import core.DomusControl;
-import devices.Device;
-import place.Room;
+
 
 public class HouseMainMenu 
 {

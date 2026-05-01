@@ -1,13 +1,13 @@
 package devices.Sensors;
 
-import devices.Device;
+import devices.Sensor;
 
-public final class LightSensor extends Device {
+public final class LightSensor extends Sensor {
 
     private double luminosity;
 
     public LightSensor(String id, String name, String brand, String model) {
-        super(id, name, brand, model, 0);
+        super(id, name, brand, model);
     }
 
     public LightSensor(LightSensor other) {

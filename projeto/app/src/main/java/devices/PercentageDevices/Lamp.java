@@ -1,5 +1,7 @@
 package devices.PercentageDevices;
 
+import devices.PercentageDevice;
+
 public final class Lamp extends PercentageDevice {
 
     private int temperatureKelvin;

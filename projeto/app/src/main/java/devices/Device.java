@@ -2,7 +2,10 @@ package devices;
 
 import java.io.Serializable;
 
-public abstract class Device implements Serializable {
+public abstract sealed class Device implements Serializable 
+permits BinaryDevice, PercentageDevice, Sensor
+
+{
 
     private String id;
     private String name;

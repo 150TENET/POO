@@ -1,14 +1,15 @@
 package devices.Sensors;
 
-import devices.Device;
+import devices.Sensor;
 
-public final class HumiditySensor extends Device {
+public final class HumiditySensor extends Sensor 
+{
 
     // valor de humidade em percentagem (0 a 100)
     private double humidity;
 
     public HumiditySensor(String id, String name, String brand, String model) {
-        super(id, name, brand, model, 0); // sensores não consomem energia relevante
+        super(id, name, brand, model); // sensores não consomem energia relevante
         this.humidity = 0.0;
     }
 

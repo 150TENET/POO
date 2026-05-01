@@ -1,5 +1,7 @@
 package devices.PercentageDevices;
 
+import devices.PercentageDevice;
+
 public final class Speakers extends PercentageDevice {
 
     public Speakers(String id, String name, String brand, String model, double wattage, int volume) {
