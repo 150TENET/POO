@@ -1,12 +1,9 @@
 package place;
 
 import java.io.Serializable;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
-
-import java.util.ArrayList;
-
-import devices.Device;
 
 public class House implements Serializable 
 {
@@ -106,5 +103,10 @@ public class House implements Serializable
     }
 
     public House clone() { return new House(this);}
+
+    public Room getRoomInternal(String roomId) {
+            
+        return this.rooms.get(roomId);
+}
 
 }

@@ -1,138 +1,118 @@
 # DomusControl Project TODO (Updated Action Plan)
 
-Last update: 2026-04-30
+Last update: 2026-05-02
 
 Deadline:
-- Code: May 10, 2026 (10 days remaining)
+- Code: May 10, 2026 (8 days remaining)
 - Presentation: June 2-6, 2026
 
 ---
 
-## QUICK STATUS SUMMARY
+## QUICK STATUS SUMMARY (UPDATED)
 
-| Tier | Status | Progress | Key Blocker |
-|------|--------|----------|-------------|
-| **Tier 1 (MVP)** | ⚠️ IN PROGRESS | 50% | Device operation API & UI wiring |
-| **Tier 2 (Stats)** | ❌ NOT STARTED | 0% | Tier 1 must complete first |
+| Tier | Status | Progress | Status Details |
+|------|--------|----------|-----------------|
+| **Tier 1 (MVP)** | ✅ MOSTLY DONE | 85% | Device ops ready in Room; UI mostly wired; needs OperateDevice impl |
+| **Tier 2 (Stats)** | ❌ NOT STARTED | 0% | Tier 1 almost complete - can start soon |
 | **Tier 3 (Advanced)** | ❌ NOT STARTED | 0% | Schedule & Scenario classes needed |
 | **Tier 4 (Optional)** | ❌ NOT STARTED | 0% | Lower priority |
 | **Tests** | ⚠️ BROKEN | 0% | Gradle config + no test files |
 
-### What's Done ✅
-- House/user/room CRUD operations
-- Device creation (all 14 types)
-- JSON save/load
-- Basic UI menu structure
-- Device state model (ON/OFF)
-- Automation classes (Condition/Action)
+### What's Done ✅ (Updated)
+- ✅ User CRUD (login, create user)
+- ✅ House CRUD (create, list, get)
+- ✅ Room CRUD (create, list, get) - via House
+- ✅ Device creation (all 14 types available)
+- ✅ **Device operations in Room class:** turnOn, turnOff, toggle, listDevices, getDevice
+- ✅ JSON save/load with LocalDateTime adapter
+- ✅ UI menu structure: HouseMainMenu → RoomsMainMenu → OperateDevice
+- ✅ CreateDevice.java fully wired and working
+- ✅ Device state model (ON/OFF) unified in Device base class
+- ✅ Automation classes (Condition/Action interfaces)
+- ✅ devicesTypesList public in DomusControl (for UI dropdown)
 
-### What's Blocking 🚫
-1. **Device operation methods** not in DomusControl (turnOn, turnOff, setLevel)
-2. **OperateDevice.java** has commented-out calls
-3. **gradle test** fails (kotlin-test dependency broken)
-4. **No unit tests** written
-5. **No statistics** implementation
-6. **No Schedule/Scenario** classes
+### What's Partially Done ⚠️
+- ⚠️ **OperateDevice.java** - UI exists but only shows menu, doesn't call any methods
+- ⚠️ **Device operation wrapper methods** - Room has them, but DomusControl doesn't expose them to UI yet
 
-### Immediate Next Steps (3-4 days to MVP complete)
-1. Implement DomusControl device operation API
-2. Fix Gradle test configuration
-3. Wire UI to real methods
-4. Write basic unit tests
-5. Deploy working demo before Tier 2 features
+### What's MISSING ❌
+1. **DomusControl wrapper methods for device operations** (needed for UI to call from OperateDevice)
+   - turnOnDevice(houseId, roomId, deviceId)
+   - turnOffDevice(houseId, roomId, deviceId)  
+   - toggleDevice(houseId, roomId, deviceId)
+   - setDeviceLevel(houseId, roomId, deviceId, level) - for PercentageDevice
+   - getDeviceFromRoom(houseId, roomId, deviceId) - retrieve device state
+   
+2. **OperateDevice.java implementation** - needs to call DomusControl methods for:
+   - Toggle on/off
+   - View device state
+   - Set device-specific configs (brightness for Lamp, temperature for AC, etc)
+   - Remove device
+
+3. **Input validation in UtilitiesUI** - no bounds checking, can crash on bad input
+
+4. **Gradle test configuration** - kotlin-test dependency broken
+
+5. **Unit tests** - no test files exist
+
+6. **Tier 2 Statistics** - 0 methods implemented
+
+7. **Tier 3 Automations integration** - not wired into House/simulation
+
+8. **Schedule & Scenario classes** - don't exist yet
 
 ---
 
-Deadline:
-- Code: May 10, 2026
-- Presentation: June 2-6, 2026
+## 1) Must-Fix First (Tier 1 - MVP Completion)
 
-## 0) Current Snapshot
+### Domain consistency ✅ ALL DONE
 
-✅ Completed recently:
-- Fixed house list duplicate display and out-of-bounds issue.
-- Added multiple exit aliases in main user menu (`quit`, `exit`, `q`).
-- House ID generation uses UUID.
-- User now stores house IDs (set-based association), not cloned house objects.
-- Device ON/OFF state is unified in `Device` base model.
-- Generic automation structure (`Condition` + `Action`) exists in `Automation`.
-- **Fixed device type imports** - all 14 device types now importable in DomusControl.
-- **Device creation method** now supports all device types (Blinds, Curtain, Lamp, GarageDoor, Sensors, Relay, SmartPlug, Speakers, Heater, AirConditioner, Dehumidifier).
+- [x] House ID generation uses UUID
+- [x] User stores house IDs (not cloned house objects)
+- [x] Device ON/OFF state unified in `Device` base class
+- [x] `Automation` with generic `Condition` + `Action` interfaces
+- [x] All 14 device types importable and creatable
 
-❌ Main blockers now:
-- House menu/device flows are only partially wired.
-- `OperateDevice` and `CreateDevice` have commented-out calls to DomusControl methods.
-- Device operation methods (turnOn, turnOff, setLevel) not yet implemented in DomusControl.
-- `gradle test` is currently blocked by dependency config (`kotlin-test` unresolved).
-- No automated tests yet.
-- No statistics methods (Tier 2 requirement).
-- Schedule and Scenario classes not yet created (Tier 3 requirement).
-- Automations not integrated into simulation flow (Tier 3).
+### UI & Device Operation (85% DONE - Almost MVP Complete!)
 
-## 1) Must-Fix First (Standards + Tier 1 blockers)
+**Currently working:**
+- [x] User login/registration
+- [x] House creation and navigation
+- [x] Room creation and navigation  
+- [x] Device creation via UI (CreateDevice.java fully functional)
+- [x] Device operation methods exist in `Room` class (turnOn, turnOff, toggle)
+- [x] UI menu flow: UserMainMenu → HouseMainMenu → RoomsMainMenu → OperateDevice
+- [x] devicesTypesList available for UI dropdowns
 
-### Domain consistency (mandatory before new features)
+**Still needed for MVP completion (1-2 days of work):**
 
-- [x] House ID generation must use UUID (not sequential based on map size).
-Done when:
-- [x] New house IDs are generated with UUID and never reused.
-- [x] Creating/deleting houses does not break future IDs.
+1. **Add wrapper methods in DomusControl** for device operations
+   - [ ] `public void turnOnDevice(String houseId, String roomId, String deviceId)`
+   - [ ] `public void turnOffDevice(String houseId, String roomId, String deviceId)`
+   - [ ] `public void toggleDevice(String houseId, String roomId, String deviceId)`
+   - [ ] `public void setDeviceLevel(String houseId, String roomId, String deviceId, int level)` - for PercentageDevices
+   - [ ] `public Device getDeviceFromRoom(String houseId, String roomId, String deviceId)` - to retrieve device for status display
+   - **Why:** These provide a clean API between UI and domain layers. Room already has the implementation.
 
-- [x] Fix user-house association model (store house IDs in user).
-Done when:
-- [x] `User` does not keep stale cloned houses as source of truth.
-- [ ] House ownership/access is consistent after updates in `DomusControl` (validate with tests).
+2. **Implement OperateDevice menu (most critical)**
+   - [ ] Uncomment/implement the menu options:
+     - Option "1 - Ligar/Desligar" → call DomusControl.toggleDevice()
+     - Option "2 - Configurações" → allow device-specific settings (Lamp brightness, AC temp, etc)
+     - Option "3 - Ver Estado" → call DomusControl.getDeviceFromRoom() and display status
+     - Option "4 - Remover" → call House.removeDeviceFromRoom() or DomusControl.removeDevice()
 
-- [x] Unify device ON/OFF state model.
-Done when:
-- [x] Only one state model is used (`Device` base state).
-- [x] `SmartPlug` and all device types follow the same state logic.
+3. **Add input validation helpers in UtilitiesUI** (prevent crashes)
+   - [ ] `public static int validateInt(String prompt, int min, int max)` - with bounds checking
+   - [ ] `public static double validateDouble(String prompt, double min, double max)`
+   - [ ] `public static String validateFromList(String prompt, ArrayList<String> list)` - safe selection
+   - [ ] Update all menu input calls to use these validators
 
-- [x] Refactor `Automation` into generic condition + action structure.
-Done when:
-- [x] `Automation` stores generic `Condition` and `Action`.
-- [ ] Automation is integrated with house/device simulation flow.
-
-- [x] All device types importable and creatable.
-Done when:
-- [x] DomusControl imports all device subpackages (BinaryDevices, PercentageDevices, Sensors).
-- [x] createDevice() switch statement includes all 14 device types.
-
-### UI completeness (Tier 1)
-
-- [ ] Complete house menu flow.
-Done when:
-- [x] User can enter house menu and create room.
-- [ ] **User can add device from house menu options.**
-- [ ] **User can operate device (on/off/set level) from house menu options.**
-- [ ] Invalid options do not crash program.
-
-- [ ] Complete device operation API (Priority: CRITICAL).
-Done when:
-- [ ] **DomusControl.turnOnDevice(houseId, roomId, deviceId)** - implemented
-- [ ] **DomusControl.turnOffDevice(houseId, roomId, deviceId)** - implemented
-- [ ] **DomusControl.toggleDevice(houseId, roomId, deviceId)** - implemented
-- [ ] **DomusControl.setDeviceLevel(houseId, roomId, deviceId, level)** - for percentage devices
-- [ ] **DomusControl.getDeviceFromRoom(houseId, roomId, deviceId)** - retrieve device
-- [ ] **DomusControl.listDevicesInRoom(houseId, roomId)** - list devices
-
-- [ ] Wire UI to use real DomusControl methods.
-Done when:
-- [ ] OperateDevice.turnOn() calls domusControl.turnOnDevice() (uncomment & implement)
-- [ ] OperateDevice.turnOff() calls domusControl.turnOffDevice() (uncomment & implement)
-- [ ] CreateDevice integrates with domusControl.createDeviceToRoom()
-- [ ] HouseMainMenu includes "Add device" and "Operate device" menu options
-
-- [ ] Improve LoginPage behavior.
-Done when:
-- [x] Email/password validation message exists and is clear.
-- [ ] No null/invalid state after failed login.
-
-- [ ] Improve UtilitiesUI (Priority: HIGH).
-Done when:
-- [ ] Console clear works safely in Linux/Windows fallback mode.
-- [ ] **Utility input helpers exist:** validateInt(min, max), validateDouble(min, max), selectFromListSafe()
-- [ ] **All menu input validated** - no crashes on invalid selections or bounds.
+**Tier 1 Acceptance Criteria:**
+- [ ] OperateDevice fully implements all 4 menu options (calls real DomusControl methods)
+- [ ] Device state changes persist in DomusControl
+- [ ] No crashes on invalid input (all input validated)
+- [ ] User can: create house → add room → create device → operate device (on/off/settings) → see state
+- [ ] Save/load preserves all device states correctly
 
 
 ## 2) Tier 2 - Statistics (Core requirements)
@@ -375,83 +355,108 @@ UI:
 Tests:
 - [ ] `app/src/test/java/...` (new test classes)
 
-## 8) Priority Order (execution - by deadline urgency)
+## 8) Priority Order (execution - Realistic Timeline)
 
-**Current status: 10 days to code deadline (May 10)**
+**Current status: 8 days to code deadline (May 10)**
 
-1. **[CRITICAL - 1 day]** Fix Gradle test configuration
-   - Remove kotlin-test, add JUnit Jupiter, run `./gradlew test`
+Since Tier 1 is 85% done, we can finish MVP and start Tier 2 features!
+
+1. **[CRITICAL - 4 hours]** Add DomusControl wrapper methods for device operations
+   - Implement 6 new methods that delegate to Room methods
+   - Copy pattern from existing Room.getDevice / Room.turnOnDevice etc
+   - Test with quick manual run
    
-2. **[CRITICAL - 2 days]** Implement DomusControl device operation API
-   - Add: turnOnDevice, turnOffDevice, toggleDevice, setDeviceLevel, getDeviceFromRoom, listDevicesInRoom
-   - Test each method with unit tests
+2. **[CRITICAL - 4-6 hours]** Implement OperateDevice.display() menu fully
+   - Wire option "1" (toggle) → call DomusControl.toggleDevice()
+   - Wire option "2" (settings) → device-specific UI (brightness for Lamp, temp for AC, etc)
+   - Wire option "3" (view state) → display current device state
+   - Wire option "4" (remove) → remove device from room
+   - Test all 4 options work
    
-3. **[HIGH - 1 day]** Wire UI to call real DomusControl methods
-   - Uncomment OperateDevice calls and implement
-   - Implement CreateDevice integration
-   - Expand HouseMainMenu with device options
+3. **[HIGH - 2-3 hours]** Add input validation helpers to UtilitiesUI
+   - validateInt(min, max), validateDouble(min, max), validateSelection()
+   - Use in all menu input calls
+   - Test with invalid inputs (out of bounds, non-numeric, etc)
    
-4. **[HIGH - 1 day]** Add robust input validation helpers in UtilitiesUI
-   - validateInt, validateDouble, selectFromListSafe
-   - Apply to all menu flows
-   - Test edge cases (invalid input, out of bounds)
+4. **[HIGH - 2 hours]** Write quick unit tests (MVP validation)
+   - Test Device.turnOn/Off
+   - Test Room device operations
+   - Test DomusControl wrapper methods
+   - Test PercentageDevice level bounds
    
-5. **[HIGH - 1 day]** Write initial unit tests and verify Tier 1 completion
-   - DeviceTest, RoomTest, HouseTest, DomusControlTest
-   - Confirm all basic operations work
+5. **[HIGH - 4 hours]** Fix Gradle test configuration
+   - Update build.gradle.kts: remove kotlin-test, add JUnit Jupiter
+   - Run `./gradlew test` successfully
    
+**After Tier 1 complete (estimated: 2-3 days of focused work):**
+
 6. **[MEDIUM - 2 days]** Implement Tier 2 statistics
    - Add 7+ statistic methods to DomusControl
-   - Track device usage (activation count, on-time)
    - Expose in UI menu
    
-7. **[MEDIUM - 2 days]** Implement Tier 3 basic (Automations + Time)
+7. **[MEDIUM - 2 days]** Implement Tier 3 (Automations + Schedules + Scenarios)
    - Integrate automations into House
-   - Implement 2 working automations
-   - Add simulated time advancement UI
+   - Create Schedule class
+   - Create Scenario class with 4 scenarios
    
-8. **[LOW - 2 days]** Implement Tier 3 advanced (Schedules + Scenarios)
-   - Create Schedule class with time checking
-   - Create Scenario class with 4 predefined scenarios
-   - Test execution flow
+**Total realistic timeline:** 
+- MVP complete: 2-3 days
+- + Tier 2: 2 days  
+- + Tier 3: 2 days
+- Buffer: 1-2 days before deadline
+
+**Recommended: Focus on items 1-4 TODAY, complete MVP by May 4-5, then add features.**
+
+## 9) THIS WEEK ACTION PLAN (Recommended - 2-3 days to MVP)
+
+**Goal:** Finish Tier 1 MVP (already 85% done!), then start Tier 2-3 features.
+
+### Immediate Task List (Next 2-3 days)
+
+**TODAY/TOMORROW (May 2-3):**
+
+1. **[4 hours]** Add DomusControl wrapper methods
+   ```java
+   public void turnOnDevice(String houseId, String roomId, String deviceId)
+   public void turnOffDevice(String houseId, String roomId, String deviceId)
+   public void toggleDevice(String houseId, String roomId, String deviceId)
+   public void setDeviceLevel(String houseId, String roomId, String deviceId, int level)
+   public Device getDeviceFromRoom(String houseId, String roomId, String deviceId)
+   ```
+   - Just delegate to House.getRoom() → Room method
+   - Mirror the pattern already in Room class
    
-9. **[LOW - 1 day]** Create demo dataset and documentation
-   - Build comprehensive demo_full_state.json
-   - Add README with usage instructions
-   - Prepare UML diagram
-   
-**Total estimated:** 13 days of work. 3 days buffer before deadline. **Focus on Tier 1 completion first.**
+2. **[4-6 hours]** Implement OperateDevice.display() fully
+   - Uncomment and wire all 4 menu options
+   - Test manually: create device → operate device → toggle → see state change
+   - ✅ **This completes MVP!**
 
-## 9) Next Sprint (This Week - Recommended Path)
+3. **[2 hours]** Add UtilitiesUI input validation
+   - Prevent crashes on bad input
+   - Use in menus
 
-**Goal:** Complete Tier 1 + pass first unit tests before implementing Tier 2-3 features.
+4. **[2 hours]** Quick unit tests (verify it works)
+   - DeviceTest, RoomTest, basic DomusControlTest
+   - Run `./gradlew test` (after fixing Gradle)
 
-**Pick ONE of these paths:**
+5. **[2 hours]** Fix Gradle test config
+   - Update build.gradle.kts once and for all
 
-### Path A - MVP Stabilization (RECOMMENDED - Lowest Risk)
-**Timeline: 3-4 days of focused work**
-1. [ ] Fix Gradle test configuration (day 1)
-2. [ ] Implement DomusControl device operation API + unit tests (day 2)
-3. [ ] Wire UI calls to real DomusControl methods (day 1)
-4. [ ] Add input validation helpers and test edge cases (day 1)
-5. **Result:** Demoable, testable MVP with working device control. **Safe** to add features after.
+**By May 4-5:** MVP COMPLETE ✅ - Full working demo with device creation & operation
 
-### Path B - Feature-First (Higher Risk - Feature velocity over stability)
-**Timeline: 4-5 days**
-1. [ ] Implement DomusControl device API (no tests yet)
-2. [ ] Wire UI immediately to real methods
-3. [ ] Start Tier 2 statistics (house consumption, device usage)
-4. [ ] Fix Gradle test and backfill tests for completed features
-5. **Result:** More features visible, but risk of integration bugs. **Not recommended** given tight deadline.
-
-### Path C - Balanced Hybrid (Moderate Risk)
-**Timeline: 5-6 days**
-1. [ ] Fix Gradle test (day 1)
-2. [ ] Implement device API + wire UI (day 1-2)
-3. [ ] Write tests for device + UI flows (day 1)
-4. [ ] Implement 1 Tier 2 statistic + 1 Tier 3 automation as proof-of-concept (day 2-3)
-5. **Result:** MVP complete with one advanced feature demo. Moderate risk if timeline slips.
+**May 5-10:** Add Tier 2-3 features
+- Implement statistics
+- Add automations integration  
+- Create Schedule & Scenario classes
+- Build demo data
 
 ---
 
-**RECOMMENDED:** Choose **Path A** to guarantee a passing, presentable system by May 10.
+**WHY THIS WORKS:**
+- Tier 1 is 85% done (all hard work done, just need UI wiring)
+- Room class already has all device operation methods implemented
+- Only need 3-4 simple wrapper methods in DomusControl
+- OperateDevice menu already exists, just needs option implementations
+- **Realistic:** 2-3 days of actual coding to have a fully working system
+
+**THEN:** 5-7 days to add impressive Tier 2-3 features before May 10 deadline

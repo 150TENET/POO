@@ -7,7 +7,7 @@ import core.DomusControl;
 
 public class RoomsMainMenu 
 {
-    public boolean display (DomusControl domusControl, Scanner scanner, String houseID, String roomID)
+    public boolean display(DomusControl domusControl, Scanner scanner, String houseID, String roomID)
     {
         UtilitiesUI.clearConsole();
 
@@ -19,15 +19,19 @@ public class RoomsMainMenu
 
         UtilitiesUI.displayList(deviceList);
 
+        System.out.println("q - Voltar ao menu anterior");
+        System.out.print("Escolha uma opção: ");
+
         String option = scanner.nextLine().trim().toLowerCase();
 
         switch (option) 
         {
             case "0":
                 UtilitiesUI.clearConsole();
+
                 CreateDevice createDevice = new CreateDevice();
                 createDevice.display(domusControl, scanner, houseID, roomID);
-                UtilitiesUI.clearConsole();
+
                 break;
 
             case "exit":
@@ -36,19 +40,49 @@ public class RoomsMainMenu
                 return false;
 
             default:
-                UtilitiesUI.selectFromListIndex(deviceList, option);
-
-                boolean inDeviceMenu = true;
-
-                while (inDeviceMenu)
+                try 
                 {
-                    OperateDevice deviceMainMenu = new OperateDevice();
-                    inDeviceMenu = deviceMainMenu.display(domusControl, scanner, houseID, roomID, option);
+                    String selectedDeviceName = UtilitiesUI.selectFromListIndex(deviceList, option);
+
+                    if (selectedDeviceName == null) 
+                    {
+                        System.out.println("Dispositivo inválido.");
+                        pause(scanner);
+                        break;
+                    }
+
+                    String selectedDeviceID = domusControl.getDeviceIdByName(houseID, roomID, selectedDeviceName);
+
+                    if (selectedDeviceID == null) 
+                    {
+                        System.out.println("Dispositivo não encontrado.");
+                        pause(scanner);
+                        break;
+                    }
+
+                    boolean inDeviceMenu = true;
+
+                    while (inDeviceMenu)
+                    {
+                        OperateDevice deviceMainMenu = new OperateDevice();
+                        inDeviceMenu = deviceMainMenu.display(domusControl, scanner, houseID, roomID, selectedDeviceID);
+                    }
+                }
+                catch (NumberFormatException e)
+                {
+                    System.out.println("Opção inválida.");
+                    pause(scanner);
                 }
 
                 break;
         }
-        return true;
 
-    }    
+        return true;
+    }
+
+    private void pause(Scanner scanner) 
+    {
+        System.out.println("Prima ENTER para continuar...");
+        scanner.nextLine();
+    }
 }

@@ -1,7 +1,6 @@
 package place;
 
 import java.io.Serializable;
-import java.lang.reflect.Array;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -61,6 +60,15 @@ public class Room implements Serializable {
         return this.devices.get(deviceId);
     }
 
+    public String getDeviceIdByName(String deviceName) {
+        for (Device d : this.devices.values()) {
+            if (d.getName().equals(deviceName)) {
+                return d.getId();
+            }
+        }
+        return null;
+    }
+
     public void removeDevice(String deviceId) {
         this.devices.remove(deviceId);
     }
@@ -110,10 +118,8 @@ public class Room implements Serializable {
         return deviceList;
     }
 
-
-
+    @Override
     public Room clone() {
         return new Room(this);
     }
-
 }

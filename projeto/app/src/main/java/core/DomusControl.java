@@ -15,11 +15,22 @@ import java.util.UUID;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 
+import devices.BinaryDevices.AirConditioner;
+import devices.BinaryDevices.Dehumidifier;
+import devices.BinaryDevices.Heater;
+import devices.BinaryDevices.Relay;
+import devices.BinaryDevices.SmartPlug;
 import devices.Device;
-import devices.BinaryDevices.*;
-import devices.PercentageDevices.*;
-import devices.Sensors.*;
-
+import devices.PercentageDevices.Blinds;
+import devices.PercentageDevices.Curtain;
+import devices.PercentageDevices.GarageDoor;
+import devices.PercentageDevices.Lamp;
+import devices.PercentageDevices.Speakers;
+import devices.Sensors.HumiditySensor;
+import devices.Sensors.LightSensor;
+import devices.Sensors.MotionSensor;
+import devices.Sensors.RainSensor;
+import devices.Sensors.TemperatureSensor;
 import place.House;
 import place.Room;
 import user.User;
@@ -55,6 +66,7 @@ public class DomusControl implements Serializable
     {
         this.usersMap = new HashMap<>();
         this.housesMap = new HashMap<>();
+        this.simulatedTime = LocalDateTime.now();
     }
 
     // // File
@@ -272,39 +284,126 @@ public class DomusControl implements Serializable
 
     // Devices
 
-    public ArrayList<String> listDevicesInRoom(String houseId, String roomId) 
-    {
-        House house = this.housesMap.get(houseId);
-        if (house != null) 
-        {
-            Room room = house.getRoom(roomId);
-            if (room != null) 
-            {
-                return room.listDevices();
-            }
-        }
+   public ArrayList<String> listDevicesInRoom(String houseId, String roomId) 
+{
+    House house = this.housesMap.get(houseId);
+
+    if (house == null) {
         return new ArrayList<>();
     }
 
+    Room room = house.getRoomInternal(roomId);
+
+    if (room == null) {
+        return new ArrayList<>();
+    }
+
+    return room.listDevices();
+}
+
 
     public void createDeviceToRoom(String houseId, String roomId, String deviceName, String deviceType) 
-    {
-        House house = this.housesMap.get(houseId);
+{
+    House house = this.housesMap.get(houseId);
 
-        if (house != null) 
-        {
-            Device device = createDevice(deviceType, deviceName);
-
-            if (device == null) 
-            {
-                return;
-            }
-
-            Room room = house.getRoom(roomId);
-
-            room.addDevice(device);
-        }
+    if (house == null) {
+        return;
     }
+
+    Device device = createDevice(deviceType, deviceName);
+
+    if (device == null) {
+        return;
+    }
+
+    Room room = house.getRoomInternal(roomId);
+
+    if (room == null) {
+        return;
+    }
+
+    room.addDevice(device);
+}
+
+    private Room getRoomInternal(String houseId, String roomId) {
+    House house = this.housesMap.get(houseId);
+
+    if (house == null) {
+        return null;
+    }
+
+    return house.getRoomInternal(roomId);
+}
+
+public Device getDeviceFromRoom(String houseId, String roomId, String deviceId) {
+    Room room = getRoomInternal(houseId, roomId);
+
+    if (room == null) {
+        return null;
+    }
+
+    return room.getDevice(deviceId);
+}
+
+public Device getDeviceInternalFromRoom(String houseId, String roomId, String deviceId) {
+    Room room = getRoomInternal(houseId, roomId);
+
+    if (room == null) {
+        return null;
+    }
+
+    return room.getDeviceInternal(deviceId);
+}
+
+public String getDeviceIdByName(String houseId, String roomId, String deviceName) {
+    Room room = getRoomInternal(houseId, roomId);
+
+    if (room == null) {
+        return null;
+    }
+
+    return room.getDeviceIdByName(deviceName);
+}
+
+public void turnOnDevice(String houseId, String roomId, String deviceId) {
+    Room room = getRoomInternal(houseId, roomId);
+
+    if (room != null) {
+        room.turnOnDevice(deviceId);
+    }
+}
+
+public void turnOffDevice(String houseId, String roomId, String deviceId) {
+    Room room = getRoomInternal(houseId, roomId);
+
+    if (room != null) {
+        room.turnOffDevice(deviceId);
+    }
+}
+
+public void toggleDevice(String houseId, String roomId, String deviceId) {
+    Room room = getRoomInternal(houseId, roomId);
+
+    if (room != null) {
+        room.toggleDevice(deviceId);
+    }
+}
+
+public void removeDevice(String houseId, String roomId, String deviceId) {
+    Room room = getRoomInternal(houseId, roomId);
+
+    if (room != null) {
+        room.removeDevice(deviceId);
+    }
+}
+
+public void setDeviceLevel(String houseId, String roomId, String deviceId, int level) {
+    Device device = getDeviceInternalFromRoom(houseId, roomId, deviceId);
+
+    if (device instanceof devices.PercentageDevice percentageDevice) {
+        percentageDevice.setLevel(level);
+    }
+}
 
     private Device createDevice(String deviceType, String deviceName) 
     {
@@ -373,7 +472,6 @@ public class DomusControl implements Serializable
                 return null;
         }
 
-        device.setName(normalizedType);
         return device;
     }
 
