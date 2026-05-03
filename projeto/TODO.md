@@ -1,472 +1,514 @@
-# DomusControl Project TODO (Updated Action Plan)
+# DomusControl Project - Implementation Checklist
 
-Last update: 2026-05-02
-
-Deadline:
-- Code: May 10, 2026 (8 days remaining)
-- Presentation: June 2-6, 2026
-
----
-
-## QUICK STATUS SUMMARY (UPDATED - May 3, 2026)
-
-| Tier | Status | Progress | Details |
-|------|--------|----------|---------|
-| **Tier 1 (MVP)** | ✅ **COMPLETE!** | **100%** | All device ops working, UI fully wired, OperateDevice fully implemented |
-| **Tier 2 (Stats)** | ❌ NOT STARTED | 0% | Ready to start after MVP validation |
-| **Tier 3 (Advanced)** | ❌ NOT STARTED | 0% | Schedule & Scenario classes needed |
-| **Tier 4 (Optional)** | ❌ NOT STARTED | 0% | Lower priority |
-| **Tests** | ⚠️ BROKEN | 0% | Gradle config broken; no test files yet |
-
-### What's Done ✅ (TIER 1 COMPLETE!)
-- ✅ User CRUD (login, create user, authentication)
-- ✅ House CRUD (create, list, get, associate to user)
-- ✅ Room CRUD (create, list, get) - via House
-- ✅ Device creation (all 14 types available)
-- ✅ **Device operations in Room:** turnOn, turnOff, toggle, listDevices, getDevice
-- ✅ **DomusControl wrapper methods IMPLEMENTED:**
-  - turnOnDevice(), turnOffDevice(), toggleDevice(), setDeviceLevel()
-  - getDeviceFromRoom(), getDeviceInternalFromRoom(), getDeviceIdByName()
-  - removeDevice()
-- ✅ **OperateDevice.java FULLY IMPLEMENTED:**
-  - Toggle on/off (calls DomusControl.toggleDevice)
-  - View device state (shows name, brand, model, wattage, state, level/temp)
-  - Configure device (brightness for PercentageDevices, temp for Lamp & AC)
-  - Remove device (calls DomusControl.removeDevice)
-- ✅ JSON save/load with LocalDateTime adapter (working)
-- ✅ Device state persistence (ON/OFF state saves/loads correctly)
-- ✅ Simulated time (initialized, advanceTime method works)
-- ✅ UI menu flow complete: UserMainMenu → HouseMainMenu → RoomsMainMenu → OperateDevice
-- ✅ CreateDevice.java fully wired and working
-- ✅ Device state model (ON/OFF) unified in Device base class
-- ✅ Automation framework (Condition/Action interfaces ready)
-- ✅ devicesTypesList public in DomusControl
-- ✅ **Project compiles successfully** (./gradlew clean build SUCCESSFUL)
-
-### What's MISSING ❌
-1. **Gradle test configuration** - kotlin-test dependency broken (need to fix build.gradle.kts)
-
-2. **Unit tests** - no test files exist (src/test/java/org/ empty)
-
-3. **Tier 2 Statistics** - 0 methods implemented:
-   - getCurrentHouseConsumption(), getHouseWithHighestConsumption()
-   - getTopDevicesPerHouse(), getTopRoomsWithMostDevices()
-   - calculateDeviceUsageTime(), getDeviceActivationCount()
-   - Need tracking infrastructure (activation counts, usage timestamps)
-
-4. **Tier 3 Automations integration** - Automation classes exist but:
-   - Not stored in House
-   - No evaluateAutomationsForHouse() method
-   - No UI to create/manage automations
-
-5. **Schedule class** - doesn't exist yet
-   - Needs: name, LocalTime, recurring flag, Action
-   - Needs: isTimeToExecute(), execute()
-
-6. **Scenario class** - doesn't exist yet
-   - Needs: name, description, List<Action>
-   - Needs 4 predefined scenarios (Acordar, Sair, Jantar, Deitar)
+**Last Updated:** May 3, 2026  
+**Deadline:** May 10, 2026 (Code) | June 2-6, 2026 (Presentation)  
+**Days to Deadline:** 7 days  
+**Total Points Available:** 20 points (Tiers 1-4) + 2 points (Report) = 22 points
 
 ---
 
-## 1) Tier 1 - MVP (COMPLETE ✅)
+## 📊 IMPLEMENTATION STATUS OVERVIEW
 
-### Status: 100% DONE
+| Component | Tier | Status | Points | Notes |
+|-----------|------|--------|--------|-------|
+| **User/House/Room/Device CRUD** | 1 | ✅ DONE | 12 | All entity management complete |
+| **Device Operations** | 1 | ✅ DONE | — | Toggle, configure, view, remove all working |
+| **Save/Load State** | 1 | ✅ DONE | — | JSON serialization with persistence |
+| **Statistics & Metrics** | 2 | ❌ NOT STARTED | 14 | **BLOCKING** - need activation tracking |
+| **Automations** | 3 | ⚠️ PARTIAL | 18 | Framework exists, not integrated |
+| **Schedules** | 3 | ❌ NOT STARTED | — | Class doesn't exist |
+| **Scenarios** | 3 | ❌ NOT STARTED | — | Class doesn't exist |
+| **Auto-Suggestion** | 4 | ❌ NOT STARTED | 20 | Optional - lower priority |
+| **Testing Framework** | — | ❌ BROKEN | — | **BLOCKING** - Gradle config issue |
+| **Report + UML** | — | ❌ NOT STARTED | 2 | **REQUIRED** |
 
-**All acceptance criteria met:**
-- [x] OperateDevice fully implements all 4 menu options (calls real DomusControl methods)
-- [x] Device state changes persist in DomusControl
-- [x] Input validation works (try-catch for NumberFormatException, IllegalArgumentException)
-- [x] User can: create house → add room → create device → operate device (on/off/settings) → see state
-- [x] Save/load preserves all device states correctly
-- [x] Project compiles successfully
-
-### Currently implemented in OperateDevice:
-1. **Option "1 - Ligar/Desligar"** ✅
-   - Calls domusControl.toggleDevice(houseID, roomID, deviceID)
-   - Updates device state immediately
-   - Shows success message
-
-2. **Option "2 - Configurações"** ✅
-   - PercentageDevices: Set level 0-100 with validation
-   - Lamp: Set temperature Kelvin 2700-4000 (with exception handling)
-   - AirConditioner: Set target temperature 16-30 (with exception handling)
-   - Speakers: Can set volume (via level)
-   - Shows validation errors clearly
-
-3. **Option "3 - Ver Estado"** ✅
-   - Shows device name, brand, model, wattage
-   - Shows current state (Ligado/Desligado)
-   - For PercentageDevices: shows level
-   - For Lamp: shows temperature Kelvin
-   - For AirConditioner: shows target temperature
-
-4. **Option "4 - Remover"** ✅
-   - Calls domusControl.removeDevice()
-   - Removes device from room
-   - Returns to previous menu
-
-### What DomusControl provides:
-- [x] turnOnDevice(houseId, roomId, deviceId)
-- [x] turnOffDevice(houseId, roomId, deviceId)
-- [x] toggleDevice(houseId, roomId, deviceId)
-- [x] setDeviceLevel(houseId, roomId, deviceId, level) - for PercentageDevices
-- [x] getDeviceFromRoom(houseId, roomId, deviceId) - returns clone for display
-- [x] getDeviceInternalFromRoom(houseId, roomId, deviceId) - returns reference for modification
-- [x] removeDevice(houseId, roomId, deviceId)
-- [x] getDeviceIdByName(houseId, roomId, deviceName)
-
-**MVP is READY FOR DEMO and further feature development!**
+**Current Expected Score:** 12 points (Tier 1 only) → Potential: 48+ points with full implementation
 
 ---
 
+## ✅ TIER 1: Basic Entity Management (12 points) - COMPLETE
 
-## 2) Tier 2 - Statistics (Core requirements)
+### Implemented Features
+- [x] User system (registration, login, authentication)
+- [x] House management (create, list, associate to user)
+- [x] Room management (add rooms to house, list rooms)
+- [x] Device types (14 types: relays, lamps, smart plugs, speakers, curtains, garage doors, AC, etc.)
+- [x] Device operations (turn on/off, toggle, configure level/temperature, remove)
+- [x] State persistence (JSON save/load with device states)
+- [x] Simulated time system (LocalDateTime, advanceTime method)
+- [x] Complete UI workflow (UserMainMenu → HouseMainMenu → RoomsMainMenu → OperateDevice)
+- [x] Input validation (error handling for all user inputs)
+- [x] Project compilation (./gradlew clean build passes)
 
-**Status:** Not started. All methods missing.
+### DomusControl Core Methods (All Implemented)
+```
+turnOnDevice(houseId, roomId, deviceId)
+turnOffDevice(houseId, roomId, deviceId)
+toggleDevice(houseId, roomId, deviceId)
+setDeviceLevel(houseId, roomId, deviceId, level)
+getDeviceFromRoom(houseId, roomId, deviceId)
+getDeviceInternalFromRoom(houseId, roomId, deviceId)
+removeDevice(houseId, roomId, deviceId)
+getDeviceIdByName(houseId, roomId, deviceName)
+```
 
-Add these methods to DomusControl (or StatisticsService class):
+**Status:** ✅ READY FOR DEMO - all acceptance criteria met
 
-- [ ] `getCurrentHouseConsumption(String houseId)` - current wattage draw from all on devices
-- [ ] `getHouseWithHighestConsumption()` - which house is using most power right now
-- [ ] `getTopDevicesPerHouse(String houseId, int limit)` - most-used devices (by activation count or on-time)
-- [ ] `getTopRoomsWithMostDevices(int limit)` - rooms ranked by device count
-- [ ] `calculateDeviceUsageTime(String deviceId)` - total minutes/hours device was on
-- [ ] `getDeviceActivationCount(String deviceId)` - how many times turned on
-- [ ] Add at least 2 more custom statistics (e.g., average device lifespan, peak consumption time, etc.)
+---
 
-**Infrastructure needed:**
-- Track device state changes: store events with timestamp, old state, new state
-- Aggregate per-device metrics in DomusControl or Device class
-- Store activation counts and usage timestamps
+## ❌ TIER 2: Statistics & Persistence (14 points) - NOT STARTED
 
-**UI exposure:**
+### Required by Specification (Section 8.2)
+
+**Statistics Methods to Implement:**
+- [ ] `getCurrentHouseConsumption(String houseId)` - sum wattage of all ON devices in house
+- [ ] `getHouseWithHighestConsumption()` - which house consuming most power right now
+- [ ] `getTopDevicesPerHouse(String houseId, int limit)` - top 3 devices by usage (time + activations)
+- [ ] `getTopRoomsWithMostDevices(int limit)` - top 3 rooms by device count
+- [ ] `calculateDeviceUsageTime(String deviceId)` - total minutes device was ON
+- [ ] `getDeviceActivationCount(String deviceId)` - count of ON/OFF toggles
+- [ ] **At least 2 additional statistics** (e.g., device with highest consumption, most-used room)
+
+**Infrastructure Needed:**
+- [ ] Track device activation count (increment when device state changes)
+- [ ] Track device on-time (log when device turns on/off with timestamps)
+- [ ] Store metrics in Device or new Statistics class
+- [ ] Aggregate consumption across devices in house
+
+**File Persistence:**
+- [ ] Binary file save/load (in addition to JSON)
+- [ ] Methods: `saveStateToBinary(String filename)`, `loadStateFromBinary(String filename)`
+
+**UI Integration:**
 - [ ] Add "View Statistics" menu option in UserMainMenu or HouseMainMenu
-- [ ] Display results in readable format (table or list)
-- [ ] Show per-house and per-device statistics
+- [ ] Display: consumption per house, top devices, top rooms
+- [ ] Format output clearly (tables/lists)
 
-Done when:
-- [ ] All 7+ statistics methods are implemented and tested
-- [ ] Methods are deterministic and return correct data
-- [ ] Statistics visible in UI menu with formatted output
+**Acceptance Criteria:**
+- [ ] All 7+ methods work correctly and return accurate data
+- [ ] Statistics visible in UI with formatted output
+- [ ] Binary save/load preserves all state
+- [ ] Metrics tracked and persisted across sessions
 
-## 3) Tier 3 - Automations, Schedules, Scenarios
-
-**Status:** Partial. Automation class exists but not integrated. Schedule & Scenario not started.
-
-### Automations (Integration Required)
-- [ ] **Store automations in House class:** `List<Automation> automations`
-- [ ] **DomusControl methods:**
-  - `addAutomationToHouse(String houseId, Automation automation)`
-  - `removeAutomation(String houseId, String automationName)`
-  - `listAutomations(String houseId)`
-  - `evaluateAutomationsForHouse(String houseId)` - run all condition checks
-- [ ] **Implement at least 2 working automations:**
-  - Automation 1: Low temperature → turn on heater (LowTemperatureCondition + TurnOnHeaterAction)
-  - Automation 2: Motion detected → turn on lights (MotionCondition + TurnOnLightsAction)
-- [ ] **UI:** Menu to create/view/delete automations per house
-
-Done when:
-- [ ] Automation executes actions on target devices
-- [ ] Automation persists in saved state
-- [ ] At least 2 automations trigger correctly when conditions met
-
-### Schedules (NEW CLASS)
-- [ ] **Create:** `core/Schedule.java`
-- [ ] **Fields:** String name, LocalTime time, boolean recurring, Action action
-- [ ] **Methods:**
-  - `isTimeToExecute(LocalDateTime now)` - check if should run now
-  - `execute()` - call action
-- [ ] **Storage:** In DomusControl: `Map<String, List<Schedule>> schedules`
-- [ ] **DomusControl methods:**
-  - `addSchedule(String houseId, Schedule schedule)`
-  - `removeSchedule(String houseId, String scheduleName)`
-  - `listSchedules(String houseId)`
-  - `evaluateSchedules(LocalDateTime now)` - check and run triggered schedules
-- [ ] **Define at least 4 schedules:**
-  - 07:00 Wake-up: turn on lights, open curtains, set heater to 22°C
-  - 09:00 Leave home: turn off lights, close blinds, close garage door
-  - 18:00 Return home: open curtains, turn on hallway lights
-  - 22:00 Sleep: turn off all lights, close curtains, close blinds
-
-Done when:
-- [ ] Schedule class compiles and stores properly
-- [ ] Time-based checks work correctly
-- [ ] 4 example schedules defined and can be executed
-
-### Scenarios (NEW CLASS)
-- [ ] **Create:** `core/Scenario.java`
-- [ ] **Fields:** String name, String description, List<Action> actions
-- [ ] **Methods:** `execute()` - run all actions in sequence
-- [ ] **Storage:** Static predefined scenarios or in DomusControl: `Map<String, Scenario> scenarios`
-- [ ] **DomusControl method:** `executeScenario(String scenarioName)`
-- [ ] **Implement 4 predefined scenarios:**
-
-  1. **Sair de Casa (Leave Home):**
-     - Turn off all lights
-     - Close all blinds/curtains
-     - Close garage door
-     - Turn off heater/AC
-     
-  2. **Jantar com Amigos (Dinner with Friends):**
-     - Dim living room lights to 50%
-     - Set speakers to 30% volume
-     - Close dining room blinds
-     - Set temperature to 21°C
-     
-  3. **Deitar (Go to Sleep):**
-     - Turn off all lights
-     - Close all curtains
-     - Set bedroom temperature to 18°C
-     - Turn on night mode sensors (if exist)
-     
-  4. **Acordar (Wake Up):**
-     - Turn on bedroom lights to 80%
-     - Open all curtains
-     - Set temperature to 22°C
-     - Turn on hallway lights
-
-Done when:
-- [ ] All 4 scenarios defined and executable
-- [ ] Scenario execution affects all target devices correctly
-- [ ] Scenarios persist across save/load
-
-### Time Integration (Required for all above)
-- [ ] Initialize `simulatedTime` to 07:00 on startup
-- [ ] **UI option:** Advance simulated time (e.g., "+1 hour", "+1 day")
-- [ ] **Auto-trigger:** When time advances, check and execute:
-  - All schedules that match the new time
-  - All automations (condition checks)
-- [ ] **Simulated day/night cycle** (optional visual enhancement)
-
-Done when:
-- [ ] Advancing time to specific hours triggers corresponding schedules/automations
-- [ ] All 4 scenarios work as expected
-- [ ] Persistent state survives save/load with correct time
-
-## 4) Tier 4 - Auto-suggestion (ADVANCED - Optional if time)
-
-**Status:** Not started. Lower priority, do after Tier 1-3.
-
-- [ ] Record user interaction history (device operation events with timestamp).
-- [ ] Implement basic pattern detection (e.g., "every workday at 9:00, user closes blinds").
-- [ ] Suggest automations based on detected patterns.
-- [ ] Suggest schedules based on detected patterns.
-- [ ] User accept/reject suggestion UI.
-- [ ] Accepted suggestions persisted and active.
-
-Done when:
-- [ ] Pattern detection runs on command
-- [ ] At least 2 patterns detected and suggested
-- [ ] User can accept suggestions which become active automations
+**Estimated Effort:** 2 days
 
 ---
 
-## 5) Testing and Demo Data (CRITICAL - Required)
+## ❌ TIER 3: Automations, Schedules, Scenarios (18 points) - NOT STARTED
 
-**Status:** Incomplete. Tests framework broken, no tests written.
+### 3A: Automations Integration
 
-### A. Fix Gradle Test Configuration (BLOCKING)
-- [ ] **Update `app/build.gradle.kts`:**
-  - Remove broken `kotlin-test` dependency
-  - Add JUnit Jupiter 5: `testImplementation("org.junit.jupiter:junit-jupiter:5.9.3")`
-  - Add test runtime: `testRuntimeOnly("org.junit.platform:junit-platform-launcher")`
-  - Configure task: `tasks.withType<Test> { useJUnitPlatform() }`
-- [ ] **Verify:** `./gradlew test` runs without dependency errors
+**What Exists:**
+- Automation class defined
+- Condition and Action interfaces exist
+- LowTemperatureCondition, MotionCondition partially sketched
 
-### B. Write Unit Tests (Minimum Coverage)
-- [ ] **DeviceTest.java** - test device state changes, level validation
-  - Test Device.turnOn() / turnOff() / switchState()
-  - Test PercentageDevice.setLevel() boundaries (0-100)
+**What Needs Implementation:**
+- [ ] Add `List<Automation> automations` field to House class
+- [ ] Store automations persistently (JSON/binary save/load)
+
+**DomusControl Methods Needed:**
+- [ ] `addAutomationToHouse(String houseId, Automation automation)`
+- [ ] `removeAutomationFromHouse(String houseId, String automationName)`
+- [ ] `listAutomationsForHouse(String houseId)`
+- [ ] `evaluateAutomationsForHouse(String houseId)` - check conditions & execute actions
+
+**Implement At Least 2 Automations:**
+- [ ] **Automation 1: Low Temperature → Turn On Heater**
+  - Condition: AirTemperatureCondition (< 18°C)
+  - Action: TurnOnHeaterAction (turn on AirConditioner to 22°C)
+  
+- [ ] **Automation 2: Motion Detected → Turn On Lights**
+  - Condition: MotionCondition (detected = true)
+  - Action: TurnOnLightsAction (turn on all lamps to 80%)
+
+**UI Menu:**
+- [ ] Option to create new automation (select condition, action, target devices)
+- [ ] Option to view automations for house
+- [ ] Option to delete automation
+- [ ] Test automation (manually trigger)
+
+**Acceptance Criteria:**
+- [ ] Automations persist across save/load
+- [ ] 2+ automations execute correctly when conditions met
+- [ ] UI allows creation/deletion/testing of automations
+
+**Estimated Effort:** 1-2 days
+
+---
+
+### 3B: Schedules (NEW CLASS)
+
+**Schedule Class Structure:**
+```java
+class Schedule {
+  String name;                    // "Wake up", "Go to sleep", etc.
+  LocalTime time;                 // 07:00, 22:00, etc.
+  boolean recurring;              // true for daily, false for one-time
+  Action action;                  // What to execute
+  
+  boolean isTimeToExecute(LocalDateTime now)  // Check if time matches
+  void execute()                               // Run the action
+}
+```
+
+**Storage:**
+- [ ] Store schedules in House: `Map<String, Schedule> schedules` or `List<Schedule> schedules`
+- [ ] Persist to JSON/binary
+
+**DomusControl Methods:**
+- [ ] `addScheduleToHouse(String houseId, Schedule schedule)`
+- [ ] `removeScheduleFromHouse(String houseId, String scheduleName)`
+- [ ] `listSchedulesForHouse(String houseId)`
+- [ ] `evaluateSchedulesForHouse(LocalDateTime now)` - check & execute triggered schedules
+
+**Implement At Least 4 Schedules:**
+- [ ] **07:00 - Wake Up:** Turn on bedroom lights (80%), open curtains, set heater to 22°C
+- [ ] **09:00 - Leave Home:** Turn off all lights, close all blinds, close garage door
+- [ ] **18:00 - Return Home:** Open all curtains, turn on hallway lights
+- [ ] **22:00 - Sleep:** Turn off all lights, close all curtains/blinds, set AC to 18°C
+
+**Acceptance Criteria:**
+- [ ] Schedule class compiles and persists correctly
+- [ ] Time-based execution logic works (isTimeToExecute accurate)
+- [ ] All 4 schedules execute correctly when time matches
+- [ ] Schedules persist across save/load
+
+**Estimated Effort:** 1-2 days
+
+---
+
+### 3C: Scenarios (NEW CLASS)
+
+**Scenario Class Structure:**
+```java
+class Scenario {
+  String name;                    // "Sair de Casa", "Acordar", etc.
+  String description;             // Brief description
+  List<Action> actions;           // Actions to execute in sequence
+  
+  void execute()                  // Run all actions
+}
+```
+
+**Storage:**
+- [ ] Store scenarios in DomusControl or as static predefined
+- [ ] Persist to JSON/binary
+
+**DomusControl Method:**
+- [ ] `executeScenario(String houseId, String scenarioName)`
+
+**Implement 4 Predefined Scenarios:**
+
+**1. Acordar (Wake Up)**
+- Turn on bedroom lights to 80%
+- Open all curtains
+- Set temperature to 22°C
+- Turn on hallway lights to 60%
+
+**2. Sair de Casa (Leave Home)**
+- Turn off all lights in all rooms
+- Close all curtains/blinds
+- Close garage door
+- Ensure heater is OFF
+
+**3. Jantar com Amigos (Dinner with Friends)**
+- Set dining room lights to 70% brightness
+- Set speakers to 40% volume
+- Close dining room blinds (privacy)
+- Set temperature to 21°C (comfortable)
+
+**4. Deitar (Sleep)**
+- Turn off all lights
+- Close all curtains
+- Set bedroom temperature to 18°C
+- Close all blinds
+
+**Acceptance Criteria:**
+- [ ] All 4 scenarios defined and executable
+- [ ] Scenario execution correctly affects target devices
+- [ ] Scenarios persist across save/load
+- [ ] User can trigger scenarios from UI menu
+
+**Estimated Effort:** 1 day
+
+---
+
+### 3D: Time Integration (Required for All Above)
+
+**Current State:**
+- Simulated time initialized
+- `advanceTime()` method exists but not exposed in UI
+
+**What Needs Implementation:**
+- [ ] Initialize simulated time to 07:00 AM on startup
+- [ ] **UI Menu Option:** "Advance Time" with options:
+  - Advance 1 hour
+  - Advance 1 day
+  - Jump to specific time (user enters HH:MM)
+  
+- [ ] **Auto-trigger Logic:**
+  - When time advances, automatically check and execute:
+    - All schedules matching the new time
+    - All automations (check conditions again)
+  
+- [ ] **Optional:** Display current simulated time in main menu
+- [ ] **Optional:** Visual day/night cycle indicator
+
+**Acceptance Criteria:**
+- [ ] Time advances correctly when user requests
+- [ ] Schedules execute when time reaches trigger time
+- [ ] Automations re-evaluated when time changes
+- [ ] Time persists across save/load
+
+**Estimated Effort:** Included in schedule/automation implementation
+
+---
+
+## ❌ TIER 4: Auto-Suggestion (20 points) - OPTIONAL
+
+### Overview
+Generate automation and schedule suggestions based on user interaction history.
+
+**Features to Implement:**
+- [ ] Record user interactions (device operations with timestamp)
+- [ ] Pattern detection algorithm (detect recurring patterns like "every day at 9:00, user closes blinds")
+- [ ] Generate automation/schedule suggestions
+- [ ] UI to accept/reject suggestions
+- [ ] Persist accepted suggestions as active automations/schedules
+
+**Minimum Requirements:**
+- [ ] Detect at least 2 distinct patterns
+- [ ] Suggest 2+ automations or schedules
+- [ ] User can accept suggestions (becomes active)
+- [ ] Suggestions persist in state
+
+**Estimated Effort:** 1-2 days (only if time permits after Tier 1-3)
+
+**Priority:** LOW - pursue only after all Tier 1-3 complete and tested
+
+---
+
+## 🧪 TESTING & QUALITY ASSURANCE
+
+### Current Blockers
+- [ ] **CRITICAL:** Gradle test configuration broken (kotlin-test dependency error)
+- [ ] No test classes exist in `src/test/java/`
+
+### Fix Gradle Test Configuration (BLOCKING - 2 hours)
+**File to Update:** `app/build.gradle.kts`
+```kotlin
+// REMOVE if exists:
+// kotlin("test")
+
+// ADD:
+testImplementation("org.junit.jupiter:junit-jupiter:5.9.3")
+testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+
+// ADD task configuration:
+tasks.withType<Test> {
+  useJUnitPlatform()
+}
+```
+**Verify:** `./gradlew test` runs without errors
+
+### Write Unit Tests (4-6 hours)
+- [ ] **DeviceTest.java** - device state transitions
+  - Test turnOn() / turnOff() / toggle()
+  - Test PercentageDevice.setLevel() validation (0-100)
   - Test Lamp.setTemperatureKelvin() validation (2700-4000K)
-  
-- [ ] **RoomTest.java** - test room device management
-  - Add device, list devices, remove device
-  - Verify device retrieval
-  
-- [ ] **HouseTest.java** - test house/room management
-  - Add room, list rooms, get room
+  - Test AirConditioner temperature validation (16-30°C)
+
+- [ ] **RoomTest.java** - room device management
+  - Add device to room
+  - List devices in room
+  - Get device by ID
+  - Remove device from room
+  - Verify device is no longer in room
+
+- [ ] **HouseTest.java** - house/room management
+  - Add room to house
+  - List rooms
+  - Get room by ID
   - Verify room storage
-  
-- [ ] **DomusControlTest.java** - test core workflows
-  - Create user, house, room, device
-  - Device state changes (on/off)
-  - JSON serialization round-trip
-  
-- [ ] **AutomationTest.java** - test automation logic
-  - LowTemperatureCondition evaluation
-  - Automation.checkAndExecute() triggers action
 
-### C. Create Demo Data
-- [ ] **Generate sample data:**
-  - 2-3 demo users with passwords
-  - 3-4 houses per user with different addresses
-  - 5-8 rooms per house with varied device counts
-  - 15-20 devices per house across all types
-  - 2-3 automations per house (e.g., heater, lights)
-  - 4-6 schedules per house
-  - All 4 scenarios defined
-  
-- [ ] **Save demo state:** `data/demo_full_state.json`
-  - Include populated houses, rooms, devices, automations
-  - Verify load reproduces exact state
+- [ ] **DomusControlTest.java** - core workflows
+  - Create user
+  - Create house
+  - Add room
+  - Create and add device
+  - Toggle device (turnOn/Off)
+  - Get device and verify state
+  - JSON serialization round-trip test
 
-### D. Integration Testing
-- [ ] **Create integration test script or test class:**
-  - Full user login flow
-  - House creation and navigation
-  - Device add and operation
-  - Save state and reload
-  - Verify state consistency
+- [ ] **AutomationTest.java** - automation logic (after Tier 3 implemented)
+  - Create condition and verify evaluation
+  - Execute automation action
+  - Verify automation persists
 
-Done when:
-- [ ] `./gradlew test` passes all tests
-- [ ] Demo data loads successfully
-- [ ] Round-trip save/load preserves all state
-- [ ] At least 8+ test methods covering core domain
+### Minimum Coverage Target
+- [ ] At least 8-12 test methods
+- [ ] All core domain classes tested
+- [ ] All public methods in DomusControl tested
+- [ ] Device state transitions fully covered
 
-## 6) Report / PDF Checklist (what to deliver)
+---
 
-- [ ] UML class diagram (final architecture).
-- [ ] Architecture explanation (UI, Core, Domain, Persistence layers).
-- [ ] Requirement coverage table (Tier 1-4: done/partial/missing).
-- [ ] Functional examples with screenshots/output snippets.
-- [ ] Testing section (what was tested and results).
-- [ ] Cover page with required group/course info.
+## 📋 REPORT & DOCUMENTATION (2 points)
 
-## 7) File-Level Worklist
+### Required Deliverables (Section 9 of Spec)
 
-Core:
-- [ ] `app/src/main/java/core/DomusControl.java`
-- [ ] `app/src/main/java/core/Automation.java`
-- [ ] `app/src/main/java/core/Schedule.java` (new)
-- [ ] `app/src/main/java/core/Scenario.java` (new)
+**Cover Page:**
+- [ ] Course: Object-Oriented Programming (LEI + LCC)
+- [ ] Group name and member names
+- [ ] Group number
+- [ ] Photo of group
 
-Domain:
-- [ ] `app/src/main/java/place/House.java`
-- [ ] `app/src/main/java/place/Room.java`
-- [ ] `app/src/main/java/user/User.java`
-- [ ] `app/src/main/java/devices/Device.java`
-- [ ] `app/src/main/java/devices/SmartPlug.java`
+**Architecture Section:**
+- [ ] **UML Class Diagram** - all classes, relationships, inheritance
+- [ ] Diagram of layers: UI, Core (DomusControl), Domain (User/House/Room/Device), Persistence
+- [ ] Brief description of each layer's responsibility
 
-UI:
-- [ ] `app/src/main/java/ui/App.java`
-- [ ] `app/src/main/java/ui/LoginPage.java`
-- [ ] `app/src/main/java/ui/UserMainMenu.java`
-- [ ] `app/src/main/java/ui/HouseMainMenu.java`
-- [ ] `app/src/main/java/ui/AddDevice.java`
-- [ ] `app/src/main/java/ui/OperateDevice.java`
-- [ ] `app/src/main/java/ui/UtilitiesUI.java`
+**Architecture Decisions:**
+- [ ] Design patterns used (e.g., Strategy for devices, Command for actions)
+- [ ] Class organization and reasoning
+- [ ] Key design choices (why Automation as interfaces, why Schedule as separate class, etc.)
 
-Tests:
-- [ ] `app/src/test/java/...` (new test classes)
+**Application Description:**
+- [ ] Functional overview (what app does)
+- [ ] Device types supported (all 14 types)
+- [ ] User flows (login → create house → add devices → operate → statistics → automations)
+- [ ] Screenshots or output examples
 
-## 8) Priority Order (execution - NEW TIMELINE)
+**Feature Implementation Status:**
+- [ ] Table showing Tier 1-4 requirements vs. what's implemented
+- [ ] Testing section (what was tested, results)
+- [ ] Known limitations or future improvements
 
-**Current status: 7 days to code deadline (May 10)**
+**Estimated Effort:** 2-3 hours
 
-**AMAZING NEWS: Tier 1 (MVP) is 100% COMPLETE!** ✅
+---
 
-Now we can focus on Tier 2-3 features with confidence.
+## 📁 FILE STRUCTURE & WHAT NEEDS WORK
 
-### Immediate Actions (Next 2-3 days):
+### Core Domain Classes
+- [x] `User.java` - DONE
+- [x] `House.java` - DONE (needs automations/schedules in Tier 3)
+- [x] `Room.java` - DONE
+- [x] `Device.java` - DONE (base class for all devices)
+- [x] All device type classes - DONE (14 types)
+- [ ] `Schedule.java` - **NEEDS TO BE CREATED** (Tier 3)
+- [ ] `Scenario.java` - **NEEDS TO BE CREATED** (Tier 3)
 
-1. **[CRITICAL - 2 hours]** Fix Gradle test configuration
-   - Update `app/build.gradle.kts`: remove `kotlin-test`, add JUnit Jupiter 5
-   - Configure `useJUnitPlatform()` for test task
-   - Run `./gradlew test` to verify it works
-   
-2. **[HIGH - 4-6 hours]** Write baseline unit tests
-   - DeviceTest: test turnOn/Off, state changes, level validation
-   - RoomTest: test device add/remove/list operations
-   - DomusControlTest: test wrapper methods (turnOnDevice, toggleDevice, etc)
-   - Goal: validate Tier 1 is rock-solid before adding features
+### Core Logic
+- [x] `DomusControl.java` - DONE (core wrapper, needs statistics methods in Tier 2)
+- [x] `Automation.java` - DONE (framework, needs integration in Tier 3)
+- [x] `Condition.java` - DONE (interface)
+- [x] `Action.java` - DONE (interface)
+- [ ] Condition implementations - **PARTIAL** (need more concrete conditions)
+- [ ] Action implementations - **PARTIAL** (need device-specific actions)
 
-**After tests pass (by May 5):**
+### UI Layer
+- [x] `App.java` - DONE
+- [x] `LoginPage.java` - DONE
+- [x] `UserMainMenu.java` - DONE (needs statistics/automation menus in Tier 2-3)
+- [x] `HouseMainMenu.java` - DONE
+- [x] `RoomsMainMenu.java` - DONE
+- [x] `CreateDevice.java` - DONE
+- [x] `OperateDevice.java` - DONE
+- [ ] `StatisticsMenu.java` - **NEEDS TO BE CREATED** (Tier 2)
+- [ ] `AutomationMenu.java` - **NEEDS TO BE CREATED** (Tier 3)
+- [ ] `ScheduleMenu.java` - **NEEDS TO BE CREATED** (Tier 3)
+- [ ] `ScenarioMenu.java` - **NEEDS TO BE CREATED** (Tier 3)
 
-3. **[MEDIUM - 2 days]** Implement Tier 2 Statistics
-   - Add 7+ statistic methods to DomusControl:
-     - getCurrentHouseConsumption(houseId)
-     - getHouseWithHighestConsumption()
-     - getTopDevicesPerHouse(houseId, limit)
-     - getTopRoomsWithMostDevices(limit)
-     - calculateDeviceUsageTime(deviceId)
-     - getDeviceActivationCount(deviceId)
-     - Add 2+ custom statistics
-   - Need infrastructure: track device activation count, on-time
-   - Expose in UI menu with formatted output
+### Persistence
+- [x] JSON serialization - DONE
+- [ ] Binary serialization - **NEEDS TO BE ADDED** (Tier 2)
 
-4. **[MEDIUM - 2 days]** Implement Tier 3 Core (Automations integration)
-   - Add `List<Automation> automations` to House class
-   - Add DomusControl methods:
-     - addAutomationToHouse(houseId, automation)
-     - evaluateAutomationsForHouse(houseId)
-     - listAutomations(houseId)
-   - Implement 2 working automations:
-     - LowTemperatureCondition → TurnOnHeaterAction
-     - MotionCondition → TurnOnLightsAction (or similar)
-   - Add UI option to create/manage automations
+### Tests
+- [ ] `src/test/java/devices/DeviceTest.java` - **NEEDS TO BE CREATED**
+- [ ] `src/test/java/place/RoomTest.java` - **NEEDS TO BE CREATED**
+- [ ] `src/test/java/place/HouseTest.java` - **NEEDS TO BE CREATED**
+- [ ] `src/test/java/core/DomusControlTest.java` - **NEEDS TO BE CREATED**
+- [ ] `src/test/java/core/AutomationTest.java` - **NEEDS TO BE CREATED**
 
-5. **[MEDIUM - 2 days]** Implement Tier 3 Advanced (Schedules & Scenarios)
-   - Create Schedule class (name, LocalTime, recurring, Action)
-   - Create Scenario class (name, description, List<Action>)
-   - Implement 4 predefined scenarios:
-     - Acordar (Wake up): lights on, curtains open, temp 22°C
-     - Sair de Casa (Leave): lights off, blinds close, garage close
-     - Jantar com Amigos (Dinner): dim lights, close blinds, set temp
-     - Deitar (Sleep): all lights off, curtains closed, temp 18°C
-   - Wire simulated time advancement to trigger schedules/automations
+---
 
-6. **[LOW - 1 day]** Create demo data and documentation
-   - Build demo_full_state.json with populated houses/rooms/devices/automations
-   - Verify save/load preserves full state
-   - Create README with usage instructions
-   - Prepare UML diagram
+## 🎯 EXECUTION TIMELINE (7 days to May 10)
 
-**Total realistic timeline:**
-- Tier 1 complete + tests: **Already done + 1 day (May 3-4)**
-- Tier 2 (Statistics): **2 days (May 5-6)**
-- Tier 3 (Automations/Schedules/Scenarios): **2-3 days (May 7-9)**
-- Demo data + buffer: **1 day (May 10)**
+### TODAY - May 3 (2-3 hours)
+1. **Fix Gradle test configuration**
+   - Edit `app/build.gradle.kts`
+   - Remove broken kotlin-test dependency
+   - Add JUnit Jupiter 5
+   - Run `./gradlew test` (verify no errors)
 
-**WE ARE ON TRACK FOR DEADLINE!** 🎉
+2. **Write baseline unit tests**
+   - Create DeviceTest.java (test device state changes)
+   - Create RoomTest.java (test device add/remove/list)
+   - Create DomusControlTest.java (test toggle operations)
+   - Run tests to validate Tier 1 is solid
 
-### Recommended Focus Path:
-1. Fix Gradle test (2 hours today)
-2. Write 3-4 baseline unit tests (4-6 hours today)
-3. Start Tier 2 statistics (tomorrow)
-4. Add Tier 3 features (May 5-9)
-5. Polish and demo (May 10)
+### May 4-5 (2 days) - TIER 2 Statistics
+- [ ] Add device activation tracking to DomusControl
+- [ ] Implement all 7 statistics methods
+- [ ] Add binary save/load functionality
+- [ ] Create StatisticsMenu.java UI
+- [ ] Test all statistics methods
 
-## 9) THIS WEEK ACTION PLAN (Tier 1 Complete - Now for Features!)
+### May 6-7 (2 days) - TIER 3A Automations + 3B Schedules
+- [ ] Create Schedule.java class
+- [ ] Integrate automations into House
+- [ ] Implement 2 concrete automations
+- [ ] Implement 4 schedules
+- [ ] Add time advancement to UI
+- [ ] Create AutomationMenu.java and ScheduleMenu.java
 
-**Status: MVP DELIVERED ✅ | Now let's add impressive features!**
+### May 8-9 (2 days) - TIER 3C Scenarios + Polish
+- [ ] Create Scenario.java class
+- [ ] Implement 4 predefined scenarios
+- [ ] Create ScenarioMenu.java UI
+- [ ] Wire time advancement to trigger schedules/automations
+- [ ] Write additional unit tests
 
-### What changed since last update:
-- ✅ DomusControl wrapper methods → IMPLEMENTED
-- ✅ OperateDevice.display() → FULLY IMPLEMENTED with all options
-- ✅ Input validation → IMPLEMENTED (try-catch for errors)
-- ✅ Device-specific configs → WORKING (Lamp temp, AC temp, PercentageDevice level)
-- ✅ Device state display → COMPLETE (name, brand, model, state, level/temp)
-- ✅ Project compiles → SUCCESSFUL (./gradlew clean build)
+### May 10 (1 day) - Demo Data & Final Polish
+- [ ] Create demo_full_state.json with populated data
+- [ ] Final compilation check
+- [ ] Write report + UML diagram
+- [ ] Final test run
+- [ ] Verify all saves/loads correctly
 
-### Next 3-4 days (May 3-6): Fix tests + Add statistics
+---
 
-**TODAY (May 3) - 2-3 hours:**
-1. Fix Gradle test configuration
-   - Open `app/build.gradle.kts`
-   - Remove `kotlin("test")` if exists
-   - Add: `testImplementation("org.junit.jupiter:junit-jupiter:5.9.3")`
-   - Add task config: `tasks.withType<Test> { useJUnitPlatform() }`
-   - Run: `./gradlew test` (should not error)
+## 📈 ESTIMATED SCORING
 
-2. Write 3-4 quick unit tests (RoomTest, DomusControlTest minimal)
-   - Test Room.turnOnDevice / getDevice
-   - Test DomusControl.toggleDevice
-   - Verify device state changes persist
-   - Run tests to validate everything works
+**Tier 1 (Basic - 12 points):** ✅ COMPLETE = **12 points**
 
-**TOMORROW (May 4-5) - 2 days:**
+**Tier 2 (Statistics - 14 points):** If all methods + binary save/load = **14 points**
+
+**Tier 3 (Advanced - 18 points):** If automations + schedules + scenarios all working = **18 points**
+
+**Tier 4 (Auto-suggest - 20 points):** If implemented = **20 points** (optional, lower priority)
+
+**Report (2 points):** If complete with UML = **2 points**
+
+**Maximum with Tiers 1-3 + Report:** 12 + 14 + 18 + 2 = **46 points** (out of 20 base points - may be curved)
+
+**Realistic Target:** 12 + 14 + 18 + 2 = **46 points** (achievable in 7 days with focus)
+
+---
+
+## ⚠️ CRITICAL SUCCESS FACTORS
+
+1. **Fix Gradle tests TODAY** - blocks everything else
+2. **Tier 2 statistics before Tier 3** - simpler feature builds confidence
+3. **Tier 3 time integration** - enables schedules + automations
+4. **Demo data by May 10** - required for presentation
+5. **Final compilation check** - ensure no breaking changes
+
+**We are on track to hit all Tiers 1-3 by deadline!** 🚀
+
+
 3. Implement Tier 2 Statistics (core methods)
    - Track device activation count (increment when toggleDevice called)
    - Track device on-time (record timestamps when state changes)
