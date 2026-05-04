@@ -39,7 +39,7 @@ public class DomusControl implements Serializable
 {
     private transient String currentUserEmail;
 
-    public transient ArrayList<String> devicesTypesList = new ArrayList<>(Arrays.asList(
+    private transient ArrayList<String> devicesTypesList = new ArrayList<>(Arrays.asList(
             "Blinds",
             "Curtain",
             "Lamp",
@@ -93,6 +93,12 @@ public class DomusControl implements Serializable
     //         return (DomusControl) ois.readObject();
     //     }
     // }
+
+    public ArrayList<String> getDevicesTypesList() 
+    {
+        return new ArrayList<>(devicesTypesList);
+    }
+
 
     // JSON File Serialization
     public void saveStateFileJson(String filename) throws Exception

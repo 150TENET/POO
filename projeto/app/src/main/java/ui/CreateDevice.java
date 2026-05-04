@@ -10,7 +10,7 @@ public class CreateDevice
     {
         System.out.println ("Lista de tipos de dispositivos:");
 
-        UtilitiesUI.displayList(domusControl.devicesTypesList);
+        UtilitiesUI.displayList(domusControl.getDevicesTypesList());
         
         System.out.println("Insira o nome do novo dispositivo:");
         String deviceName = scan.nextLine();
@@ -18,7 +18,7 @@ public class CreateDevice
         System.out.println("Insira o tipo do novo dispositivo:");
         String deviceType = scan.nextLine();
 
-        String deviceTypeString = UtilitiesUI.selectFromListIndex(domusControl.devicesTypesList, deviceType);
+        String deviceTypeString = UtilitiesUI.selectFromListIndex(domusControl.getDevicesTypesList(), deviceType);
 
         domusControl.createDeviceToRoom(houseId, roomID, deviceName, deviceTypeString);
 
