@@ -102,6 +102,19 @@ public class House implements Serializable
         return null;
     }
 
+    public int getNumberOfDevices() 
+    {
+        int count = 0;
+        for (Room r : this.rooms.values()) 
+        {
+            count += r.getNumberOfDevices();
+        }
+        return count;
+    }
+
+
+
+
     public House clone() { return new House(this);}
 
     public Room getRoomInternal(String roomId) {

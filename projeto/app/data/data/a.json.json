@@ -1,0 +1,40 @@
+{
+  "simulatedTime": "2026-05-04T18:51:44.941207683",
+  "usersMap": {
+    "new": {
+      "name": "",
+      "email": "new",
+      "password": "test123",
+      "housesSet": [
+        "1ce58e69-421e-4aa7-a62b-2584a4f514b2"
+      ]
+    }
+  },
+  "housesMap": {
+    "1ce58e69-421e-4aa7-a62b-2584a4f514b2": {
+      "id": "1ce58e69-421e-4aa7-a62b-2584a4f514b2",
+      "address": "Test House",
+      "adminId": "new",
+      "rooms": {
+        "1ce58e69-421e-4aa7-a62b-2584a4f514b2_3c9cdcd7-0a46-46aa-ba4f-3c420487804d": {
+          "id": "1ce58e69-421e-4aa7-a62b-2584a4f514b2_3c9cdcd7-0a46-46aa-ba4f-3c420487804d",
+          "name": "Living Room",
+          "devices": {
+            "a2650b51-62df-4f50-94a0-14b7b48d883b": {
+              "temperatureKelvin": 2700,
+              "level": 0,
+              "id": "a2650b51-62df-4f50-94a0-14b7b48d883b",
+              "name": "TestLamp",
+              "brand": "",
+              "model": "",
+              "wattage": 0.0,
+              "state": false,
+              "numberOfActivations": 0,
+              "type": "Lamp"
+            }
+          }
+        }
+      }
+    }
+  }
+}

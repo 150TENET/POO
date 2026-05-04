@@ -6,30 +6,49 @@ public abstract sealed class Device implements Serializable
 permits BinaryDevice, PercentageDevice, Sensor
 
 {
-
     private String id;
     private String name;
     private String brand;
     private String model;
     private double wattage;
     private boolean state;
+    private int numberOfActivations;
+    private String type;
 
-    public Device(String id, String name, String brand, String model, double wattage) {
+    // public Device(String id) 
+    // {
+    //     this.id = id;
+    //     this.name = "";
+    //     this.brand = "";
+    //     this.model = "";
+    //     this.wattage = 0;
+    //     this.state = false;
+    //     this.numberOfActivations = 0;
+    //     this.type = this.getClass().getSimpleName();
+    // }
+
+    public Device(String id, String name, String brand, String model, double wattage) 
+    {
         this.id = id;
         this.name = name;
         this.brand = brand;
         this.model = model;
-        setWattage(wattage);
+        this.wattage = wattage;
         this.state = false;
+        this.numberOfActivations = 0;
+        this.type = this.getClass().getSimpleName();
     }
 
-    public Device(Device other) {
+    public Device(Device other) 
+    {
         this.id = other.id;
         this.name = other.name;
         this.brand = other.brand;
         this.model = other.model;
         this.wattage = other.wattage;
         this.state = other.state;
+        this.numberOfActivations = other.numberOfActivations;
+        this.type = other.type;
     }
 
     public String getId() {
@@ -76,7 +95,9 @@ permits BinaryDevice, PercentageDevice, Sensor
         this.wattage = wattage;
     }
 
-    public void turnOn() {
+    public void turnOn() 
+    {
+        this.numberOfActivations++;
         this.state = true;
     }
 
@@ -84,8 +105,13 @@ permits BinaryDevice, PercentageDevice, Sensor
         this.state = false;
     }
 
-    public void switchState() {
+    public void switchState() 
+    {
         this.state = !this.state;
+        if (this.state) 
+        {
+            this.numberOfActivations++;
+        }
     }
 
     @Override

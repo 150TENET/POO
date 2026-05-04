@@ -1,24 +1,37 @@
 {
+  "simulatedTime": "2026-05-04T18:46:53.032286136",
   "usersMap": {
     "123": {
       "name": "",
       "email": "123",
       "password": "123",
       "housesSet": [
-        "7a38947c-a48e-4ee2-87d5-062a8dadc6ba"
+        "61e30024-b654-4c13-9f9a-f859f3664615"
       ]
     }
   },
   "housesMap": {
-    "7a38947c-a48e-4ee2-87d5-062a8dadc6ba": {
-      "id": "7a38947c-a48e-4ee2-87d5-062a8dadc6ba",
-      "address": "Rua de Barros",
+    "61e30024-b654-4c13-9f9a-f859f3664615": {
+      "id": "61e30024-b654-4c13-9f9a-f859f3664615",
+      "address": "Rua",
       "adminId": "123",
       "rooms": {
-        "7a38947c-a48e-4ee2-87d5-062a8dadc6ba_6430162a-f802-4180-94bc-e3c84cc89705": {
-          "id": "7a38947c-a48e-4ee2-87d5-062a8dadc6ba_6430162a-f802-4180-94bc-e3c84cc89705",
+        "61e30024-b654-4c13-9f9a-f859f3664615_ab30f60e-d193-4b78-ad98-5a27015f5e30": {
+          "id": "61e30024-b654-4c13-9f9a-f859f3664615_ab30f60e-d193-4b78-ad98-5a27015f5e30",
           "name": "Quarto",
-          "devices": {}
+          "devices": {
+            "8f056590-d335-46e7-ba27-4c0af42c50ec": {
+              "level": 0,
+              "id": "8f056590-d335-46e7-ba27-4c0af42c50ec",
+              "name": "1",
+              "brand": "",
+              "model": "",
+              "wattage": 0.0,
+              "state": false,
+              "numberOfActivations": 0,
+              "type": "Blinds"
+            }
+          }
         }
       }
     }
