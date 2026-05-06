@@ -38,5 +38,19 @@ public class Statistics
         return getTop3HousesByMetric(domusControl, UserHousesList, devicesComparator, "devices");
     }
 
+    public int getHouseConsumption(DomusControl domusControl, String houseId)
+    {
+        int totalConsumption = 0;
+
+        House house = domusControl.getHouse(houseId);            
+        if (house != null) 
+        {
+            totalConsumption = house.getTotalConsumption();
+        }
+        
+
+        return totalConsumption;
+    }
+
 
 }

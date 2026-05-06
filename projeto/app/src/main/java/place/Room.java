@@ -118,6 +118,15 @@ public class Room implements Serializable {
         return deviceList;
     }
 
+    public int getTotalConsumption() {
+        int total = 0;
+        for (Device d : this.devices.values()) 
+        {
+            total += d.getWattage();
+        }
+        return total;
+    }
+
     @Override
     public Room clone() {
         return new Room(this);

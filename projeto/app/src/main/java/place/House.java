@@ -112,7 +112,15 @@ public class House implements Serializable
         return count;
     }
 
-
+    public int getTotalConsumption() 
+    {
+        int total = 0;
+        for (Room r : this.rooms.values()) 
+        {
+            total += r.getTotalConsumption();
+        }
+        return total;
+    }
 
 
     public House clone() { return new House(this);}

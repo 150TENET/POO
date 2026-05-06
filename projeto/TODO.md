@@ -1,8 +1,8 @@
 # DomusControl Project - Implementation Checklist
 
-**Last Updated:** May 3, 2026  
+**Last Updated:** May 6, 2026  
 **Deadline:** May 10, 2026 (Code) | June 2-6, 2026 (Presentation)  
-**Days to Deadline:** 7 days  
+**Days to Deadline:** 4 days  
 **Total Points Available:** 20 points (Tiers 1-4) + 2 points (Report) = 22 points
 
 ---
@@ -14,12 +14,12 @@
 | **User/House/Room/Device CRUD** | 1 | ✅ DONE | 12 | All entity management complete |
 | **Device Operations** | 1 | ✅ DONE | — | Toggle, configure, view, remove all working |
 | **Save/Load State** | 1 | ✅ DONE | — | JSON serialization with persistence |
-| **Statistics & Metrics** | 2 | ❌ NOT STARTED | 14 | **BLOCKING** - need activation tracking |
+| **Statistics & Metrics** | 2 | ⚠️ PARTIAL | 14 | Helper class exists, but required Tier 2 methods/persistence are still missing |
 | **Automations** | 3 | ⚠️ PARTIAL | 18 | Framework exists, not integrated |
 | **Schedules** | 3 | ❌ NOT STARTED | — | Class doesn't exist |
 | **Scenarios** | 3 | ❌ NOT STARTED | — | Class doesn't exist |
 | **Auto-Suggestion** | 4 | ❌ NOT STARTED | 20 | Optional - lower priority |
-| **Testing Framework** | — | ❌ BROKEN | — | **BLOCKING** - Gradle config issue |
+| **Testing Framework** | — | ⚠️ PARTIAL | — | JUnit 5 is configured; no test classes exist yet |
 | **Report + UML** | — | ❌ NOT STARTED | 2 | **REQUIRED** |
 
 **Current Expected Score:** 12 points (Tier 1 only) → Potential: 48+ points with full implementation
@@ -292,27 +292,10 @@ Generate automation and schedule suggestions based on user interaction history.
 ## 🧪 TESTING & QUALITY ASSURANCE
 
 ### Current Blockers
-- [ ] **CRITICAL:** Gradle test configuration broken (kotlin-test dependency error)
 - [ ] No test classes exist in `src/test/java/`
+- [x] Gradle/JUnit 5 test configuration is already in place in `app/build.gradle.kts`
 
-### Fix Gradle Test Configuration (BLOCKING - 2 hours)
-**File to Update:** `app/build.gradle.kts`
-```kotlin
-// REMOVE if exists:
-// kotlin("test")
-
-// ADD:
-testImplementation("org.junit.jupiter:junit-jupiter:5.9.3")
-testRuntimeOnly("org.junit.platform:junit-platform-launcher")
-
-// ADD task configuration:
-tasks.withType<Test> {
-  useJUnitPlatform()
-}
-```
-**Verify:** `./gradlew test` runs without errors
-
-### Write Unit Tests (4-6 hours)
+### Write Unit Tests (BLOCKING - 4 to 6 hours)
 - [ ] **DeviceTest.java** - device state transitions
   - Test turnOn() / turnOff() / toggle()
   - Test PercentageDevice.setLevel() validation (0-100)
