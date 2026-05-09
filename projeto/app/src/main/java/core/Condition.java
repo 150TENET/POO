@@ -1,9 +1,11 @@
 package core;
 
-public interface Condition {
+import java.io.Serializable;
+
+/**
+ * A condition that can be evaluated to determine whether an automation should fire.
+ */
+@FunctionalInterface
+public interface Condition extends Serializable {
     boolean evaluate();
 }
-
-///afjbasugaighadigheigjh
-
-//sbgdsugnigeg buster

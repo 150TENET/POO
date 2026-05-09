@@ -1,12 +1,11 @@
 package devices;
 
-public abstract non-sealed class PercentageDevice extends Device
-{
+public abstract class PercentageDevice extends Device{
 
     private int level;
 
     public PercentageDevice(String id, String name, String brand, String model, double wattage, int level) {
-        super(id, name, brand, model, wattage);
+        super(id, name, brand, model, (int) wattage);
         setLevel(level);
     }
 
