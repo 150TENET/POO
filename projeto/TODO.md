@@ -1,58 +1,175 @@
-# DomusControl Project - Implementation Checklist
+# DomusControl Project - Presentation Checklist
 
-**Last Updated:** May 6, 2026  
-**Deadline:** May 10, 2026 (Code) | June 2-6, 2026 (Presentation)  
-**Days to Deadline:** 4 days  
+**Last Updated:** May 9, 2026  
+**Code Deadline:** May 10, 2026 (TODAY) ✅  
+**Presentation Deadline:** June 2-6, 2026 (24 days)  
+**Days to Presentation:** 24 days  
 **Total Points Available:** 20 points (Tiers 1-4) + 2 points (Report) = 22 points
 
 ---
 
-## 📊 IMPLEMENTATION STATUS OVERVIEW
+## 📊 PRESENTATION READINESS STATUS
 
-| Component | Tier | Status | Points | Notes |
-|-----------|------|--------|--------|-------|
-| **User/House/Room/Device CRUD** | 1 | ✅ DONE | 12 | All entity management complete |
-| **Device Operations** | 1 | ✅ DONE | — | Toggle, configure, view, remove all working |
-| **Save/Load State** | 1 | ✅ DONE | — | JSON serialization with persistence |
-| **Statistics & Metrics** | 2 | ⚠️ PARTIAL | 14 | Helper class exists, but required Tier 2 methods/persistence are still missing |
-| **Automations** | 3 | ⚠️ PARTIAL | 18 | Framework exists, not integrated |
-| **Schedules** | 3 | ❌ NOT STARTED | — | Class doesn't exist |
-| **Scenarios** | 3 | ❌ NOT STARTED | — | Class doesn't exist |
-| **Auto-Suggestion** | 4 | ❌ NOT STARTED | 20 | Optional - lower priority |
-| **Testing Framework** | — | ⚠️ PARTIAL | — | JUnit 5 is configured; no test classes exist yet |
-| **Report + UML** | — | ❌ NOT STARTED | 2 | **REQUIRED** |
+| Component | Status | Demo Ready | Notes |
+|-----------|--------|-----------|-------|
+| **Tier 1: CRUD Operations** | ✅ DONE | YES | User/House/Room/Device - fully functional |
+| **Tier 2: Statistics** | ⚠️ PARTIAL | NEEDS WORK | Class exists; methods partially implemented |
+| **Tier 3: Automations** | ⚠️ PARTIAL | NEEDS WORK | Classes exist (Schedule, Scenario, Automation); integration incomplete |
+| **Tier 3: Time System** | ⚠️ PARTIAL | NEEDS WORK | Simulated time exists; UI menu missing |
+| **Testing** | ❌ NOT STARTED | NO | No test classes written yet |
+| **Report + UML** | ❌ NOT STARTED | NO | **CRITICAL - MUST COMPLETE** |
+| **Demo Data** | ⚠️ PARTIAL | NEEDS SETUP | demo_full_state.json with rich example required |
 
-**Current Expected Score:** 12 points (Tier 1 only) → Potential: 48+ points with full implementation
+**Expected Presentation Score:** 12-14 points (Tier 1 + partial Tier 2) → **Potential: 46+ points** with full implementation
 
 ---
 
-## ✅ TIER 1: Basic Entity Management (12 points) - COMPLETE
+---
 
-### Implemented Features
-- [x] User system (registration, login, authentication)
-- [x] House management (create, list, associate to user)
-- [x] Room management (add rooms to house, list rooms)
-- [x] Device types (14 types: relays, lamps, smart plugs, speakers, curtains, garage doors, AC, etc.)
-- [x] Device operations (turn on/off, toggle, configure level/temperature, remove)
-- [x] State persistence (JSON save/load with device states)
-- [x] Simulated time system (LocalDateTime, advanceTime method)
-- [x] Complete UI workflow (UserMainMenu → HouseMainMenu → RoomsMainMenu → OperateDevice)
-- [x] Input validation (error handling for all user inputs)
-- [x] Project compilation (./gradlew clean build passes)
+## 🎯 PRIORITY ACTION ITEMS FOR PRESENTATION (24 days)
 
-### DomusControl Core Methods (All Implemented)
+### CRITICAL (Must Complete - 3 days max)
+
+**1. Report + UML Diagram (2 points) - BLOCKS PRESENTATION**
+- [ ] Create architecture diagram (PNG/PDF)
+  - [ ] UML class diagram with all classes, inheritance, relationships
+  - [ ] Layer architecture: UI → Core → Domain → Persistence
+  - [ ] Include all 14 device types in diagram
+- [ ] Write report document (5-6 pages)
+  - [ ] Cover page (group info + photo)
+  - [ ] Architecture section with design decisions
+  - [ ] Feature implementation status table
+  - [ ] Screenshots/output examples
+  - [ ] Known limitations and future work
+
+**2. Demo Data Setup (1 day)**
+- [ ] Create demo_full_state.json with rich example:
+  - 2-3 users with different houses
+  - 3+ houses with various rooms
+  - All 14 device types represented
+  - At least 1 active automation/schedule per house
+  - Ready to load and demo immediately
+
+**3. Code Verification (1 day)**
+- [ ] Full gradle clean build passes
+- [ ] No compilation errors
+- [ ] UI menus all functioning
+- [ ] Save/Load round-trip works
+- [ ] Demo script ready (sequence of actions to show in presentation)
+
+### HIGH PRIORITY (Strong Presentation - 3 days)
+
+**4. Tier 2: Statistics - Core Methods**
+- [ ] Implement/verify: `getCurrentHouseConsumption(houseId)`
+- [ ] Implement/verify: `getHouseWithHighestConsumption()`
+- [ ] Implement/verify: `getTopDevicesPerHouse(houseId, limit)`
+- [ ] Implement/verify: `getTopRoomsWithMostDevices(limit)`
+- [ ] Implement/verify: `calculateDeviceUsageTime(deviceId)` 
+- [ ] Implement/verify: `getDeviceActivationCount(deviceId)`
+- [ ] Add 2+ additional custom statistics
+- [ ] Wire StatisticsMenu to DomusControl
+- [ ] Format statistics output nicely in UI
+
+**5. Tier 3: Time Advancement + Automation Trigger**
+- [ ] Add "Advance Time" menu option to UserMainMenu
+- [ ] Allow: advance 1 hour, 1 day, jump to time
+- [ ] Auto-evaluate schedules when time advances
+- [ ] Auto-evaluate automations when time advances
+- [ ] Display current simulated time in menu
+- [ ] Verify demo data has schedules at accessible times
+
+### MEDIUM PRIORITY (If Time Permits - 2 days)
+
+**6. Tier 3: Complete Automations & Schedules**
+- [ ] Ensure Schedule class fully functional and integrated into House
+- [ ] Ensure Automation class fully functional and integrated into House
+- [ ] Wire AutomationMenu and ScheduleMenu to UI
+- [ ] Create at least 2 sample automations
+- [ ] Create at least 4 sample schedules
+- [ ] Verify persistence (save/load preserves automations + schedules)
+
+**7. Tier 3: Scenarios Validation**
+- [ ] Verify Scenario class fully implemented
+- [ ] Create 4 predefined scenarios (Wake Up, Leave Home, Dinner, Sleep)
+- [ ] Wire ScenarioMenu to UI  
+- [ ] Test scenario execution affects devices correctly
+- [ ] Verify persistence
+
+### OPTIONAL (If Time Permits - 2+ days)
+
+**8. Testing Framework (Optional but Impressive)**
+- [ ] Write 8-10 unit tests for core classes
+- [ ] DeviceTest (device state transitions)
+- [ ] DomusControlTest (CRUD operations)
+- [ ] Statistics tests
+- [ ] Run tests and show results in presentation
+
+**9. Tier 4: Auto-Suggestion (20 points - BONUS)**
+- [ ] Only if Tiers 1-3 complete and working
+- [ ] Implement pattern detection
+- [ ] Suggest automations/schedules based on history
+- [ ] Accept/reject suggestions in UI
+
+---
+
+## 📋 PRESENTATION DEMO SCRIPT
+
+When presenting, demonstrate this flow to maximize impact:
+
 ```
-turnOnDevice(houseId, roomId, deviceId)
-turnOffDevice(houseId, roomId, deviceId)
-toggleDevice(houseId, roomId, deviceId)
-setDeviceLevel(houseId, roomId, deviceId, level)
-getDeviceFromRoom(houseId, roomId, deviceId)
-getDeviceInternalFromRoom(houseId, roomId, deviceId)
-removeDevice(houseId, roomId, deviceId)
-getDeviceIdByName(houseId, roomId, deviceName)
+1. LOGIN
+   - Show user authentication working
+   
+2. NAVIGATE HOUSE STRUCTURE  
+   - Select house → show rooms → show devices
+   - Demonstrate 2-3 different device types
+   
+3. OPERATE DEVICES (Tier 1 - Core Feature)
+   - Toggle binary device (lamp on/off)
+   - Set percentage device (brightness to 50%)
+   - Show sensor values
+   - Demonstrate state persistence
+   
+4. SHOW STATISTICS (Tier 2 - If Working)
+   - View house consumption
+   - Show top devices
+   - Show top rooms
+   
+5. ADVANCE TIME (Tier 3 - If Working)
+   - Show current simulated time
+   - Advance 1 hour
+   - Verify schedules trigger
+   - Verify automations execute
+   
+6. TRIGGER AUTOMATION/SCENARIO (Tier 3 - If Working)
+   - Manually trigger scenario (e.g., "Leave Home")
+   - Show devices update correctly
+   
+7. SAVE & LOAD
+   - Save current state
+   - Load and verify same state restored
+   
+8. SHOW CODEBASE
+   - Quick tour of architecture
+   - Show UML diagram
+   - Highlight key design patterns
 ```
 
-**Status:** ✅ READY FOR DEMO - all acceptance criteria met
+---
+
+## 📅 PRESENTATION EXECUTION TIMELINE
+
+**Tier 1 Features (All Working):**
+- ✅ User system (registration, login, authentication)
+- ✅ House/Room/Device CRUD operations
+- ✅ All 14 device types implemented
+- ✅ Device operations (on/off/toggle, level control, removal)
+- ✅ JSON save/load persistence
+- ✅ Simulated time system
+- ✅ Complete UI workflow (login → house → rooms → devices)
+- ✅ Input validation
+
+**Status:** ✅ READY FOR DEMO
 
 ---
 
@@ -417,79 +534,85 @@ Generate automation and schedule suggestions based on user interaction history.
 
 ---
 
-## 🎯 EXECUTION TIMELINE (7 days to May 10)
+### MAY 10 (TODAY) - Code Submission
+- [x] Push final code to repository
+- [x] Verify build passes: `./gradlew clean build`
+- [x] Note: Code deadline has passed - focus now on presentation
 
-### TODAY - May 3 (2-3 hours)
-1. **Fix Gradle test configuration**
-   - Edit `app/build.gradle.kts`
-   - Remove broken kotlin-test dependency
-   - Add JUnit Jupiter 5
-   - Run `./gradlew test` (verify no errors)
+### MAY 10-14 (5 days) - PREPARATION PHASE
+**Week 1: Foundation**
+1. Day 1-2: Report + UML Diagram (CRITICAL)
+   - Create architecture diagrams
+   - Write 5-6 page report
+   - Review spec section 9 requirements
 
-2. **Write baseline unit tests**
-   - Create DeviceTest.java (test device state changes)
-   - Create RoomTest.java (test device add/remove/list)
-   - Create DomusControlTest.java (test toggle operations)
-   - Run tests to validate Tier 1 is solid
+2. Day 3: Demo Data + Verification
+   - Create rich demo_full_state.json
+   - Test full save/load cycle
+   - Verify all Tier 1 features work
 
-### May 4-5 (2 days) - TIER 2 Statistics
-- [ ] Add device activation tracking to DomusControl
-- [ ] Implement all 7 statistics methods
-- [ ] Add binary save/load functionality
-- [ ] Create StatisticsMenu.java UI
-- [ ] Test all statistics methods
+3. Day 4-5: Tier 2 Statistics
+   - Complete all statistics methods
+   - Wire UI menu
+   - Format output for demo
 
-### May 6-7 (2 days) - TIER 3A Automations + 3B Schedules
-- [ ] Create Schedule.java class
-- [ ] Integrate automations into House
-- [ ] Implement 2 concrete automations
-- [ ] Implement 4 schedules
-- [ ] Add time advancement to UI
-- [ ] Create AutomationMenu.java and ScheduleMenu.java
+### MAY 15-28 (14 days) - ENHANCEMENT PHASE  
+**Week 2-3: Advanced Features**
+1. Tier 3 Part A: Time System
+   - Add "Advance Time" menu
+   - Wire schedule/automation triggers
+   - Test with demo data
 
-### May 8-9 (2 days) - TIER 3C Scenarios + Polish
-- [ ] Create Scenario.java class
-- [ ] Implement 4 predefined scenarios
-- [ ] Create ScenarioMenu.java UI
-- [ ] Wire time advancement to trigger schedules/automations
-- [ ] Write additional unit tests
+2. Tier 3 Part B: Automations & Schedules
+   - Verify classes fully integrated
+   - Create sample automations
+   - Create sample schedules
+   - Test execution and persistence
 
-### May 10 (1 day) - Demo Data & Final Polish
-- [ ] Create demo_full_state.json with populated data
-- [ ] Final compilation check
-- [ ] Write report + UML diagram
-- [ ] Final test run
-- [ ] Verify all saves/loads correctly
+3. Tier 3 Part C: Scenarios
+   - Complete scenario implementation
+   - Wire UI menu
+   - Create 4 sample scenarios
 
----
+4. Testing (Optional but Impressive)
+   - Write 8-10 unit tests
+   - Show test results
 
-## 📈 ESTIMATED SCORING
+### MAY 29 - JUNE 1 (4 days) - FINAL POLISH
+**Pre-Presentation Sprint**
+1. Final build verification
+2. Create presentation slides
+3. Prepare demo script
+4. Practice presentation demo
+5. Double-check all deliverables
 
-**Tier 1 (Basic - 12 points):** ✅ COMPLETE = **12 points**
-
-**Tier 2 (Statistics - 14 points):** If all methods + binary save/load = **14 points**
-
-**Tier 3 (Advanced - 18 points):** If automations + schedules + scenarios all working = **18 points**
-
-**Tier 4 (Auto-suggest - 20 points):** If implemented = **20 points** (optional, lower priority)
-
-**Report (2 points):** If complete with UML = **2 points**
-
-**Maximum with Tiers 1-3 + Report:** 12 + 14 + 18 + 2 = **46 points** (out of 20 base points - may be curved)
-
-**Realistic Target:** 12 + 14 + 18 + 2 = **46 points** (achievable in 7 days with focus)
+### JUNE 2-6 - PRESENTATION WEEK
+- Group presentation (15-20 minutes)
+- Demonstrate live demo
+- Present architecture & design decisions
+- Submit report + UML
 
 ---
 
-## ⚠️ CRITICAL SUCCESS FACTORS
+## 📊 SCORING PROJECTION
 
-1. **Fix Gradle tests TODAY** - blocks everything else
-2. **Tier 2 statistics before Tier 3** - simpler feature builds confidence
-3. **Tier 3 time integration** - enables schedules + automations
-4. **Demo data by May 10** - required for presentation
-5. **Final compilation check** - ensure no breaking changes
+**Guaranteed (Tier 1 + Report):** 12 + 2 = **14 points**
 
-**We are on track to hit all Tiers 1-3 by deadline!** 🚀
+**With Tier 2 (Statistics):** 14 + 14 = **28 points** ✅ Feasible
+
+**With Tier 3A (Time + Automations):** 28 + 6 = **34 points** ✅ Highly Feasible
+
+**With Full Tier 3 (Add Schedules + Scenarios):** 34 + 12 = **46 points** 🎯 **TARGET**
+
+**With Testing:** 46 + (bonus) = **47+ points** ⭐ Excellent
+
+**With Tier 4 (Auto-suggest):** 46 + 20 = **66 points** 🚀 Exceptional (if time permits)
+
+**Realistic Presentation Score:** 28-46 points
+
+---
+
+## ✅ WHAT'S ALREADY DONE (Tier 1 - Complete)
 
 
 3. Implement Tier 2 Statistics (core methods)
