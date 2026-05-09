@@ -30,16 +30,18 @@ public class ScenarioMenu {
             System.out.println();
             System.out.println("1 - Activar cenário");
             System.out.println("2 - Remover cenário");
-            System.out.println("0 - Voltar");
-            System.out.print("Opção: ");
+            System.out.println("quit - Voltar ao menu anterior");
+            System.out.print("Escolha uma opção: ");
 
             String opt = scanner.nextLine().trim();
 
-            switch (opt) {
-                case "1" -> {
+            switch (opt) 
+            {
+                case "q","quit","exit" -> running = false;
+                case "1" -> 
+                {
                     if (names.isEmpty()) {
                         System.out.println("Sem cenários disponíveis.");
-                        pause(scanner);
                         break;
                     }
                     System.out.print("Número do cenário a activar: ");
@@ -59,12 +61,12 @@ public class ScenarioMenu {
                     } catch (NumberFormatException e) {
                         System.out.println("Entrada inválida.");
                     }
-                    pause(scanner);
                 }
-                case "2" -> {
+
+                case "2" -> 
+                {
                     if (names.isEmpty()) {
                         System.out.println("Sem cenários para remover.");
-                        pause(scanner);
                         break;
                     }
                     System.out.print("Número do cenário a remover: ");
@@ -79,19 +81,11 @@ public class ScenarioMenu {
                     } catch (NumberFormatException e) {
                         System.out.println("Entrada inválida.");
                     }
-                    pause(scanner);
                 }
-                case "0" -> running = false;
                 default  -> {
                     System.out.println("Opção inválida.");
-                    pause(scanner);
                 }
             }
         }
-    }
-
-    private void pause(Scanner scanner) {
-        System.out.println("\nPrima ENTER para continuar...");
-        scanner.nextLine();
     }
 }

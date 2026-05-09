@@ -23,51 +23,54 @@ public class StatisticsMenu {
             System.out.println("4 - Top 3 divisões com mais dispositivos (todas as casas)");
             System.out.println("5 - Casa com maior consumo (todas as casas)");
             System.out.println("6 - Dispositivos ativos agora");
-            System.out.println("0 - Voltar");
-            System.out.print("Opção: ");
+
+            System.out.println("────────────────────────────");
+            System.out.println("quit - Voltar ao menu anterior");
+            System.out.print("Escolha uma opção: ");
 
             String opt = scanner.nextLine().trim();
 
-            switch (opt) {
+            switch (opt) 
+            {
+                case "q","quit","exit" -> running = false;
                 case "1" -> {
                     int consumption = domusControl.getCurrentHouseConsumption(houseId);
                     System.out.println("\nConsumo atual: " + consumption + " Wh");
-                    pause(scanner);
                 }
                 case "2" -> {
                     System.out.println("\nTop 3 dispositivos mais activados:");
                     List<String> top = domusControl.getTopDevicesByActivations(houseId, 3);
                     printList(top);
-                    pause(scanner);
                 }
                 case "3" -> {
                     System.out.println("\nTop 3 dispositivos com mais tempo ligado:");
                     List<String> top = domusControl.getTopDevicesByOnTime(houseId, 3);
                     printList(top);
-                    pause(scanner);
                 }
                 case "4" -> {
                     System.out.println("\nTop 3 divisões com mais dispositivos:");
                     List<String> top = domusControl.getTopRoomsByDeviceCount(3);
                     printList(top);
-                    pause(scanner);
                 }
                 case "5" -> {
                     String best = domusControl.getHouseWithHighestConsumption();
                     System.out.println("\nCasa com maior consumo: " + (best != null ? best : "N/A"));
-                    pause(scanner);
                 }
                 case "6" -> {
                     int active = domusControl.getActiveDeviceCount(houseId);
                     System.out.println("\nDispositivos ativos agora: " + active);
-                    pause(scanner);
                 }
-                case "0" -> running = false;
                 default  -> {
                     System.out.println("Opção inválida.");
-                    pause(scanner);
                 }
             }
+
+            if (running) 
+            {
+                System.out.println("\nPrima ENTER para continuar...");
+                scanner.nextLine(); // Pausa para o utilizador ler a resposta
+            }
+
         }
     }
 
@@ -81,8 +84,5 @@ public class StatisticsMenu {
         }
     }
 
-    private void pause(Scanner scanner) {
-        System.out.println("\nPrima ENTER para continuar...");
-        scanner.nextLine();
-    }
+
 }

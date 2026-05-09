@@ -5,10 +5,7 @@ import java.util.Scanner;
 
 import core.DomusControl;
 
-/**
- * Main menu for a selected house.
- * Covers Tier 1-3: rooms, statistics, automations, schedules, scenarios.
- */
+
 public class HouseMainMenu {
 
     public boolean display(DomusControl domusControl, Scanner scan, String houseID) {
@@ -43,13 +40,8 @@ public class HouseMainMenu {
         System.out.println("c - Cenários");
         System.out.println("t - Avançar tempo");
         System.out.println("q - Voltar ao menu anterior");
+        System.out.println("────────────────────────────");
         System.out.print("Escolha uma opção: ");
-
-        if (domusControl.getHouseAdminId(houseID) == null || domusControl.getHouseAdminId(houseID).equals(domusControl.getCurrentUser())) 
-        {
-            System.out.println("a - Adicionar utilizador à casa");
-            System.out.println("0 - Criar divisão");
-        }
 
         String option = scan.nextLine().trim().toLowerCase();
 
@@ -58,7 +50,6 @@ public class HouseMainMenu {
     
         switch (option) 
         {
-            
             case "exit":
             case "q":
             case "quit":
@@ -112,13 +103,9 @@ public class HouseMainMenu {
                 } catch (NumberFormatException ex) {
                     System.out.println("Valor inválido.");
                 }
-                System.out.println("Prima ENTER para continuar...");
-                scan.nextLine();
                 break;
     
-            default:
-
-            
+            default:            
                 // Treat as room index
                 String selectedRoomName = UtilitiesUI.selectFromListIndex(roomList, option);
                 if (selectedRoomName == null) break;

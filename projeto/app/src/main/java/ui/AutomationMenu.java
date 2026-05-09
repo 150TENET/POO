@@ -34,12 +34,15 @@ public class AutomationMenu {
             System.out.println();
             System.out.println("1 - Avaliar todas as automações agora");
             System.out.println("2 - Remover automação");
-            System.out.println("0 - Voltar");
-            System.out.print("Opção: ");
+            System.out.println("0 - Voltar ao menu anterior");
+            System.out.println("────────────────────────────");
+            System.out.print("Escolha uma opção: ");
 
             String opt = scanner.nextLine().trim();
 
-            switch (opt) {
+            switch (opt) 
+            {
+                case "q","quit","exit" -> running = false;
                 case "1" -> {
                     List<String> fired = domusControl.evaluateAutomationsForHouse(houseId);
                     if (fired.isEmpty()) {
@@ -72,7 +75,6 @@ public class AutomationMenu {
                     }
                     pause(scanner);
                 }
-                case "0" -> running = false;
                 default  -> {
                     System.out.println("Opção inválida.");
                     pause(scanner);

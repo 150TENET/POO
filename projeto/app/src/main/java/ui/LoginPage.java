@@ -8,6 +8,8 @@ public class LoginPage
 {
     public boolean displayLoginPage(DomusControl domusControl, Scanner scan)
     {
+        UtilitiesUI.clearConsole();
+
         System.out.println("Bem-vindo!");
         System.out.println("Insira o seu email e password para iniciar sessão.");
 

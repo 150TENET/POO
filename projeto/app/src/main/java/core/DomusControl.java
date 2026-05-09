@@ -36,7 +36,7 @@ public class DomusControl implements Serializable {
             "Relay", "SmartPlug", "Speakers",
             "Heater", "AirConditioner", "Dehumidifier"));
 
-    private LocalDateTime simulatedTime;
+    private transient LocalDateTime simulatedTime;
 
     private Map<String, User>  usersMap;
     private Map<String, House> housesMap;

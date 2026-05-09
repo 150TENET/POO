@@ -16,8 +16,10 @@ public class App {
         Scanner scan = new Scanner(System.in);
         DomusControl domusControl = new DomusControl();
 
+        UtilitiesUI.clearConsole();
+
         System.out.println("╔══════════════════════════════╗");
-        System.out.println("║      Bem-vindo ao DomusControl  ║");
+        System.out.println("║   Bem-vindo ao DomusControl  ║");
         System.out.println("╚══════════════════════════════╝");
         System.out.println();
         System.out.println("Opções de arranque:");

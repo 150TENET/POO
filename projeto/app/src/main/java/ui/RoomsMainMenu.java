@@ -23,6 +23,7 @@ public class RoomsMainMenu
         UtilitiesUI.displayList(deviceList);
 
         System.out.println("quit - Voltar ao menu anterior");
+        System.out.println("────────────────────────────");
         System.out.print("Escolha uma opção: ");
 
         String option = scanner.nextLine().trim().toLowerCase();

@@ -25,6 +25,7 @@ public class UserMainMenu
         UtilitiesUI.displayList(domusControl.listHousesAddressOfUser(currentUserEmail));
 
         System.out.println("quit - Guardar e sair");
+        System.out.println("────────────────────────────");
         System.out.print("Escolha uma opção: ");
 
         String option = scan.nextLine().trim().toLowerCase();
