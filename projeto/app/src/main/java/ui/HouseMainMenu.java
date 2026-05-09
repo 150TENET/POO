@@ -34,7 +34,7 @@ public class HouseMainMenu {
       
         if (domusControl.getHouseAdminId(houseID) == null || domusControl.getHouseAdminId(houseID).equals(domusControl.getCurrentUser())) 
         {
-            System.out.println("u - Adicionar utilizador à casa);
+            System.out.println("u - Adicionar utilizador à casa");
         }
                                
         System.out.println("s - Estatísticas");
@@ -55,7 +55,6 @@ public class HouseMainMenu {
 
         System.out.println("quit - Voltar ao menu anterior");
 
-        String option = scan.nextLine().trim();
     
         switch (option) 
         {
@@ -88,19 +87,24 @@ public class HouseMainMenu {
                 addUserToHouse.display(domusControl, scan, houseID);
                 UtilitiesUI.clearConsole();
                 break;
-    
-            default:
-                String selectedRoomName = UtilitiesUI.selectFromListIndex (RoomList, option);
 
-            case "s" -> new StatisticsMenu().display(domusControl, scan, houseID);
+            case "s":
+                new StatisticsMenu().display(domusControl, scan, houseID);
+                break;
 
-            case "a" -> new AutomationMenu().display(domusControl, scan, houseID);
+             case "a":
+                new AutomationMenu().display(domusControl, scan, houseID);
+                break;
 
-            case "e" -> new ScheduleMenu().display(domusControl, scan, houseID);
+             case "e":
+                new ScheduleMenu().display(domusControl, scan, houseID);
+                break;
 
-            case "c" -> new ScenarioMenu().display(domusControl, scan, houseID);
+             case "c":
+                new ScenarioMenu().display(domusControl, scan, houseID);
+                break;
 
-            case "t" -> {
+             case "t":
                 System.out.print("Minutos a avançar: ");
                 try {
                     int min = Integer.parseInt(scan.nextLine().trim());
@@ -110,9 +114,11 @@ public class HouseMainMenu {
                 }
                 System.out.println("Prima ENTER para continuar...");
                 scan.nextLine();
-            }
+                break;
+    
+            default:
 
-            default -> {
+            
                 // Treat as room index
                 String selectedRoomName = UtilitiesUI.selectFromListIndex(roomList, option);
                 if (selectedRoomName == null) break;
@@ -123,7 +129,7 @@ public class HouseMainMenu {
                 while (inRoomMenu) {
                     inRoomMenu = roomsMenu.display(domusControl, scan, houseID, selectedRoomID);
                 }
-            }
+            
         }
 
         return true;

@@ -35,6 +35,9 @@ public class OperateDevice {
 
         switch (option) {
             case "0":
+            case "q":
+            case "quit":
+            case "exit":
                 return false;
 
             case "1":

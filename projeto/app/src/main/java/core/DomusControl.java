@@ -157,7 +157,7 @@ public class DomusControl implements Serializable {
     //  Current user
     // =========================================================
 
-    public String getCurrentUserString()       { return currentUserEmail; }
+    public String getCurrentUser()       { return currentUserEmail; }
     public void   setCurrentUser(String email) { this.currentUserEmail = email; }
 
     public boolean login(String email, String password) {
