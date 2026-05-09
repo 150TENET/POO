@@ -11,7 +11,7 @@ public class CreateHouse
         System.out.print("Insira a sua morada: ");
         String address = scan.nextLine();
 
-        domusControl.createHouse(address, domusControl.getCurrentUserString());
+        domusControl.createHouse(address, domusControl.getCurrentUser());
 
         System.out.println("Casa criada com sucesso!");
     }

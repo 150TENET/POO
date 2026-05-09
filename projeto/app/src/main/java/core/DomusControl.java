@@ -229,10 +229,15 @@ public class DomusControl implements Serializable {
         return (h == null) ? null : String.valueOf(h.getNumberOfRooms());
     }
 
-    public void associateHouseToUser(String userEmail, String houseId) {
-        User  user  = usersMap.get(userEmail);
-        House house = housesMap.get(houseId);
-        if (user != null && house != null) user.addHouse(house);
+    public boolean associateHouseToUser(String userEmail, String houseId) {
+        User user = this.usersMap.get(userEmail);
+        House house = this.housesMap.get(houseId);
+
+        if (user != null && house != null) {
+            user.addHouse(house);
+            return true;
+        }
+        return false;
     }
 
     public String getHouseByIndex(int index, String userEmail) {

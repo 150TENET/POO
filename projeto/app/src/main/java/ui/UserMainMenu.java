@@ -12,7 +12,7 @@ public class UserMainMenu
         
         System.out.println("===== MENU PRINCIPAL =====");
 
-        String currentUserEmail = domusControl.getCurrentUserString();
+        String currentUserEmail = domusControl.getCurrentUser();
         if (currentUserEmail == null) {
             System.out.println("Nenhum utilizador autenticado.");
             return false;

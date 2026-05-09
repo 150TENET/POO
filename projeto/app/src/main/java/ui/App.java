@@ -22,7 +22,6 @@ public class App {
         System.out.println();
         System.out.println("Opções de arranque:");
         System.out.println("  new     - Iniciar sistema vazio");
-        System.out.println("  demo    - Carregar dados de demonstração");
         System.out.println("  <nome>  - Carregar ficheiro JSON existente em data/<nome>.json");
         System.out.print("Escolha: ");
 
@@ -70,8 +69,10 @@ public class App {
         boolean loggedIn = false;
         while (!loggedIn) {
             loggedIn = loginPage.displayLoginPage(domusControl, scan);
-            if (!loggedIn) System.out.println("Tente novamente.");
         }
+
+        UtilitiesUI.clearConsole();
+
         System.out.println("Entrou no sistema com sucesso.");
 
         // Main application loop

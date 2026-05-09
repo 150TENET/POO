@@ -21,10 +21,22 @@ public class HouseMainMenu {
         System.out.println("Hora simulada: " + domusControl.getSimulatedTime());
         System.out.println();
         System.out.println("── Divisões ──");
-        System.out.println("0 - Criar divisão");
+      
+        if (domusControl.getHouseAdminId(houseID) == null || domusControl.getHouseAdminId(houseID).equals(domusControl.getCurrentUser())) 
+        {
+            System.out.println("0 - Criar divisão");
+        }      
+      
         UtilitiesUI.displayList(roomList);
         System.out.println();
         System.out.println("── Funcionalidades ──");
+      
+      
+        if (domusControl.getHouseAdminId(houseID) == null || domusControl.getHouseAdminId(houseID).equals(domusControl.getCurrentUser())) 
+        {
+            System.out.println("u - Adicionar utilizador à casa);
+        }
+                               
         System.out.println("s - Estatísticas");
         System.out.println("a - Automações");
         System.out.println("e - Escalonamentos");
@@ -33,15 +45,52 @@ public class HouseMainMenu {
         System.out.println("q - Voltar ao menu anterior");
         System.out.print("Escolha uma opção: ");
 
+        if (domusControl.getHouseAdminId(houseID) == null || domusControl.getHouseAdminId(houseID).equals(domusControl.getCurrentUser())) 
+        {
+            System.out.println("a - Adicionar utilizador à casa");
+            System.out.println("0 - Criar divisão");
+        }
+
         String option = scan.nextLine().trim().toLowerCase();
 
-        switch (option) {
-            case "exit", "q", "quit" -> { return false; }
+        System.out.println("quit - Voltar ao menu anterior");
 
-            case "0" -> {
+        String option = scan.nextLine().trim();
+    
+        switch (option) 
+        {
+            
+            case "exit":
+            case "q":
+            case "quit":
+                return false;
+
+            case "0":
+
+                if (domusControl.getHouseAdminId(houseID) == null || !domusControl.getHouseAdminId(houseID).equals(domusControl.getCurrentUser())) 
+                {
+                    return true;
+                }
                 UtilitiesUI.clearConsole();
-                new CreateRoom().display(domusControl, scan, houseID);
-            }
+                CreateRoom createRoom = new CreateRoom();
+                createRoom.display(domusControl, scan, houseID);
+                UtilitiesUI.clearConsole();
+                break;
+
+            case "u":
+
+                if (domusControl.getHouseAdminId(houseID) == null || !domusControl.getHouseAdminId(houseID).equals(domusControl.getCurrentUser())) 
+                {
+                    return true;
+                }
+                UtilitiesUI.clearConsole();
+                AddUserToHouse addUserToHouse = new AddUserToHouse();
+                addUserToHouse.display(domusControl, scan, houseID);
+                UtilitiesUI.clearConsole();
+                break;
+    
+            default:
+                String selectedRoomName = UtilitiesUI.selectFromListIndex (RoomList, option);
 
             case "s" -> new StatisticsMenu().display(domusControl, scan, houseID);
 
