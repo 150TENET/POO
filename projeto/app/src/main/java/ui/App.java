@@ -4,66 +4,70 @@ import java.io.PrintStream;
 import java.nio.charset.StandardCharsets;
 import java.util.Scanner;
 
+import core.DemoData;
 import core.DomusControl;
 
-public class App 
-{
-    public static void main(String[] args) 
-    {
+public class App {
+
+    public static void main(String[] args) {
         System.setOut(new PrintStream(System.out, true, StandardCharsets.UTF_8));
         System.setProperty("file.encoding", "UTF-8");
 
         Scanner scan = new Scanner(System.in);
         DomusControl domusControl = new DomusControl();
 
-        UtilitiesUI.clearConsole();
+        System.out.println("╔══════════════════════════════╗");
+        System.out.println("║      Bem-vindo ao DomusControl  ║");
+        System.out.println("╚══════════════════════════════╝");
+        System.out.println();
+        System.out.println("Opções de arranque:");
+        System.out.println("  new     - Iniciar sistema vazio");
+        System.out.println("  <nome>  - Carregar ficheiro JSON existente em data/<nome>.json");
+        System.out.print("Escolha: ");
 
-        System.out.println("Bem-vindo ao DomusControl!");
-        System.out.println("Insira o nome do ficheiro para carregar o estado do sistema (ou 'new' para iniciar um novo sistema): ");
+        String filename = scan.nextLine().trim();
 
-        String filename = scan.nextLine();
+        if (filename.equalsIgnoreCase("demo")) {
+            DemoData.populate(domusControl);
+            filename = "domus_demo";
 
-        if (!filename.equals("new")) 
-        {
-            try 
-            {
+        } else if (!filename.equalsIgnoreCase("new")) {
+            // Try JSON first, then binary
+            boolean loaded = false;
+
+            try {
                 domusControl = DomusControl.loadStateFileJson("data/" + filename + ".json");
-                System.out.println("Estado do sistema carregado com sucesso!");
+                System.out.println("Estado JSON carregado com sucesso!");
+                loaded = true;
+            } catch (Exception e) {
+                System.out.println("JSON não encontrado, a tentar binário...");
             }
-            catch (Exception e) 
-            {
-                System.out.println("Erro ao carregar estado do sistema: " + e.getMessage());
 
-                System.out.println("Iniciando novo sistema em memória.");
-                System.out.println("Crie um utilizador para começar.");
-                CreateUser createUser = new CreateUser();
-                createUser.displayCreateUserPage(domusControl, scan);
-                
+            if (!loaded) {
+                try {
+                    domusControl = DomusControl.loadStateBinary("data/" + filename + ".bin");
+                    System.out.println("Estado binário carregado com sucesso!");
+                } catch (Exception e) {
+                    System.out.println("Erro ao carregar estado: " + e.getMessage());
+                    System.out.println("A iniciar sistema vazio.");
+                    System.out.println("Crie um utilizador para começar.");
+                    new CreateUser().displayCreateUserPage(domusControl, scan);
+                }
             }
-        } 
-        else 
-        {
+        } else {
             System.out.println("A iniciar novo sistema em memória.");
-            System.out.println("Indique o nome do novo ficheiro para guardar o estado do sistema (ou 'domus_state.json' para usar o nome por defeito): ");
-
-            filename = scan.nextLine();
-
-             if (filename.trim().isEmpty()) 
-             {
-                filename = "domus_state.json";
-            }
-
             System.out.println("Crie um utilizador para começar.");
-
-            CreateUser createUser = new CreateUser();
-            createUser.displayCreateUserPage(domusControl, scan);
+            new CreateUser().displayCreateUserPage(domusControl, scan);
+            System.out.print("Nome do ficheiro para guardar (ENTER = domus_state): ");
+            String fn = scan.nextLine().trim();
+            if (!fn.isBlank()) filename = fn;
+            else               filename = "domus_state";
         }
 
+        // Login loop
         LoginPage loginPage = new LoginPage();
         boolean loggedIn = false;
-
-        while (!loggedIn) 
-        {
+        while (!loggedIn) {
             loggedIn = loginPage.displayLoginPage(domusControl, scan);
         }
 
@@ -71,72 +75,29 @@ public class App
 
         System.out.println("Entrou no sistema com sucesso.");
 
+        // Main application loop
         boolean running = true;
-        while (running)
-        {
+        while (running) {
             UserMainMenu userMainMenu = new UserMainMenu();
             running = userMainMenu.display(domusControl, scan);
         }
 
-
-
-        // boolean running = true;
-
-        // while (running) {
-        //     System.out.println("\n===== MENU PRINCIPAL =====");
-        //     System.out.println("1 - Criar casa");
-        //     System.out.println("2 - Criar divisão");
-        //     System.out.println("3 - Adicionar dispositivo");
-        //     System.out.println("4 - Ligar dispositivo");
-        //     System.out.println("5 - Desligar dispositivo");
-        //     System.out.println("0 - Guardar e sair");
-        //     System.out.print("Escolha uma opção: ");
-
-        //     String option = scan.nextLine();
-
-        //     switch (option) {
-        //         case "1":
-        //             CreateHouse createHouse = new CreateHouse();
-        //             createHouse.display(domusControl, scan);
-        //             break;
-
-        //         case "2":
-        //             CreateRoom createRoom = new CreateRoom();
-        //             createRoom.display(domusControl, scan);
-        //             break;
-
-        //         case "3":
-        //             AddDevice addDevice = new AddDevice();
-        //             addDevice.display(domusControl, scan);
-        //             break;
-
-        //         case "4":
-        //             OperateDevice operateDeviceOn = new OperateDevice();
-        //             operateDeviceOn.turnOn(domusControl, scan);
-        //             break;
-
-        //         case "5":
-        //             OperateDevice operateDeviceOff = new OperateDevice();
-        //             operateDeviceOff.turnOff(domusControl, scan);
-        //             break;
-
-        //         case "0":
-        //             running = false;
-        //             break;
-
-        //         default:
-        //             System.out.println("Opção inválida.");
-        //     }
-        // }
-
-        String outputFile = filename.equals("new") ? "data/domus_state.json" : "data/" + filename + ".json";
+        // Save on exit — both JSON and binary
+        String jsonFile = "data/" + filename + ".json";
+        String binFile  = "data/" + filename + ".bin";
 
         try {
-            domusControl.saveStateFileJson(outputFile);
-            System.out.println("Estado do sistema guardado em: " + outputFile);
+            domusControl.saveStateFileJson(jsonFile);
+            System.out.println("Estado guardado em JSON: " + jsonFile);
+        } catch (Exception e) {
+            System.out.println("Erro ao guardar JSON: " + e.getMessage());
         }
-        catch (Exception e) {
-            System.out.println("Erro ao guardar estado do sistema: " + e.getMessage());
+
+        try {
+            domusControl.saveStateBinary(binFile);
+            System.out.println("Estado guardado em binário: " + binFile);
+        } catch (Exception e) {
+            System.out.println("Erro ao guardar binário: " + e.getMessage());
         }
 
         scan.close();

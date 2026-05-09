@@ -1,119 +1,114 @@
 package devices;
 
 import java.io.Serializable;
+import java.time.LocalDateTime;
+import java.time.temporal.ChronoUnit;
 
-public abstract sealed class Device implements Serializable 
-permits BinaryDevice, PercentageDevice, Sensor
+/**
+ * Base class for all DomusControl devices.
+ * Includes activation tracking (count + total on-time in minutes) for Tier 2 statistics.
+ */
+public abstract class Device implements Serializable, Cloneable {
 
-{
     private String id;
     private String name;
     private String brand;
     private String model;
-    private double wattage;
+    private int wattage;
     private boolean state;
-    private int numberOfActivations;
-    private String type;
 
-    // public Device(String id) 
-    // {
-    //     this.id = id;
-    //     this.name = "";
-    //     this.brand = "";
-    //     this.model = "";
-    //     this.wattage = 0;
-    //     this.state = false;
-    //     this.numberOfActivations = 0;
-    //     this.type = this.getClass().getSimpleName();
-    // }
+    // --- Tier 2: usage tracking ---
+    private int activationCount;           // number of times turned ON
+    private long totalOnTimeMinutes;       // cumulative minutes device was ON
+    private LocalDateTime lastTurnedOn;    // null when device is OFF
 
-    public Device(String id, String name, String brand, String model, double wattage) 
-    {
+    protected Device(String id, String name, String brand, String model, int wattage) {
         this.id = id;
         this.name = name;
         this.brand = brand;
         this.model = model;
         this.wattage = wattage;
         this.state = false;
-        this.numberOfActivations = 0;
-        this.type = this.getClass().getSimpleName();
+        this.activationCount = 0;
+        this.totalOnTimeMinutes = 0;
+        this.lastTurnedOn = null;
     }
 
-    public Device(Device other) 
-    {
+    // Copy constructor
+    protected Device(Device other) {
         this.id = other.id;
         this.name = other.name;
         this.brand = other.brand;
         this.model = other.model;
         this.wattage = other.wattage;
         this.state = other.state;
-        this.numberOfActivations = other.numberOfActivations;
-        this.type = other.type;
+        this.activationCount = other.activationCount;
+        this.totalOnTimeMinutes = other.totalOnTimeMinutes;
+        this.lastTurnedOn = other.lastTurnedOn;
     }
 
-    public String getId() {
-        return id;
-    }
+    // --- State management ---
 
-    public String getName() {
-        return name;
-    }
-
-    public String getBrand() {
-        return brand;
-    }
-
-    public String getModel() {
-        return model;
-    }
-
-    public double getWattage() {
-        return wattage;
-    }
-
-    public boolean getState() {
-        return state;
-    }
-
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public void setBrand(String brand) {
-        this.brand = brand;
-    }
-
-    public void setModel(String model) {
-        this.model = model;
-    }
-
-    public void setWattage(double wattage) {
-        if (wattage < 0) {
-            throw new IllegalArgumentException("A potência não pode ser negativa.");
+    public void turnOn() {
+        if (!this.state) {
+            this.state = true;
+            this.activationCount++;
+            this.lastTurnedOn = LocalDateTime.now();
         }
-
-        this.wattage = wattage;
-    }
-
-    public void turnOn() 
-    {
-        this.numberOfActivations++;
-        this.state = true;
     }
 
     public void turnOff() {
-        this.state = false;
-    }
-
-    public void switchState() 
-    {
-        this.state = !this.state;
-        if (this.state) 
-        {
-            this.numberOfActivations++;
+        if (this.state) {
+            this.state = false;
+            if (this.lastTurnedOn != null) {
+                long minutes = ChronoUnit.MINUTES.between(this.lastTurnedOn, LocalDateTime.now());
+                this.totalOnTimeMinutes += minutes;
+                this.lastTurnedOn = null;
+            }
         }
     }
 
-    @Override
+    public void switchState() {
+        if (this.state) {
+            turnOff();
+        } else {
+            turnOn();
+        }
+    }
+
+    public boolean getState() { return state; }
+
+    // --- Statistics getters ---
+
+    public int getActivationCount() { return activationCount; }
+
+    public long getTotalOnTimeMinutes() {
+        // If currently ON, include current session
+        if (state && lastTurnedOn != null) {
+            return totalOnTimeMinutes + ChronoUnit.MINUTES.between(lastTurnedOn, LocalDateTime.now());
+        }
+        return totalOnTimeMinutes;
+    }
+
+    // --- Basic getters/setters ---
+
+    public String getId()    { return id; }
+    public String getName()  { return name; }
+    public String getBrand() { return brand; }
+    public String getModel() { return model; }
+    public int getWattage()  { return wattage; }
+
+    public void setId(String id)        { this.id = id; }
+    public void setName(String name)    { this.name = name; }
+    public void setBrand(String brand)  { this.brand = brand; }
+    public void setModel(String model)  { this.model = model; }
+    public void setWattage(int wattage) { this.wattage = wattage; }
+
     public abstract Device clone();
+
+    @Override
+    public String toString() {
+        return name + " (" + (state ? "ON" : "OFF") + ") | Activações: " + activationCount
+                + " | Tempo ligado: " + getTotalOnTimeMinutes() + " min";
+    }
 }

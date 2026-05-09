@@ -1,5 +1,5 @@
 {
-  "simulatedTime": "2026-05-04T18:46:53.032286136",
+  "simulatedTime": "2026-05-04T18:56:53.032286136",
   "usersMap": {
     "123": {
       "name": "",
@@ -34,14 +34,18 @@
               "name": "1",
               "brand": "",
               "model": "",
-              "wattage": 0.0,
+              "wattage": 0,
               "state": false,
-              "numberOfActivations": 0,
+              "activationCount": 0,
+              "totalOnTimeMinutes": 0,
               "type": "Blinds"
             }
           }
         }
       }
     }
-  }
+  },
+  "houseAutomations": {},
+  "houseSchedules": {},
+  "houseScenarios": {}
 }
