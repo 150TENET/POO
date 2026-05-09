@@ -16,6 +16,8 @@ public class App
         Scanner scan = new Scanner(System.in);
         DomusControl domusControl = new DomusControl();
 
+        UtilitiesUI.clearConsole();
+
         System.out.println("Bem-vindo ao DomusControl!");
         System.out.println("Insira o nome do ficheiro para carregar o estado do sistema (ou 'new' para iniciar um novo sistema): ");
 
@@ -63,12 +65,9 @@ public class App
         while (!loggedIn) 
         {
             loggedIn = loginPage.displayLoginPage(domusControl, scan);
-
-            if (!loggedIn) 
-            {
-                System.out.println("Tente novamente.");
-            }
         }
+
+        UtilitiesUI.clearConsole();
 
         System.out.println("Entrou no sistema com sucesso.");
 

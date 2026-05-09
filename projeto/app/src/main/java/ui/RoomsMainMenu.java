@@ -13,13 +13,16 @@ public class RoomsMainMenu
 
         ArrayList<String> deviceList = domusControl.listDevicesInRoom(houseID, roomID);
 
-        System.out.println("=== Menu Principal de Dispositivos ===");
+        System.out.println("=== MENU DOS DISPOSITIVOS ===");
         System.out.println("Selecione uma opção:");
-        System.out.println("0 - Adicionar Dispositivo");
 
+        if (domusControl.getHouseAdminId(houseID) == null || domusControl.getHouseAdminId(houseID).equals(domusControl.getCurrentUser())) 
+        {
+            System.out.println("0 - Adicionar Dispositivo");
+        } 
         UtilitiesUI.displayList(deviceList);
 
-        System.out.println("q - Voltar ao menu anterior");
+        System.out.println("quit - Voltar ao menu anterior");
         System.out.print("Escolha uma opção: ");
 
         String option = scanner.nextLine().trim().toLowerCase();
@@ -28,6 +31,11 @@ public class RoomsMainMenu
         {
             case "0":
                 UtilitiesUI.clearConsole();
+
+                if (domusControl.getHouseAdminId(houseID) == null || !domusControl.getHouseAdminId(houseID).equals(domusControl.getCurrentUser())) 
+                {
+                    break;
+                }
 
                 CreateDevice createDevice = new CreateDevice();
                 createDevice.display(domusControl, scanner, houseID, roomID);

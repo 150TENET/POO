@@ -18,9 +18,15 @@ public class HouseMainMenu
         System.out.println("Morada: " + domusControl.getHouseAddress(houseID));
         System.out.println("Administrador: " + domusControl.getHouseAdminId(houseID));
 
-        System.out.println("0 - Criar divisão");
+        if (domusControl.getHouseAdminId(houseID) == null || domusControl.getHouseAdminId(houseID).equals(domusControl.getCurrentUser())) 
+        {
+            System.out.println("a - Adicionar utilizador à casa");
+            System.out.println("0 - Criar divisão");
+        }
 
         UtilitiesUI.displayList (RoomList);
+
+        System.out.println("quit - Voltar ao menu anterior");
 
         String option = scan.nextLine().trim();
     
@@ -33,9 +39,26 @@ public class HouseMainMenu
                 return false;
 
             case "0":
+
+                if (domusControl.getHouseAdminId(houseID) == null || !domusControl.getHouseAdminId(houseID).equals(domusControl.getCurrentUser())) 
+                {
+                    return true;
+                }
                 UtilitiesUI.clearConsole();
                 CreateRoom createRoom = new CreateRoom();
                 createRoom.display(domusControl, scan, houseID);
+                UtilitiesUI.clearConsole();
+                break;
+
+            case "a":
+
+                if (domusControl.getHouseAdminId(houseID) == null || !domusControl.getHouseAdminId(houseID).equals(domusControl.getCurrentUser())) 
+                {
+                    return true;
+                }
+                UtilitiesUI.clearConsole();
+                AddUserToHouse addUserToHouse = new AddUserToHouse();
+                addUserToHouse.display(domusControl, scan, houseID);
                 UtilitiesUI.clearConsole();
                 break;
     
