@@ -1,20 +1,53 @@
 package core;
 
-import java.io.*;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
+import java.io.Serializable;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
 
-import com.google.gson.*;
-import com.google.gson.reflect.TypeToken;
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+import com.google.gson.JsonDeserializationContext;
+import com.google.gson.JsonDeserializer;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParseException;
+import com.google.gson.JsonPrimitive;
+import com.google.gson.JsonSerializationContext;
+import com.google.gson.JsonSerializer;
 
-import devices.*;
-import devices.BinaryDevices.*;
-import devices.PercentageDevices.*;
-import devices.Sensors.*;
+import devices.BinaryDevices.AirConditioner;
+import devices.BinaryDevices.Dehumidifier;
+import devices.BinaryDevices.Heater;
+import devices.BinaryDevices.Relay;
+import devices.BinaryDevices.SmartPlug;
+import devices.Device;
+import devices.PercentageDevice;
+import devices.PercentageDevices.Blinds;
+import devices.PercentageDevices.Curtain;
+import devices.PercentageDevices.GarageDoor;
+import devices.PercentageDevices.Lamp;
+import devices.PercentageDevices.Speakers;
+import devices.Sensors.HumiditySensor;
+import devices.Sensors.LightSensor;
+import devices.Sensors.MotionSensor;
+import devices.Sensors.RainSensor;
+import devices.Sensors.TemperatureSensor;
 import place.House;
 import place.Room;
 import user.User;
@@ -265,6 +298,20 @@ public class DomusControl implements Serializable {
     public ArrayList<String> listRoomsInHouse(String houseId) {
         House house = housesMap.get(houseId);
         return (house != null) ? house.listRoomsNames() : new ArrayList<>();
+    }
+
+    public ArrayList<String> listRoomIDsInHouse(String houseId) {
+        House house = housesMap.get(houseId);
+        if (house == null) return new ArrayList<>();
+        
+        ArrayList<String> ids = new ArrayList<>();
+        for (String roomName : house.listRoomsNames()) {
+            String roomId = getRoomIDByName(houseId, roomName);
+            if (roomId != null) {
+                ids.add(roomId);
+            }
+        }
+        return ids;
     }
 
     public Room getRoomFromHouse(String houseId, String roomId) {

@@ -1,37 +1,23 @@
 {
-  "simulatedTime": "2026-05-03T00:10:35.173159200",
   "usersMap": {
-    "1": {
+    "123@gmail.com": {
       "name": "",
-      "email": "1",
+      "email": "123@gmail.com",
       "password": "123",
       "housesSet": [
-        "f9926000-9449-459d-88fc-5dc71fee0006"
+        "69abe017-8a44-40ab-8269-b4c9f3564c0a"
       ]
     }
   },
   "housesMap": {
-    "f9926000-9449-459d-88fc-5dc71fee0006": {
-      "id": "f9926000-9449-459d-88fc-5dc71fee0006",
-      "address": "joaquim",
-      "adminId": "1",
-      "rooms": {
-        "f9926000-9449-459d-88fc-5dc71fee0006_606b3cf0-3d69-4c95-9f1a-5ba7b083f1a3": {
-          "id": "f9926000-9449-459d-88fc-5dc71fee0006_606b3cf0-3d69-4c95-9f1a-5ba7b083f1a3",
-          "name": "Quarto",
-          "devices": {
-            "0632684f-1dfd-4285-a817-87446656ead6": {
-              "level": 50,
-              "id": "0632684f-1dfd-4285-a817-87446656ead6",
-              "name": "PortaGaragem",
-              "brand": "",
-              "model": "",
-              "wattage": 0.0,
-              "state": true
-            }
-          }
-        }
-      }
+    "69abe017-8a44-40ab-8269-b4c9f3564c0a": {
+      "id": "69abe017-8a44-40ab-8269-b4c9f3564c0a",
+      "address": "A",
+      "adminId": "123@gmail.com",
+      "rooms": {}
     }
-  }
+  },
+  "houseAutomations": {},
+  "houseSchedules": {},
+  "houseScenarios": {}
 }
